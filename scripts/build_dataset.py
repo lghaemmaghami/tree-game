@@ -307,7 +307,7 @@ def build_home_items(desnz_rows, grid_kg, grid_year) -> list[dict]:
     def home(item_id, label, aliases, kg, unit, source, url, confidence, notes, fact, category="home"):
         items.append(item(id=item_id, label=label, aliases=aliases, category=category, unit=unit, kg_co2e=kg, source=source, source_url=url, confidence=confidence, notes=notes, fact=fact))
 
-    home("heat_gas", "Gas boiler heating", ["gas heating", "gas boiler", "central heating", "gas"], (heat_kwh / 0.85) * gas, "one hour of space heating", "desnz_2025", DESNZ_URL, "medium", f"Assumes 2.5 kWh useful heat, 85% boiler efficiency, DESNZ natural gas {gas} kg CO2e/kWh net CV.", "Gas heating is common, and an hour of it is a visible slice of a 10 kg day.")
+    home("heat_gas", "Gas boiler heating", ["gas heating", "gas boiler", "central heating", "gas"], (heat_kwh / 0.85) * gas, "one hour of space heating", "desnz_2025", DESNZ_URL, "medium", f"Assumes 2.5 kWh useful heat, 85% boiler efficiency, DESNZ natural gas {gas} kg CO2e/kWh net CV.", "Gas heating is common, and an hour of it is a visible part of a home's footprint.")
     home("heat_oil", "Oil boiler heating", ["oil heating", "oil boiler"], (heat_kwh / 0.85) * oil, "one hour of space heating", "desnz_2025", DESNZ_URL, "medium", f"Assumes 2.5 kWh useful heat, 85% efficiency, DESNZ burning oil {oil} kg CO2e/kWh.", "Heating oil is more carbon-intensive per kWh than natural gas.")
     home("heat_coal", "Coal heating", ["coal fire", "coal heating", "coal"], (heat_kwh / 0.70) * coal, "one hour of space heating", "desnz_2025", DESNZ_URL, "medium", f"Assumes 2.5 kWh useful heat, 70% efficiency, DESNZ domestic coal {coal} kg CO2e/kWh.", "Coal is the highest-carbon common heating fuel in this set.")
     home("heat_lpg", "LPG heating", ["lpg", "bottled gas", "propane heater"], (heat_kwh / 0.85) * lpg, "one hour of space heating", "desnz_2025", DESNZ_URL, "medium", f"Assumes 2.5 kWh useful heat, 85% efficiency, DESNZ LPG {lpg} kg CO2e/kWh net CV.", "Bottled gas sits close to mains gas for an hour of heat.")
@@ -321,7 +321,7 @@ def build_home_items(desnz_rows, grid_kg, grid_year) -> list[dict]:
     def electric(item_id, label, aliases, kwh, unit, fact, confidence="medium"):
         home(item_id, label, aliases, kwh * grid_kg, unit, "ember_via_owid", OWID_GRID_URL, confidence, f"{kwh} kWh × world grid intensity {grid_kg:.5f} kg CO2e/kWh ({grid_year}, Ember via Our World in Data).", fact)
 
-    electric("led_bulb", "LED bulb", ["led", "led bulb", "led light"], 0.01, "one hour of lighting one room", "An LED bulb uses about 10 W, so an hour of light is a tiny slice of the budget.")
+    electric("led_bulb", "LED bulb", ["led", "led bulb", "led light"], 0.01, "one hour of lighting one room", "An LED bulb uses about 10 W, so an hour of light is a tiny footprint.")
     electric("incandescent", "Incandescent bulb", ["incandescent", "old bulb", "filament bulb"], 0.06, "one hour of lighting one room", "An old filament bulb can use about six times the electricity of an LED for the same hour.")
     electric("laptop_home", "Laptop", ["laptop"], 0.05, "one hour of use", "A laptop's hour of electricity is small next to heating or a tumble dryer.")
     electric("desktop_home", "Desktop computer", ["desktop", "pc", "desktop computer"], 0.20, "one hour of use", "A desktop draws more than a laptop for the same hour of use.")

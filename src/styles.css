@@ -75,7 +75,7 @@ p { margin: 0 0 10px; }
   font-weight: 800;
 }
 
-.lede, .fine, .unit, .budget-note, .form-message { color: var(--muted); }
+.lede, .fine, .unit, .growth-note, .form-message { color: var(--muted); }
 .fine { font-size: 0.92rem; }
 a { color: var(--accent); }
 
@@ -141,21 +141,19 @@ button:focus-visible, .chip:focus-visible, input:focus-visible, a:focus-visible 
 .toggle { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
 .countdown strong { color: var(--accent); font-variant-numeric: tabular-nums; }
 
-.budget { margin-bottom: 14px; }
-.budget-label { display: flex; justify-content: space-between; gap: 12px; }
-.budget-track {
+.growth { margin-bottom: 14px; }
+.growth-label { display: flex; justify-content: space-between; gap: 12px; }
+.growth-track {
   height: 12px;
   background: #0a1812;
   border-radius: 999px;
   overflow: hidden;
   border: 1px solid var(--line);
 }
-.budget-fill {
+.growth-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--secondary), var(--accent));
 }
-.budget.is-over .budget-fill { background: var(--danger); width: 0 !important; }
-.budget.is-over .budget-note { color: var(--danger); }
 
 .play-head { display: flex; justify-content: space-between; align-items: center; }
 .timer {
@@ -252,6 +250,6 @@ button:focus-visible, .chip:focus-visible, input:focus-visible, a:focus-visible 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .leaf, .budget-fill, .timer-arc { animation: none; transition: none; }
+  .leaf, .growth-fill, .timer-arc { animation: none; transition: none; }
   .leaf { opacity: 1; transform: none; }
 }

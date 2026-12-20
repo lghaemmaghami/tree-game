@@ -1,5 +1,4 @@
 export const CONFIG = {
-  budgetKg: 10,
   promptCount: 7,
   timerSeconds: 25,
   rarityExponent: 0.6,

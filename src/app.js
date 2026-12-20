@@ -107,7 +107,6 @@ function finishDive(active) {
     kg: active.kg,
     tier: tier.name,
     stage: tier.stage,
-    netZero: active.kg <= CONFIG.budgetKg,
   };
   state.store.history[active.date] = record;
   state.store.active = null;
@@ -205,20 +204,18 @@ function nav(active) {
   `;
 }
 
-function budgetBar(kg) {
-  const remaining = Math.max(0, CONFIG.budgetKg - kg);
-  const pct = Math.max(0, Math.min(100, (remaining / CONFIG.budgetKg) * 100));
-  const over = kg > CONFIG.budgetKg;
+function growthBar(score) {
+  const pct = Math.max(0, Math.min(100, (score / 700) * 100));
   return `
-    <div class="budget ${over ? "is-over" : ""}">
-      <div class="budget-label">
-        <span>Daily budget</span>
-        <strong>${formatKg(kg)} / ${CONFIG.budgetKg} kg CO2e</strong>
+    <div class="growth">
+      <div class="growth-label">
+        <span>Grow the tree</span>
+        <strong>${score} / 700</strong>
       </div>
-      <div class="budget-track" role="meter" aria-valuemin="0" aria-valuemax="${CONFIG.budgetKg}" aria-valuenow="${Math.min(kg, CONFIG.budgetKg)}" aria-label="Carbon budget used">
-        <div class="budget-fill" style="width:${pct}%"></div>
+      <div class="growth-track" role="meter" aria-valuemin="0" aria-valuemax="700" aria-valuenow="${score}" aria-label="Tree growth">
+        <div class="growth-fill" style="width:${pct}%"></div>
       </div>
-      <p class="budget-note">${over ? "Over budget" : `${formatKg(remaining)} kg left`}</p>
+      <p class="growth-note">Higher score, taller tree.</p>
     </div>
   `;
 }
@@ -233,7 +230,7 @@ function renderHome() {
     <header class="top">
       <p class="eyebrow">Daily climate trivia</p>
       <h1>Footprint Dive</h1>
-      <p class="lede">Seven everyday prompts. See the carbon, grow the tree.</p>
+      <p class="lede">Seven everyday prompts. See the carbon, and grow the tree as tall as you can.</p>
     </header>
     ${nav("home")}
     <section class="card home-card">
@@ -288,7 +285,7 @@ function renderPlay() {
 
   app.innerHTML = `
     ${nav("play")}
-    ${budgetBar(active.kg)}
+    ${growthBar(active.score)}
     <div class="play-layout">
       <section class="card play-card">
         <div class="play-head">
@@ -371,13 +368,13 @@ function renderResults() {
   const tier = tierFor(record.score);
   app.innerHTML = `
     ${nav("results")}
-    ${budgetBar(record.kg)}
+    ${growthBar(record.score)}
     <section class="card results-card">
       <div>
         <p class="kicker">Dive #${diveNumber(today())}</p>
         <h2>${tier.name}</h2>
         <p>${tier.stage} · ${record.score} / 700</p>
-        ${record.netZero ? `<p class="hero">Net Zero Hero · stayed within ${CONFIG.budgetKg} kg</p>` : `<p>${formatKg(record.kg)} kg across seven answers.</p>`}
+        <p>${formatKg(record.kg)} kg across seven answers.</p>
         <pre class="share-grid" data-share-text></pre>
         <div class="actions">
           <button class="primary" data-share>Share grid</button>
@@ -469,11 +466,11 @@ function renderAbout() {
       </ul>
       <p>Low-confidence items show an Estimate badge. Helicopter, some appliance cycles, and refurbished goods are order-of-magnitude estimates and are labelled that way.</p>
       <h3>How scoring works</h3>
-      <p>Each answer earns up to 100 points from rarity and carbon impact. Rare high-carbon answers score near zero. The daily budget is ${CONFIG.budgetKg} kg CO2e. Staying inside it earns Net Zero Hero.</p>
+      <p>Each answer earns up to 100 points from rarity and carbon impact. Rare high-carbon answers score near zero. Those points grow the tree. The goal is to grow it as tall as possible, up to 700.</p>
       <p>Rarity in this version comes from curated priors, not live player counts. Nothing you type is sent to a server. Progress stays in this browser.</p>
       <p>Unmatched answers logged on this device: ${state.store.unmatched.length}.</p>
       <h3>Defaults for open questions</h3>
-      <p>The budget is a fixed 10 kg each day. Answers are free text with suggestions. Footprints are global averages until a later region pack.</p>
+      <p>Answers are free text with suggestions. Footprints are global averages until a later region pack.</p>
     </section>
   `;
 }

@@ -31,4 +31,4 @@ Some answers players will type are not in the official tables: helicopter, refur
 
 ## Caveats
 
-Figures are averages. They vary by region, production system, occupancy, and grid mix. The daily 10 kg budget is a game rule, not a recommended personal allowance. The game does not measure a player's real footprint.
+Figures are averages. They vary by region, production system, occupancy, and grid mix. The game does not measure a player's real footprint.

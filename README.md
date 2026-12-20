@@ -23,14 +23,14 @@ npm run build
 ## Rules in brief
 
 - Seven prompts: food, transport, home, shopping, waste, digital, wildcard.
-- Daily budget: 10 kg CO2e.
+- The goal is to grow the tree as tall as possible. Score runs from 0 to 700.
 - Each answer scores up to 100 from rarity and carbon impact. Rare high-carbon answers score near zero.
 - Rarity uses curated priors in this version, because GitHub Pages has no server.
 - A finished Dive can be shared as an emoji grid that does not reveal the answers.
 
 ## Defaults chosen for the open questions
 
-- The budget is a fixed 10 kg every day.
+- There is no daily carbon budget. Height comes from the score.
 - Answers are free text, with suggestions you can tap.
 - Footprints are global averages. Region packs are left for later.
 

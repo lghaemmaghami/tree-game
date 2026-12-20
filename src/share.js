@@ -4,7 +4,7 @@ import { formatKg, tileFor } from "./scoring.js";
 export function buildShareText({ diveNumber, tierName, score, kg, answers, siteUrl }) {
   const lines = [
     `Footprint Dive #${diveNumber}  ${tierName}  ${score}/700`,
-    `Budget: ${formatKg(kg)} / 10 kg`,
+    `Carbon: ${formatKg(kg)} kg`,
   ];
   answers.forEach((answer, index) => {
     const category = CATEGORIES[index]?.label || "Prompt";

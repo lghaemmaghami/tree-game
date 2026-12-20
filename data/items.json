@@ -1278,7 +1278,7 @@
     "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
     "confidence": "medium",
     "notes": "Assumes 2.5 kWh useful heat, 85% boiler efficiency, DESNZ natural gas 0.2027 kg CO2e/kWh net CV.",
-    "fact": "Gas heating is common, and an hour of it is a visible slice of a 10 kg day."
+    "fact": "Gas heating is common, and an hour of it is a visible part of a home's footprint."
   },
   {
     "id": "heat_oil",
@@ -1431,7 +1431,7 @@
     "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
     "confidence": "medium",
     "notes": "0.01 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
-    "fact": "An LED bulb uses about 10 W, so an hour of light is a tiny slice of the budget."
+    "fact": "An LED bulb uses about 10 W, so an hour of light is a tiny footprint."
   },
   {
     "id": "incandescent",

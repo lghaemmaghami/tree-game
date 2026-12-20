@@ -38,7 +38,8 @@ test("share text hides the player's answers", () => {
     siteUrl: "https://example.test/dive",
   });
   assert.match(text, /Footprint Dive #1/);
-  assert.match(text, /Budget: 7.8 \/ 10 kg/);
+  assert.match(text, /Carbon: 7.8 kg/);
+  assert.doesNotMatch(text, /10 kg/);
   assert.doesNotMatch(text, /secret steak/);
   assert.match(text, /Food/);
 });
