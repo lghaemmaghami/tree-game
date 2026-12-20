@@ -195,7 +195,7 @@
   {
     "id": "food_side",
     "category": "food",
-    "text": "What do you have on the side?",
+    "text": "What side are you having?",
     "unit": "one side serving",
     "kg_cap": 0.3507,
     "accepted_items": [
@@ -515,7 +515,7 @@
   {
     "id": "transport_station",
     "category": "transport",
-    "text": "How do you get to the station?",
+    "text": "How are you getting to the train?",
     "unit": "one 10 km trip",
     "kg_cap": 25.2,
     "accepted_items": [
@@ -888,7 +888,7 @@
   {
     "id": "home_evening_screen",
     "category": "home",
-    "text": "What do you leave on at home in the evening?",
+    "text": "What are you watching on?",
     "unit": "one hour of use",
     "kg_cap": 0.4809,
     "accepted_items": [
@@ -1200,7 +1200,7 @@
   {
     "id": "digital_call",
     "category": "digital",
-    "text": "How do you call someone?",
+    "text": "How are you calling them?",
     "unit": "one hour",
     "kg_cap": 0.05985,
     "accepted_items": [
@@ -1261,7 +1261,7 @@
   {
     "id": "digital_background",
     "category": "digital",
-    "text": "What do you leave switched on?",
+    "text": "What's still running?",
     "unit": "one hour",
     "kg_cap": 0.72135,
     "accepted_items": [
@@ -1278,7 +1278,7 @@
   {
     "id": "digital_download",
     "category": "digital",
-    "text": "What do you download or stream?",
+    "text": "What are you streaming?",
     "unit": "one download or session",
     "kg_cap": 0.10815,
     "accepted_items": [
@@ -1294,7 +1294,7 @@
   {
     "id": "wild_night",
     "category": "wildcard",
-    "text": "Where do you sleep tonight?",
+    "text": "Where are you staying?",
     "unit": "one night",
     "kg_cap": 159.81,
     "accepted_items": [
@@ -1367,7 +1367,7 @@
   {
     "id": "wild_extra_trip",
     "category": "wildcard",
-    "text": "How do you make an extra trip?",
+    "text": "How are you getting there?",
     "unit": "one 10 km trip",
     "kg_cap": 25.2,
     "accepted_items": [
@@ -1435,7 +1435,7 @@
   {
     "id": "wild_parcel",
     "category": "wildcard",
-    "text": "What did you order?",
+    "text": "What did you buy?",
     "unit": "one item",
     "kg_cap": 320.7015,
     "accepted_items": [
@@ -1510,7 +1510,7 @@
   {
     "id": "wild_screen_off",
     "category": "wildcard",
-    "text": "What do you leave on overnight?",
+    "text": "What's on overnight?",
     "unit": "one hour",
     "kg_cap": 0.4809,
     "accepted_items": [
@@ -1531,7 +1531,7 @@
   {
     "id": "wild_gift",
     "category": "wildcard",
-    "text": "What do you give as a gift?",
+    "text": "What are you giving them?",
     "unit": "one gift",
     "kg_cap": 320.7015,
     "accepted_items": [
