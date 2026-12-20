@@ -133,8 +133,19 @@ function submitAnswer(raw, { skipped = false } = {}) {
 
   const item = skipped ? null : state.matcher.search(raw, prompt.accepted_items);
   if (!skipped && !item) {
-    state.store.unmatched.push({ date: today(), prompt_id: prompt.id, text: raw.trim().slice(0, 80) });
-    state.store.unmatched = state.store.unmatched.slice(-100);
+    const text = raw.trim();
+    if (text) {
+      state.store.unmatched.push({ date: today(), prompt_id: prompt.id, text: text.slice(0, 80) });
+      state.store.unmatched = state.store.unmatched.slice(-100);
+      persist();
+    }
+    state.query = text;
+    state.message = text
+      ? "That answer is not in the database. Try another one."
+      : "Type an answer.";
+    announce(state.message);
+    render();
+    return;
   }
 
   const repeated = Boolean(item && active.used.includes(item.id));
@@ -321,7 +332,9 @@ function renderPlay() {
     branches: branchState(active.answers),
     streak: streakLength(state.store.history, today()),
   });
-  if (!reveal) {
+  if (reveal) {
+    document.querySelector("[data-next]")?.focus();
+  } else {
     const input = document.querySelector("#answer");
     input?.focus();
     input?.addEventListener("input", (event) => {
@@ -344,6 +357,7 @@ function renderReveal(answer) {
       <p>${escapeHtml(answer.fact)}</p>
       ${answer.source_url ? `<p class="fine"><a href="${escapeAttr(answer.source_url)}" target="_blank" rel="noreferrer">Source</a> · ${escapeHtml(sourceLabel(answer.source))} · ${escapeHtml(answer.unit || "")}</p>` : ""}
       <button class="primary" data-next>Next</button>
+      <p class="fine">Press Enter for the next question.</p>
     </div>
   `;
 }
@@ -375,10 +389,7 @@ function renderResults() {
     </section>
     <ol class="answer-list">
       ${record.answers
-        .map((answer, index) => {
-          const label = CATEGORIES[index]?.label || "";
-          return `<li><span>${tileFor(answer.points, answer.matched)}</span> <strong>${label}</strong> ${escapeHtml(answer.label)} · ${answer.matched ? `${formatKg(answer.kg)} kg` : "no match"} · ${answer.points} pts</li>`;
-        })
+        .map((answer, index) => renderResultAnswer(answer, index))
         .join("")}
     </ol>
   `;
@@ -389,6 +400,44 @@ function renderResults() {
   });
   const text = shareText(record);
   app.querySelector("[data-share-text]").textContent = text;
+}
+
+function promptTextFor(answer) {
+  return state.data?.prompts.find((prompt) => prompt.id === answer.prompt_id)?.text || "";
+}
+
+function renderResultAnswer(answer, index) {
+  const category = CATEGORIES[index]?.label || "";
+  const question = promptTextFor(answer);
+  const typed = answer.input ? escapeHtml(answer.input) : "";
+  const matchedLabel = escapeHtml(answer.label);
+  const footprint = answer.matched ? `${formatKg(answer.kg)} kg` : answer.skipped ? "Skipped" : "No match";
+  return `
+    <li class="answer-row">
+      <div class="answer-row-top">
+        <span class="answer-tile" aria-hidden="true">${tileFor(answer.points, answer.matched)}</span>
+        <div class="answer-row-copy">
+          <p class="kicker">${escapeHtml(category)} · ${index + 1} of 7</p>
+          <h3>${escapeHtml(question)}</h3>
+        </div>
+        <p class="answer-points"><strong>${answer.points}</strong><span>pts</span></p>
+      </div>
+      <dl class="answer-facts">
+        <div>
+          <dt>You typed</dt>
+          <dd>${typed || (answer.skipped ? "Nothing, the timer ran out" : "—")}</dd>
+        </div>
+        <div>
+          <dt>Matched as</dt>
+          <dd>${matchedLabel}</dd>
+        </div>
+        <div>
+          <dt>Footprint</dt>
+          <dd>${footprint}</dd>
+        </div>
+      </dl>
+    </li>
+  `;
 }
 
 function shareText(record) {
@@ -544,6 +593,18 @@ function onChange(event) {
   }
 }
 
+function onKeyDown(event) {
+  if (event.key !== "Enter" || event.repeat || event.isComposing || event.defaultPrevented) return;
+  if (routeFromHash() !== "play" || !state.reveal) return;
+  const target = event.target;
+  if (target instanceof HTMLElement) {
+    if (target.closest("input, textarea, select, a")) return;
+    if (target.closest("button") && !target.closest("[data-next]")) return;
+  }
+  event.preventDefault();
+  advance();
+}
+
 async function loadData() {
   const data = await loadGameData();
   state.data = data;
@@ -565,6 +626,7 @@ export async function start() {
   app.addEventListener("click", onClick);
   app.addEventListener("submit", onSubmit);
   app.addEventListener("change", onChange);
+  window.addEventListener("keydown", onKeyDown);
   setInterval(tickCountdown, 1000);
 
   try {
