@@ -45,6 +45,13 @@ test("unknown answers do not match", () => {
   assert.equal(matcher.search("teleporter", prompt.accepted_items), null);
 });
 
+test("a short word does not match a longer unrelated word", () => {
+  const purchase = prompts.find((entry) => entry.id === "wild_parcel");
+  assert.equal(matcher.search("car", purchase.accepted_items), null);
+  assert.equal(matcher.search("cardboard", purchase.accepted_items)?.id, "cardboard_box");
+  assert.equal(matcher.search("box", purchase.accepted_items)?.id, "cardboard_box");
+});
+
 test("profanity and gibberish are rejected before scoring", () => {
   assert.equal(isRejectedInput("shit"), true);
   assert.equal(isRejectedInput("aaaa"), true);
