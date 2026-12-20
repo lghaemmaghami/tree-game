@@ -26,7 +26,7 @@ For each answer:
 - `rarity` r = 1 - (share of players giving that answer), range 0 to 1. Computed from a rarity table (see 7).
 - `impact` s = 1 - clamp(kg / kg_cap, 0, 1), where kg_cap is the prompt's 95th-percentile footprint. Low carbon gives a value near 1.
 - `points = round(100 * r^a * s^b)`, default a = 0.6, b = 1.0. Impact is a multiplier, so rare high-carbon answers (helicopter) score near 0 and common low-carbon answers score modestly.
-- Unknown answers: matched by fuzzy/alias search. If no match, the player gets 0 points and no growth, with a "not in database" message (logged locally for the maintainer).
+- Unknown answers: matched by fuzzy/alias search. If no match, the player stays on the same prompt and can try again. The timer does not reset. Unmatched text is logged locally for the maintainer.
 
 Tiers (total over 7 prompts, max 700):
 | Score | Tier | Tree stage |
@@ -133,7 +133,9 @@ Budget: 7.8 / 10 kg
 - If the v1.1 counter is enabled, only `{date, prompt_id, item_id}` is sent, with no identifiers.
 
 ## 12. Edge Cases
-- Gibberish or offensive input: reject silently without scoring, with a profanity filter on the free-text field.
+- Gibberish or offensive input: reject without scoring, with a profanity filter on the free-text field. The player can try again.
+- Unknown answers: stay on the same prompt so the player can try again. The timer keeps running.
+- After a reveal, Enter advances to the next prompt.
 - Timer expiry: counts as a skip (0 points, a bare branch).
 - Timezone: Dive rollover at 00:00 UTC, with a countdown on the home screen.
 - Offline: a service worker caches the app shell and data, and the Dive plays offline.
