@@ -480,6 +480,7 @@ function sourceLabel(source) {
     icct_2025: "ICCT 2025",
     dolci_2024: "Dolci et al. 2024",
     which_2024: "Which? 2024",
+    base_carbone: "ADEME Base Carbone",
   };
   return labels[source] || source || "";
 }

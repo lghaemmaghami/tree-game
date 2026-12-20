@@ -336,6 +336,62 @@ def collect_factors() -> list[dict]:
             "notes": "Ember via Our World in Data.",
         }
     )
+    factors.extend(base_carbone_factors())
+    return factors
+
+
+BASE_CARBONE_URL = "https://data.ademe.fr/datasets/base-carboner"
+
+
+def base_carbone_rows() -> list[dict]:
+    path = RAW / "base-carbone.csv"
+    if not path.exists():
+        raise SystemExit(f"Missing {path}")
+    with path.open(newline="", encoding="latin-1") as handle:
+        return list(csv.DictReader(handle, delimiter=";"))
+
+
+def base_carbone_total(row: dict):
+    raw = (row.get("Total poste non décomposé") or "").replace(",", ".").strip()
+    if not raw:
+        return None
+    try:
+        return float(raw)
+    except ValueError:
+        return None
+
+
+def base_carbone_factors() -> list[dict]:
+    factors = []
+    for row in base_carbone_rows():
+        if row.get("Type Ligne") != "Elément":
+            continue
+        if not str(row.get("Statut de l'élément") or "").startswith("Valide"):
+            continue
+        if row.get("Type de l'élément") != "Facteur d'émission":
+            continue
+        total = base_carbone_total(row)
+        if total is None:
+            continue
+        name = " / ".join(
+            part for part in (
+                row.get("Nom base anglais") or row.get("Nom base français"),
+                row.get("Nom attribut anglais") or row.get("Nom attribut français"),
+                row.get("Nom frontière anglais") or row.get("Nom frontière français"),
+            ) if part
+        )
+        element_id = row["Identifiant de l'élément"]
+        factors.append(
+            {
+                "id": f"base-carbone:{element_id}",
+                "source_id": "base_carbone",
+                "name": name,
+                "group_name": row.get("Code de la catégorie") or "",
+                "unit": row.get("Unité anglais") or row.get("Unité français") or "kg CO2e",
+                "kg_co2e": total,
+                "notes": f"ADEME Base Carbone {row["Identifiant de l'élément"]}. {row.get('Localisation géographique') or ''}".strip(),
+            }
+        )
     return factors
 
 
@@ -584,6 +640,7 @@ def add_researched_answers(items: list[dict], item_factory, round_kg) -> None:
     epa_waste("epa_yard_compost", "US compost garden waste", ["compost garden waste", "compost leaves"], "Yard Trimmings", "composted", 1.0, "1 kg garden waste", "waste_bag")
 
     add_common_answers(items, item_factory, desnz, grid_kg=None)
+    add_catalog_answers(items, item_factory, desnz)
     _ = round_kg
 
 
@@ -761,6 +818,307 @@ def add_common_answers(items, item_factory, desnz, grid_kg=None) -> None:
         )
 
 
+def catalog_label(row: dict) -> str:
+    name = (row.get("Nom base anglais") or row.get("Nom base français") or "").strip()
+    attribute = (row.get("Nom attribut anglais") or row.get("Nom attribut français") or "").strip()
+    place = (row.get("Localisation géographique") or "").strip()
+    label = name if not attribute else f"{name}, {attribute}"
+    if place and place.lower() not in label.lower():
+        label = f"{label} ({place})"
+    return label[:90]
+
+
+def waste_family(text: str) -> str | None:
+    blob = text.lower()
+    if any(word in blob for word in ("food", "bread", "beef", "poultry", "grain", "fruit", "vegetable", "dairy", "organic", "compost")):
+        return "waste_food"
+    if any(word in blob for word in ("paper", "book", "newspaper", "magazine", "cardboard", "office")):
+        return "waste_paper"
+    if any(word in blob for word in ("plastic", "pet", "hdpe", "ldpe", "lldpe", "poly")):
+        return "waste_plastic"
+    if "glass" in blob:
+        return "waste_bottle"
+    if any(word in blob for word in ("can", "aluminium", "aluminum", "steel can", "metal")):
+        return "waste_can"
+    if any(word in blob for word in ("cloth", "textile")):
+        return "waste_clothes"
+    if any(word in blob for word in ("weee", "electronic", "battery", "batteries", "computer", "display")):
+        return "waste_gadget"
+    if any(word in blob for word in ("household", "residual", "refuse", "msw", "mixed")):
+        return "waste_bag"
+    return None
+
+
+WASTE_SCALE = {
+    "waste_food": (0.40, "400 g of food waste"),
+    "waste_paper": (0.20, "200 g paper"),
+    "waste_plastic": (0.05, "50 g plastic"),
+    "waste_bottle": (0.40, "one glass bottle"),
+    "waste_can": (0.015, "one aluminium can"),
+    "waste_clothes": (0.40, "400 g clothing"),
+    "waste_gadget": (0.30, "300 g small electrical"),
+    "waste_bag": (1.0, "1 kg household residual waste"),
+}
+
+
+def add_catalog_answers(items, item_factory, desnz) -> None:
+    """Turn remaining published rows into answers a player can type."""
+    existing = {entry["id"] for entry in items}
+
+    def add(entry: dict) -> None:
+        if entry["id"] in existing:
+            return
+        existing.add(entry["id"])
+        items.append(entry)
+
+    def trip_label(row: dict) -> str:
+        parts = [row["level2"], row["level3"], row["level4"], row["column"]]
+        return ", ".join(str(part) for part in parts if part)[:90]
+
+    for row in desnz:
+        if row["ghg"] != "kg CO2e" or row["kg_co2e"] in (None, ""):
+            continue
+        factor = float(row["kg_co2e"])
+        if factor < 0:
+            continue
+        item_id = f"dx_{row['id']}"
+        if row["level1"] in {"Passenger vehicles", "Delivery vehicles", "Business travel- land", "UK electricity for EVs"} and row["uom"] == "km":
+            label = trip_label(row)
+            add(item_factory(
+                id=item_id, label=label, aliases=[label], category="transport", unit="one 10 km trip",
+                kg_co2e=factor * 10, source="desnz_2025", source_url=DESNZ_URL, confidence="high",
+                notes=f"DESNZ 2025 {row['level1']} {label}: {factor} kg CO2e/km × 10 km.",
+                fact=f"{label} is scored from the DESNZ kilometre factor, scaled to a 10 km trip.",
+                role="transport",
+            ))
+        elif row["level1"] == "Business travel- air" and row["uom"] == "passenger.km":
+            label = trip_label(row)
+            add(item_factory(
+                id=item_id, label=label, aliases=[label], category="transport", unit="one 10 km trip",
+                kg_co2e=factor * 10, source="desnz_2025", source_url=DESNZ_URL, confidence="high",
+                notes=f"DESNZ 2025 flight {label}: {factor} kg CO2e/passenger.km × 10 km.",
+                fact=f"{label} uses the DESNZ flight factor, scaled to the same 10 km as the other trips.",
+                role="transport",
+            ))
+        elif row["level1"] == "Hotel stay" and row["uom"] == "Room per night":
+            label = f"Hotel night, {row['level3'] or row['level2']}"
+            add(item_factory(
+                id=item_id, label=label[:90], aliases=[label, row["level3"] or ""], category="wildcard",
+                unit="one hotel night", kg_co2e=factor, source="desnz_2025", source_url=DESNZ_URL, confidence="high",
+                notes=f"DESNZ 2025 hotel stay {row['level3']}: {factor} kg CO2e per room per night.",
+                fact=f"A hotel night in {row['level3']} uses the DESNZ room-night factor.",
+                role="night",
+            ))
+        elif row["level1"] == "Fuels" and row["uom"] == "kWh (Net CV)":
+            label = f"Heat with {row['level3'] or row['level2']}"
+            add(item_factory(
+                id=item_id, label=label[:90], aliases=[label], category="home", unit="one hour of space heating",
+                kg_co2e=(2.5 / 0.85) * factor, source="desnz_2025", source_url=DESNZ_URL, confidence="medium",
+                notes=f"Assumes 2.5 kWh useful heat and 85% efficiency. DESNZ {row['level3']} {factor} kg CO2e/kWh net CV.",
+                fact=f"{label} uses the DESNZ fuel factor for one heated hour.",
+                role="heat",
+            ))
+        elif row["level1"] == "Waste disposal" and row["uom"] == "tonnes":
+            family = waste_family(" ".join(str(part) for part in (row["level2"], row["level3"], row["level4"]) if part))
+            if not family:
+                continue
+            mass, unit = WASTE_SCALE[family]
+            label = trip_label(row)
+            add(item_factory(
+                id=item_id, label=label, aliases=[label], category="waste", unit=unit,
+                kg_co2e=factor * mass / 1000.0, source="desnz_2025", source_url=DESNZ_URL, confidence="high",
+                notes=f"DESNZ 2025 waste {label}: {factor} kg CO2e/tonne × {mass} kg.",
+                fact=f"{label} uses the DESNZ disposal factor, scaled to {unit}.",
+                role=family,
+            ))
+        elif row["level1"] == "Material use" and row["column"] == "Primary material production" and row["uom"] == "tonnes":
+            label = f"1 kg {row['level3'] or row['level2']}"
+            add(item_factory(
+                id=item_id, label=label[:90], aliases=[label, row["level3"] or ""], category="shopping", unit="1 kg",
+                kg_co2e=factor / 1000.0, source="desnz_2025", source_url=DESNZ_URL, confidence="medium",
+                notes=f"DESNZ 2025 primary material {row['level3']}: {factor} kg CO2e/tonne × 1 kg.",
+                fact=f"{label} is one kilogram of that material, scored from the DESNZ production factor.",
+                role="shopping",
+            ))
+
+    waste_rows, _ = load_epa_tables()
+    routes = (
+        ("recycled", "recycled"),
+        ("landfilled", "landfilled"),
+        ("combusted", "combusted"),
+        ("composted", "composted"),
+        ("digested_dry", "digested dry"),
+        ("digested_wet", "digested wet"),
+    )
+    for row in waste_rows:
+        family = waste_family(row["name"])
+        if not family:
+            family = "waste_bag"
+        mass, unit = WASTE_SCALE[family]
+        for key, route_label in routes:
+            value = epa_number(row[key])
+            if value is None or value < 0:
+                continue
+            label = f"US {row['name']}, {route_label}"
+            add(item_factory(
+                id=f"epa_{slug(row['name'])}_{key}", label=label[:90], aliases=[label], category="waste", unit=unit,
+                kg_co2e=value * (mass / SHORT_TON_KG) * 1000.0, source="epa_2025", source_url=EPA_URL, confidence="medium",
+                notes=f"EPA 2025 Table 9, {row['name']} {route_label}: {value} metric tons CO2e per short ton, scaled to {mass} kg.",
+                fact=f"{label} uses the EPA waste factor, scaled to {unit}.",
+                role=family,
+            ))
+
+    clothing_roles = (
+        ("t-shirt", "clothing_top"),
+        ("shirt", "clothing_top"),
+        ("polo", "clothing_top"),
+        ("sweater", "clothing_top"),
+        ("sweat", "clothing_top"),
+        ("dress", "clothing_top"),
+        ("jeans", "clothing_trousers"),
+        ("coat", "clothing_coat"),
+        ("jacket", "clothing_coat"),
+        ("polar", "clothing_coat"),
+    )
+    for row in base_carbone_rows():
+        if row.get("Type Ligne") != "Elément" or not str(row.get("Statut de l'élément") or "").startswith("Valide"):
+            continue
+        if row.get("Type de l'élément") != "Facteur d'émission":
+            continue
+        total = base_carbone_total(row)
+        if total is None or total < 0:
+            continue
+        category = row.get("Code de la catégorie") or ""
+        unit = row.get("Unité anglais") or row.get("Unité français") or ""
+        label = catalog_label(row)
+        item_id = f"bc_{row["Identifiant de l'élément"]}"
+        if category.startswith("Transport de personnes") and unit in {"kgCO2e/passager.km", "kgCO2e/passenger.km", "kgCO2e/km", "kgCO2e/vehicle.km"}:
+            add(item_factory(
+                id=item_id, label=label, aliases=[label], category="transport", unit="one 10 km trip",
+                kg_co2e=total * 10, source="base_carbone", source_url=BASE_CARBONE_URL, confidence="medium",
+                notes=f"ADEME Base Carbone {row["Identifiant de l'élément"]}: {total} {unit} × 10 km.",
+                fact=f"{label} uses the Base Carbone travel factor, scaled to a 10 km trip.",
+                role="transport",
+            ))
+        elif "Boissons" in category and "kg" in unit:
+            add(item_factory(
+                id=item_id, label=label, aliases=[label], category="food", unit="one glass or cup (250 g)",
+                kg_co2e=total * 0.25, source="base_carbone", source_url=BASE_CARBONE_URL, confidence="medium",
+                notes=f"ADEME Base Carbone {row["Identifiant de l'élément"]}: {total} kg CO2e/kg × 250 g.",
+                fact=f"{label} is scored from the Base Carbone drink factor for one glass.",
+                role="drink",
+            ))
+        elif category.startswith("Combustibles") and unit == "kgCO2e/kWh":
+            heat_label = f"Heat with {label}"
+            add(item_factory(
+                id=item_id, label=heat_label[:90], aliases=[heat_label], category="home", unit="one hour of space heating",
+                kg_co2e=(2.5 / 0.85) * total, source="base_carbone", source_url=BASE_CARBONE_URL, confidence="medium",
+                notes=f"Assumes 2.5 kWh useful heat and 85% efficiency. Base Carbone {total} kg CO2e/kWh.",
+                fact=f"{heat_label} uses the Base Carbone fuel factor for one heated hour.",
+                role="heat",
+            ))
+        elif category.startswith("Electricité > Mix réseau") and unit == "kgCO2e/kWh":
+            heat_label = f"Electric heating, {label}"
+            add(item_factory(
+                id=item_id, label=heat_label[:90], aliases=[heat_label], category="home", unit="one hour of space heating",
+                kg_co2e=2.5 * total, source="base_carbone", source_url=BASE_CARBONE_URL, confidence="medium",
+                notes=f"2.5 kWh of resistance heat × Base Carbone grid factor {total} kg CO2e/kWh.",
+                fact=f"{heat_label} scores one hour of electric heat on that grid.",
+                role="heat",
+            ))
+        elif category.startswith("Traitement des déchets") and "Archive" not in category and unit == "kgCO2e/ton of waste":
+            family = waste_family(f"{label} {category}") or "waste_bag"
+            mass, waste_unit = WASTE_SCALE[family]
+            add(item_factory(
+                id=item_id, label=label, aliases=[label], category="waste", unit=waste_unit,
+                kg_co2e=total * mass / 1000.0, source="base_carbone", source_url=BASE_CARBONE_URL, confidence="medium",
+                notes=f"ADEME Base Carbone {row["Identifiant de l'élément"]}: {total} kg CO2e/ton × {mass} kg.",
+                fact=f"{label} uses the Base Carbone waste factor, scaled to {waste_unit}.",
+                role=family,
+            ))
+        elif category.startswith("Achats de biens") and "agro-alimentaires" not in category and "agriculture" not in category and unit in {"kgCO2e/unit", "kgCO2e/device"}:
+            role = "shopping"
+            lowered = label.lower()
+            for needle, clothing_role in clothing_roles:
+                if lowered.startswith(needle) or f" {needle}" in lowered:
+                    role = clothing_role
+                    break
+            if "informatique" in category.lower() or "électronique" in category.lower() or "electronique" in category.lower():
+                role = "gadget"
+            add(item_factory(
+                id=item_id, label=label, aliases=[label], category="shopping", unit="one item",
+                kg_co2e=total, source="base_carbone", source_url=BASE_CARBONE_URL, confidence="medium",
+                notes=f"ADEME Base Carbone {row["Identifiant de l'élément"]}: {total} {unit}.",
+                fact=f"{label} uses the Base Carbone factor for one item.",
+                role=role,
+            ))
+
+    # Same appliance energy already used in the game, scored on each published grid mix.
+    grid_uses = (
+        ("grid_wash", "home", "Washing machine at 30°C", 0.4, 0.0, "one wash cycle"),
+        ("grid_wash", "home", "Washing machine at 60°C", 1.0, 0.0, "one wash cycle"),
+        ("grid_dry", "home", "Tumble dryer", 2.5, 0.0, "one load dried"),
+        ("grid_boil", "home", "Kettle, one full boil", 0.11, 0.0, "one drink of boiled water"),
+        ("grid_boil", "home", "Microwave, boiling water", 0.15, 0.0, "one drink of boiled water"),
+        ("grid_body", "home", "Electric shower, 8 minutes", 1.2, 0.0, "one wash"),
+        ("grid_cook", "home", "Oven", 2.0, 0.0, "one cooking session"),
+        ("grid_cook", "home", "Microwave", 0.15, 0.0, "one cooking session"),
+        ("grid_cook", "home", "Induction hob", 0.3, 0.0, "one cooking session"),
+        ("light", "home", "LED bulb", 0.01, 0.0, "one hour of lighting one room"),
+        ("light", "home", "Incandescent bulb", 0.06, 0.0, "one hour of lighting one room"),
+        ("grid_screen", "home", "Television", 0.10, 0.0, "one hour of use"),
+        ("grid_screen", "home", "Laptop", 0.05, 0.0, "one hour of use"),
+        ("grid_screen", "home", "Desktop computer", 0.20, 0.0, "one hour of use"),
+        ("grid_screen", "home", "Games console", 0.15, 0.0, "one hour of use"),
+        ("grid_work", "digital", "Laptop", 0.05, 0.0, "one hour"),
+        ("grid_work", "digital", "Desktop computer", 0.20, 0.0, "one hour"),
+        ("grid_watch", "digital", "HD streaming on a TV", 0.12, 0.04, "one hour"),
+        ("grid_watch", "digital", "Television", 0.10, 0.0, "one hour"),
+        ("grid_play", "digital", "Games console", 0.15, 0.0, "one hour"),
+        ("grid_call", "digital", "Phone call", 0.006, 0.01, "one hour"),
+        ("grid_call", "digital", "Video call on a laptop", 0.06, 0.03, "one hour"),
+        ("grid_read", "digital", "Reading on a phone", 0.006, 0.01, "one hour"),
+        ("grid_read", "digital", "Reading on a laptop", 0.05, 0.0, "one hour"),
+        ("grid_download", "digital", "Laptop browsing", 0.05, 0.01, "one hour"),
+        ("grid_download", "digital", "HD streaming on a TV", 0.12, 0.04, "one hour"),
+        ("grid_background", "digital", "Fridge-freezer, one hour", 1.0 / 24.0, 0.0, "one hour"),
+        ("grid_background", "digital", "Television on standby", 0.005, 0.0, "one hour"),
+        ("grid_background", "digital", "Router", 0.01, 0.0, "one hour"),
+    )
+    grids = []
+    for row in base_carbone_rows():
+        if row.get("Type Ligne") != "Elément" or not str(row.get("Statut de l'élément") or "").startswith("Valide"):
+            continue
+        category = row.get("Code de la catégorie") or ""
+        unit = row.get("Unité anglais") or row.get("Unité français") or ""
+        total = base_carbone_total(row)
+        if not category.startswith("Electricité > Mix réseau") or unit != "kgCO2e/kWh" or total is None or total < 0:
+            continue
+        grids.append((row, total, catalog_label(row)))
+    for role, item_category, activity, kwh, extra, unit in grid_uses:
+        for row, factor, place in grids:
+            label = f"{activity}, {place}"
+            element_id = row["Identifiant de l'élément"]
+            add(item_factory(
+                id=f"grid_{role}_{slug(activity)}_{element_id}",
+                label=label[:90],
+                aliases=[label],
+                category=item_category,
+                unit=unit,
+                kg_co2e=kwh * factor + extra,
+                source="base_carbone",
+                source_url=BASE_CARBONE_URL,
+                confidence="medium",
+                notes=(
+                    f"{kwh:.4g} kWh × Base Carbone grid factor {factor} kg CO2e/kWh"
+                    + (f", plus {extra} kg allowance" if extra else "")
+                    + f". Grid row {element_id}."
+                ),
+                fact=f"{label} uses the same appliance energy as the world-grid answer, on this published grid mix.",
+                role=role,
+            ))
+
+
 def widen_accepted(prompt_id: str, category: str, items: list[dict], accepted: list[str]) -> list[str]:
     chosen = list(accepted)
     seen = set(chosen)
@@ -786,7 +1144,7 @@ def widen_accepted(prompt_id: str, category: str, items: list[dict], accepted: l
     elif category == "transport" or prompt_id == "wild_extra_trip":
         take(lambda entry: entry["category"] == "transport")
     elif prompt_id in {"wild_parcel", "wild_gift"}:
-        take(lambda entry: entry["category"] == "shopping")
+        take(lambda entry: entry["category"] in {"shopping", "food"})
     elif prompt_id in {"waste_food", "wild_leftover"}:
         take(lambda entry: entry.get("role") == "waste_food")
     elif prompt_id == "waste_paper":
@@ -795,6 +1153,10 @@ def widen_accepted(prompt_id: str, category: str, items: list[dict], accepted: l
         take(lambda entry: entry.get("role") == "waste_plastic")
     elif prompt_id == "waste_can":
         take(lambda entry: entry.get("role") == "waste_can")
+    elif prompt_id == "waste_bottle":
+        take(lambda entry: entry.get("role") == "waste_bottle")
+    elif prompt_id == "waste_clothes":
+        take(lambda entry: entry.get("role") == "waste_clothes")
     elif prompt_id == "waste_gadget":
         take(lambda entry: entry.get("role") == "waste_gadget")
     elif prompt_id == "waste_bag":
@@ -804,17 +1166,47 @@ def widen_accepted(prompt_id: str, category: str, items: list[dict], accepted: l
     elif prompt_id == "shop_drink_pack":
         take(lambda entry: entry["id"] in {"pet_tray", "polystyrene_cup"})
     elif prompt_id == "shop_upgrade":
-        take(lambda entry: entry["id"] == "lithium_battery")
+        take(lambda entry: entry.get("role") == "gadget" or entry["id"] == "lithium_battery")
+    elif prompt_id == "shop_top":
+        take(lambda entry: entry.get("role") == "clothing_top")
+    elif prompt_id == "shop_trousers":
+        take(lambda entry: entry.get("role") == "clothing_trousers")
+    elif prompt_id == "shop_coat":
+        take(lambda entry: entry.get("role") == "clothing_coat")
+    elif prompt_id in {"home_heat_hour", "wild_heat_or_layer"}:
+        take(lambda entry: entry.get("role") == "heat")
+    elif prompt_id == "wild_night":
+        take(lambda entry: entry.get("role") == "night")
     elif prompt_id == "home_light":
         take(lambda entry: entry.get("role") == "light")
     elif prompt_id == "home_cook":
-        take(lambda entry: entry.get("role") == "cook")
+        take(lambda entry: entry.get("role") in {"cook", "grid_cook"})
+    elif prompt_id == "home_laundry_wash":
+        take(lambda entry: entry.get("role") == "grid_wash")
+    elif prompt_id == "home_laundry_dry":
+        take(lambda entry: entry.get("role") == "grid_dry")
+    elif prompt_id == "home_hot_drink":
+        take(lambda entry: entry.get("role") == "grid_boil")
+    elif prompt_id == "home_wash_body":
+        take(lambda entry: entry.get("role") == "grid_body")
     elif prompt_id == "home_evening_screen":
-        take(lambda entry: entry["id"] in {"phone_scroll", "stream_phone"})
+        take(lambda entry: entry.get("role") == "grid_screen" or entry["id"] in {"phone_scroll", "stream_phone"})
     elif prompt_id == "digital_play":
-        take(lambda entry: entry["id"] == "offline_evening")
+        take(lambda entry: entry.get("role") == "grid_play" or entry["id"] == "offline_evening")
     elif prompt_id == "digital_background":
-        take(lambda entry: entry["id"] in {"fridge_day", "games_console"})
+        take(lambda entry: entry.get("role") == "grid_background" or entry["id"] in {"fridge_day", "games_console"})
+    elif prompt_id == "digital_work":
+        take(lambda entry: entry.get("role") == "grid_work")
+    elif prompt_id in {"digital_watch", "digital_evening"}:
+        take(lambda entry: entry.get("role") == "grid_watch")
+    elif prompt_id == "digital_call":
+        take(lambda entry: entry.get("role") == "grid_call")
+    elif prompt_id == "digital_read":
+        take(lambda entry: entry.get("role") == "grid_read")
+    elif prompt_id == "digital_download":
+        take(lambda entry: entry.get("role") == "grid_download")
+    elif prompt_id == "wild_screen_off":
+        take(lambda entry: entry.get("role") in {"grid_background", "grid_screen"})
     elif prompt_id == "food_breakfast":
         take(lambda entry: entry["id"] in {"other_fruit", "agb_13004"})
     elif prompt_id == "wild_gift":

@@ -58,6 +58,20 @@ test("common typed answers hit the intended item", () => {
   assert.ok(matcher.search("car", purchase.accepted_items).kg_co2e > 1000);
 });
 
+test("most prompts accept at least a hundred answers", () => {
+  const thin = new Set([
+    "shop_phone", "shop_trousers", "shop_bag", "shop_drink_pack", "shop_read", "shop_coat", "shop_top", "shop_upgrade",
+    "waste_clothes", "waste_bottle", "waste_gadget", "waste_can", "waste_paper", "waste_food", "waste_plastic",
+    "wild_leftover", "wild_night",
+  ]);
+  for (const prompt of prompts) {
+    if (thin.has(prompt.id)) continue;
+    assert.ok(prompt.accepted_items.length >= 100, `${prompt.id} has ${prompt.accepted_items.length}`);
+  }
+  assert.ok(prompts.find((entry) => entry.id === "transport_cross_town").accepted_items.length >= 100);
+  assert.ok(prompts.find((entry) => entry.id === "wild_parcel").accepted_items.length >= 100);
+});
+
 test("researched answers are in the database with scores", () => {
   const dinner = prompts.find((entry) => entry.id === "food_dinner_protein");
   const drink = prompts.find((entry) => entry.id === "food_drink");
