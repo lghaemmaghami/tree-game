@@ -39,6 +39,12 @@ function typoLimit(text) {
   return 2;
 }
 
+function containsPhrase(haystack, needle) {
+  if (!haystack || !needle) return false;
+  const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?:^|\\s)${escaped}(?:\\s|$)`).test(haystack);
+}
+
 export function createMatcher(items, aliases) {
   const byId = Object.fromEntries(items.map((item) => [item.id, item]));
   const records = recordsFor(items, aliases);
@@ -91,8 +97,12 @@ export function createMatcher(items, aliases) {
     const hits = fuse.search(text);
     const best = hits[0];
     if (!best || best.score > 0.38) return null;
-    const contained = hits.find((hit) => hit.item.text.includes(text) || text.includes(hit.item.text));
+    const contained = hits.find((hit) => containsPhrase(hit.item.text, text) || containsPhrase(text, hit.item.text));
     const chosen = contained && contained.score <= best.score + 0.08 ? contained : best;
+    // A short word must not match just because those letters sit inside a longer word.
+    if (!contained && text.length <= 4 && !chosen.item.text.split(/\s+/).some((word) => word === text || editDistance(word, text) <= typoLimit(text))) {
+      return null;
+    }
     return byId[chosen.item.id] || null;
   }
 
