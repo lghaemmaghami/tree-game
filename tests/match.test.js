@@ -31,6 +31,15 @@ test("close typos still match", () => {
   assert.equal(matcher.search("SUVV", travel.accepted_items)?.id, "us_light_truck");
 });
 
+test("everyday names match the wider answer bank", () => {
+  const dinner = prompts.find((entry) => entry.id === "food_dinner_protein");
+  const drink = prompts.find((entry) => entry.id === "food_drink");
+  const night = prompts.find((entry) => entry.id === "wild_night");
+  assert.equal(matcher.search("pizza", dinner.accepted_items)?.id, "cheese_pizza");
+  assert.equal(matcher.search("water", drink.accepted_items)?.id, "tap_water");
+  assert.equal(matcher.search("hotel in Japan", night.accepted_items)?.id, "hotel_japan");
+});
+
 test("unknown answers do not match", () => {
   const prompt = prompts.find((entry) => entry.id === "transport_cross_town");
   assert.equal(matcher.search("teleporter", prompt.accepted_items), null);

@@ -1,5 +1,5 @@
-const CACHE = "treevia-v1";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./fonts/nunito-latin.woff2"];
+const CACHE = "treevia-v2";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));

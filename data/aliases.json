@@ -15,6 +15,9 @@
     "beef",
     "beef (beef herd)",
     "beef burger patty",
+    "beef steak",
+    "ground beef",
+    "minced beef",
     "roast beef",
     "steak"
   ],
@@ -62,7 +65,9 @@
     "orange"
   ],
   "coffee": [
+    "black coffee",
     "coffee",
+    "cup of coffee",
     "espresso",
     "latte coffee"
   ],
@@ -77,8 +82,10 @@
     "omelette"
   ],
   "fish_farmed": [
+    "cod",
     "farmed fish",
     "fish",
+    "fish dinner",
     "salmon",
     "trout"
   ],
@@ -102,6 +109,7 @@
     "cow milk",
     "cow's milk",
     "dairy milk",
+    "glass of milk",
     "milk",
     "whole milk"
   ],
@@ -150,10 +158,13 @@
   ],
   "pig_meat": [
     "bacon",
+    "gammon",
     "ham",
     "pig",
     "pig meat",
     "pork",
+    "pork chop",
+    "pork dinner",
     "sausage"
   ],
   "potatoes": [
@@ -165,7 +176,10 @@
   "poultry": [
     "chicken",
     "chicken breast",
+    "chicken dinner",
+    "grilled chicken",
     "poultry",
+    "roast chicken",
     "turkey"
   ],
   "prawns": [
@@ -204,6 +218,8 @@
     "bread",
     "pasta",
     "rye",
+    "sandwich bread",
+    "slice of bread",
     "toast",
     "wheat",
     "wheat and rye"
@@ -1080,5 +1096,551 @@
   "epa_can_recycle": [
     "us can recycling",
     "us recycle a drink can"
+  ],
+  "cheese_pizza": [
+    "cheese pizza",
+    "margherita",
+    "pizza"
+  ],
+  "pepperoni_pizza": [
+    "meat pizza",
+    "pepperoni pizza"
+  ],
+  "tomato_pasta": [
+    "pasta",
+    "pasta with tomato sauce",
+    "spaghetti",
+    "tomato pasta"
+  ],
+  "mac_and_cheese": [
+    "mac and cheese",
+    "macaroni",
+    "macaroni cheese"
+  ],
+  "chicken_curry": [
+    "chicken curry",
+    "curry"
+  ],
+  "beef_stew": [
+    "beef casserole",
+    "beef stew",
+    "stew"
+  ],
+  "lamb_curry": [
+    "lamb curry"
+  ],
+  "vegetable_curry": [
+    "chickpea curry",
+    "veg curry",
+    "vegetable curry"
+  ],
+  "fish_curry": [
+    "fish curry",
+    "salmon curry"
+  ],
+  "rice_and_beans": [
+    "beans and rice",
+    "rice and beans"
+  ],
+  "fried_rice": [
+    "egg fried rice",
+    "fried rice"
+  ],
+  "chicken_rice": [
+    "chicken and rice",
+    "chicken rice"
+  ],
+  "tofu_stir_fry": [
+    "tofu and rice",
+    "tofu stir fry"
+  ],
+  "bean_burrito": [
+    "bean burrito",
+    "burrito"
+  ],
+  "beef_burrito": [
+    "beef burrito"
+  ],
+  "jacket_potato": [
+    "baked potato",
+    "jacket potato",
+    "jacket potato with cheese"
+  ],
+  "bacon_sandwich": [
+    "bacon",
+    "bacon butty",
+    "bacon sandwich"
+  ],
+  "ham_sandwich": [
+    "ham sandwich"
+  ],
+  "blt": [
+    "bacon lettuce tomato",
+    "blt",
+    "blt sandwich"
+  ],
+  "tuna_sandwich": [
+    "tuna",
+    "tuna sandwich"
+  ],
+  "falafel_wrap": [
+    "falafel",
+    "falafel wrap"
+  ],
+  "hummus_snack": [
+    "houmous",
+    "hummus",
+    "hummus and bread"
+  ],
+  "tomato_soup": [
+    "soup",
+    "tomato soup"
+  ],
+  "mushroom_pasta": [
+    "mushroom pasta"
+  ],
+  "full_breakfast": [
+    "cooked breakfast",
+    "fry up",
+    "fry-up",
+    "full english"
+  ],
+  "beans_on_toast": [
+    "beans on toast"
+  ],
+  "porridge_fruit": [
+    "oats and berries",
+    "porridge with fruit"
+  ],
+  "yoghurt_pot": [
+    "yoghurt",
+    "yogurt"
+  ],
+  "apple_juice": [
+    "apple juice",
+    "juice"
+  ],
+  "orange_juice": [
+    "orange juice"
+  ],
+  "tap_water": [
+    "glass of water",
+    "tap water",
+    "water"
+  ],
+  "hybrid_car_desnz": [
+    "hybrid car",
+    "regular hybrid",
+    "self charging hybrid"
+  ],
+  "average_car": [
+    "any car",
+    "average car",
+    "average car, fuel unknown"
+  ],
+  "motorbike_small": [
+    "125cc",
+    "moped",
+    "small motorbike"
+  ],
+  "motorbike_medium": [
+    "medium motorbike"
+  ],
+  "motorbike_large": [
+    "large motorbike",
+    "superbike"
+  ],
+  "bus_london": [
+    "london bus",
+    "red bus"
+  ],
+  "bus_local": [
+    "local bus",
+    "local bus outside london",
+    "town bus"
+  ],
+  "ferry_car": [
+    "car ferry",
+    "ferry with a car",
+    "ferry with car"
+  ],
+  "dress_new": [
+    "dress",
+    "new dress"
+  ],
+  "trousers_new": [
+    "chinos",
+    "new trousers",
+    "pants",
+    "trousers"
+  ],
+  "shirt_new": [
+    "blouse",
+    "new blouse",
+    "new shirt",
+    "shirt"
+  ],
+  "socks_new": [
+    "new socks",
+    "sock",
+    "socks"
+  ],
+  "jumper_secondhand": [
+    "second hand jumper",
+    "second-hand jumper",
+    "thrift sweater",
+    "used jumper"
+  ],
+  "shoes_secondhand": [
+    "second hand shoes",
+    "second-hand shoes",
+    "thrift trainers",
+    "used shoes"
+  ],
+  "paper_bag": [
+    "paper bag",
+    "paper carrier",
+    "paper shopping bag"
+  ],
+  "paper_bag_recycled": [
+    "recycled paper bag"
+  ],
+  "hardback_book": [
+    "hardback",
+    "hardcover",
+    "new hardback book"
+  ],
+  "newspaper": [
+    "newspaper",
+    "paper"
+  ],
+  "magazine": [
+    "magazine"
+  ],
+  "hdpe_bottle": [
+    "hdpe bottle",
+    "hdpe plastic bottle",
+    "milk bottle",
+    "shampoo bottle"
+  ],
+  "yoghurt_pot_pack": [
+    "plastic yoghurt pot",
+    "yoghurt pot",
+    "yogurt pot"
+  ],
+  "glass_jar": [
+    "glass jar",
+    "jar"
+  ],
+  "aluminium_foil": [
+    "aluminium foil",
+    "foil",
+    "tin foil"
+  ],
+  "food_tin": [
+    "food tin",
+    "mixed metal food can",
+    "tin of beans"
+  ],
+  "alkaline_batteries": [
+    "aa batteries",
+    "alkaline batteries",
+    "batteries"
+  ],
+  "electric_kettle_new": [
+    "buy kettle",
+    "new electric kettle",
+    "new kettle"
+  ],
+  "phone_repair": [
+    "fix phone",
+    "phone repair",
+    "repair phone",
+    "repair the phone"
+  ],
+  "books_recycle": [
+    "book recycling",
+    "recycle books"
+  ],
+  "books_landfill": [
+    "bin books",
+    "books in the landfill bin",
+    "landfill books"
+  ],
+  "books_burn": [
+    "books sent for incineration",
+    "burn books",
+    "incinerate books"
+  ],
+  "board_recycle": [
+    "cardboard recycling",
+    "recycle cardboard"
+  ],
+  "board_landfill": [
+    "bin cardboard",
+    "cardboard in the landfill bin",
+    "landfill cardboard"
+  ],
+  "steel_recycle": [
+    "recycle a steel can",
+    "recycle steel can",
+    "recycle tin"
+  ],
+  "steel_landfill": [
+    "bin tin",
+    "landfill tin",
+    "steel can in the landfill bin"
+  ],
+  "garden_ad": [
+    "garden food caddy",
+    "garden waste to anaerobic digestion"
+  ],
+  "plastic_burn": [
+    "burn plastic",
+    "incinerate plastic",
+    "plastic sent for incineration"
+  ],
+  "glass_burn": [
+    "burn glass",
+    "glass sent for incineration"
+  ],
+  "can_burn": [
+    "burn can",
+    "drink can sent for incineration"
+  ],
+  "clothes_burn": [
+    "burn clothes",
+    "clothes sent for incineration",
+    "incinerate clothes"
+  ],
+  "paper_burn": [
+    "burn paper",
+    "incinerate paper",
+    "paper sent for incineration"
+  ],
+  "food_home_compost": [
+    "compost bin",
+    "home compost",
+    "home compost food scraps"
+  ],
+  "tablet_hour": [
+    "ipad",
+    "tablet"
+  ],
+  "monitor_hour": [
+    "computer monitor",
+    "monitor",
+    "screen"
+  ],
+  "printer_hour": [
+    "printer",
+    "printer left on"
+  ],
+  "game_handheld": [
+    "handheld console",
+    "handheld games console",
+    "nintendo",
+    "switch"
+  ],
+  "tv_standby": [
+    "standby tv",
+    "television on standby",
+    "tv standby"
+  ],
+  "wifi_call": [
+    "voice call",
+    "voice call on wifi",
+    "whatsapp call",
+    "wifi call"
+  ],
+  "podcast": [
+    "listening to a podcast",
+    "podcast",
+    "radio app"
+  ],
+  "music_stream": [
+    "music stream",
+    "spotify",
+    "streaming music"
+  ],
+  "hotel_uk_london": [
+    "hotel in uk (london)",
+    "hotel night in uk (london)",
+    "uk (london) hotel"
+  ],
+  "hotel_australia": [
+    "australia hotel",
+    "hotel in australia",
+    "hotel night in australia"
+  ],
+  "hotel_belgium": [
+    "belgium hotel",
+    "hotel in belgium",
+    "hotel night in belgium"
+  ],
+  "hotel_brazil": [
+    "brazil hotel",
+    "hotel in brazil",
+    "hotel night in brazil"
+  ],
+  "hotel_canada": [
+    "canada hotel",
+    "hotel in canada",
+    "hotel night in canada"
+  ],
+  "hotel_chile": [
+    "chile hotel",
+    "hotel in chile",
+    "hotel night in chile"
+  ],
+  "hotel_china": [
+    "china hotel",
+    "hotel in china",
+    "hotel night in china"
+  ],
+  "hotel_colombia": [
+    "colombia hotel",
+    "hotel in colombia",
+    "hotel night in colombia"
+  ],
+  "hotel_costa_rica": [
+    "costa rica hotel",
+    "hotel in costa rica",
+    "hotel night in costa rica"
+  ],
+  "hotel_egypt": [
+    "egypt hotel",
+    "hotel in egypt",
+    "hotel night in egypt"
+  ],
+  "hotel_germany": [
+    "germany hotel",
+    "hotel in germany",
+    "hotel night in germany"
+  ],
+  "hotel_hong_kong_china": [
+    "hong kong, china hotel",
+    "hotel in hong kong, china",
+    "hotel night in hong kong, china"
+  ],
+  "hotel_india": [
+    "hotel in india",
+    "hotel night in india",
+    "india hotel"
+  ],
+  "hotel_indonesia": [
+    "hotel in indonesia",
+    "hotel night in indonesia",
+    "indonesia hotel"
+  ],
+  "hotel_italy": [
+    "hotel in italy",
+    "hotel night in italy",
+    "italy hotel"
+  ],
+  "hotel_japan": [
+    "hotel in japan",
+    "hotel night in japan",
+    "japan hotel"
+  ],
+  "hotel_jordan": [
+    "hotel in jordan",
+    "hotel night in jordan",
+    "jordan hotel"
+  ],
+  "hotel_korea": [
+    "hotel in korea",
+    "hotel night in korea",
+    "korea hotel"
+  ],
+  "hotel_malaysia": [
+    "hotel in malaysia",
+    "hotel night in malaysia",
+    "malaysia hotel"
+  ],
+  "hotel_maldives": [
+    "hotel in maldives",
+    "hotel night in maldives",
+    "maldives hotel"
+  ],
+  "hotel_mexico": [
+    "hotel in mexico",
+    "hotel night in mexico",
+    "mexico hotel"
+  ],
+  "hotel_netherlands": [
+    "hotel in netherlands",
+    "hotel night in netherlands",
+    "netherlands hotel"
+  ],
+  "hotel_oman": [
+    "hotel in oman",
+    "hotel night in oman",
+    "oman hotel"
+  ],
+  "hotel_philippines": [
+    "hotel in philippines",
+    "hotel night in philippines",
+    "philippines hotel"
+  ],
+  "hotel_portugal": [
+    "hotel in portugal",
+    "hotel night in portugal",
+    "portugal hotel"
+  ],
+  "hotel_qatar": [
+    "hotel in qatar",
+    "hotel night in qatar",
+    "qatar hotel"
+  ],
+  "hotel_russian_federation": [
+    "hotel in russian federation",
+    "hotel night in russian federation",
+    "russian federation hotel"
+  ],
+  "hotel_saudi_arabia": [
+    "hotel in saudi arabia",
+    "hotel night in saudi arabia",
+    "saudi arabia hotel"
+  ],
+  "hotel_singapore": [
+    "hotel in singapore",
+    "hotel night in singapore",
+    "singapore hotel"
+  ],
+  "hotel_south_africa": [
+    "hotel in south africa",
+    "hotel night in south africa",
+    "south africa hotel"
+  ],
+  "hotel_spain": [
+    "hotel in spain",
+    "hotel night in spain",
+    "spain hotel"
+  ],
+  "hotel_switzerland": [
+    "hotel in switzerland",
+    "hotel night in switzerland",
+    "switzerland hotel"
+  ],
+  "hotel_thailand": [
+    "hotel in thailand",
+    "hotel night in thailand",
+    "thailand hotel"
+  ],
+  "hotel_turkey": [
+    "hotel in turkey",
+    "hotel night in turkey",
+    "turkey hotel"
+  ],
+  "hotel_united_arab_emirates": [
+    "hotel in united arab emirates",
+    "hotel night in united arab emirates",
+    "united arab emirates hotel"
+  ],
+  "hotel_vietnam": [
+    "hotel in vietnam",
+    "hotel night in vietnam",
+    "vietnam hotel"
   ]
 }

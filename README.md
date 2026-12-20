@@ -32,7 +32,7 @@ npm run build
 ## Defaults
 
 - There is no daily carbon budget. Height comes from the score.
-- Answers are free text, with suggestions you can tap.
+- Answers are typed in. The game does not show a list of choices.
 - Footprints are global averages, with US EPA factors added for some travel, waste, and heating answers. Region packs are left for later.
 
 ## Hosting

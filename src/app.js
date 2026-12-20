@@ -280,7 +280,6 @@ function renderPlay() {
     return;
   }
   const category = CATEGORIES.find((entry) => entry.id === prompt.category);
-  const suggestions = state.matcher.suggest(state.query, prompt.accepted_items, 6);
   const reveal = state.reveal;
 
   app.innerHTML = `
@@ -305,11 +304,6 @@ function renderPlay() {
           <form class="answer-form" data-answer-form>
             <label for="answer">Your answer</label>
             <input id="answer" name="answer" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" value="${escapeAttr(state.query)}" placeholder="Type an answer" />
-            <div class="suggest" role="listbox" aria-label="Suggestions">
-              ${suggestions
-                .map((item) => `<button type="button" class="chip" data-suggest="${escapeAttr(item.label)}">${escapeHtml(item.label)}</button>`)
-                .join("")}
-            </div>
             <p class="form-message" role="status">${escapeHtml(state.message)}</p>
             <button class="primary" type="submit">Reveal footprint</button>
           </form>`
@@ -331,12 +325,6 @@ function renderPlay() {
     input?.focus();
     input?.addEventListener("input", (event) => {
       state.query = event.target.value;
-      const box = document.querySelector(".suggest");
-      if (!box) return;
-      const next = state.matcher.suggest(state.query, prompt.accepted_items, 6);
-      box.innerHTML = next
-        .map((item) => `<button type="button" class="chip" data-suggest="${escapeAttr(item.label)}">${escapeHtml(item.label)}</button>`)
-        .join("");
     });
   }
 }
@@ -472,7 +460,7 @@ function renderAbout() {
       <p>Rarity in this version comes from curated priors, not live player counts. Nothing you type is sent to a server. Progress stays in this browser.</p>
       <p>Unmatched answers logged on this device: ${state.store.unmatched.length}.</p>
       <h3>Defaults for open questions</h3>
-      <p>Answers are free text with suggestions. Most footprints are global averages. Some travel, waste, and heating answers use US EPA factors, and those items say so on the reveal.</p>
+      <p>Answers are typed in. Nothing is offered as a multiple-choice list. Most footprints are global averages. Some travel, waste, and heating answers use US EPA factors, and those items say so on the reveal.</p>
     </section>
   `;
 }
@@ -520,14 +508,6 @@ function onClick(event) {
   const goTarget = event.target.closest("[data-go]");
   if (goTarget) {
     go(goTarget.getAttribute("data-go"));
-    return;
-  }
-  const suggest = event.target.closest("[data-suggest]");
-  if (suggest) {
-    state.query = suggest.getAttribute("data-suggest");
-    const input = document.querySelector("#answer");
-    if (input) input.value = state.query;
-    submitAnswer(state.query);
     return;
   }
   if (event.target.closest("[data-next]")) {

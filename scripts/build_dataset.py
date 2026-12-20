@@ -577,70 +577,432 @@ def build_wildcard_items(desnz_rows) -> list[dict]:
     return items
 
 
+def slug(value: str) -> str:
+    cleaned = "".join(char.lower() if char.isalnum() else "_" for char in value)
+    return "_".join(part for part in cleaned.split("_") if part)
+
+
+def expand_answer_bank(items: list[dict], desnz_rows, grid_kg: float, grid_year: str) -> None:
+    """Add everyday answers that the first dataset left out.
+
+    New figures come from the same bundled DESNZ tables, from Poore & Nemecek
+    ingredient footprints, or from the world grid factor already used for devices.
+    """
+    existing = {entry["id"] for entry in items}
+    per_kg = {}
+    rows = {row["Entity"]: row for row in read_csv(RAW / "owid-food-ghg-per-kg.csv")}
+    for entity, meta in FOOD_SERVINGS.items():
+        per_kg[meta[0]] = float(rows[entity]["Greenhouse gas emissions per kilogram"])
+
+    def add(entry: dict) -> None:
+        if entry["id"] in existing:
+            raise SystemExit(f"Expanded item duplicates {entry['id']}")
+        existing.add(entry["id"])
+        items.append(entry)
+
+    def meal(item_id, label, aliases, parts, fact, unit="one plate"):
+        kg = 0.0
+        notes = []
+        for part_id, grams in parts:
+            kg += per_kg[part_id] * grams / 1000.0
+            notes.append(f"{grams} g {part_id}")
+        add(
+            item(
+                id=item_id,
+                label=label,
+                aliases=aliases,
+                category="food",
+                unit=unit,
+                kg_co2e=kg,
+                source="poore_nemecek_2018",
+                source_url=OWID_FOOD_URL,
+                confidence="medium",
+                notes="Composed from Poore & Nemecek ingredient footprints: " + ", ".join(notes) + ". Estimate, not a branded product LCA.",
+                fact=fact,
+            )
+        )
+
+    meals = [
+        ("cheese_pizza", "Cheese pizza", ["pizza", "cheese pizza", "margherita"], [("wheat", 120), ("cheese", 40), ("tomatoes", 50)], "On a cheese pizza, the cheese usually outweighs the base."),
+        ("pepperoni_pizza", "Pepperoni pizza", ["pepperoni pizza", "meat pizza"], [("wheat", 120), ("cheese", 40), ("pig_meat", 30), ("tomatoes", 40)], "Adding cured pork raises a pizza above a plain cheese pizza."),
+        ("tomato_pasta", "Tomato pasta", ["pasta", "spaghetti", "pasta with tomato sauce"], [("wheat", 90), ("tomatoes", 80), ("onions", 20)], "Pasta with tomato sauce is a low-carbon dinner if it has no cheese or meat."),
+        ("mac_and_cheese", "Macaroni cheese", ["mac and cheese", "macaroni cheese", "macaroni"], [("wheat", 90), ("cheese", 45), ("milk", 40)], "The cheese and milk do most of the work in macaroni cheese."),
+        ("chicken_curry", "Chicken curry", ["chicken curry", "curry"], [("poultry", 140), ("rice", 75), ("onions", 30), ("tomatoes", 40)], "A chicken curry is usually far below the same plate made with beef or lamb."),
+        ("beef_stew", "Beef stew", ["beef stew", "stew", "beef casserole"], [("beef_herd", 140), ("potatoes", 120), ("root_veg", 40), ("onions", 30)], "The beef dominates a stew, even when the vegetables are a large share of the plate."),
+        ("lamb_curry", "Lamb curry", ["lamb curry"], [("lamb", 140), ("rice", 75), ("onions", 30), ("tomatoes", 40)], "Lamb is a ruminant meat, so a lamb curry stays high even with rice."),
+        ("vegetable_curry", "Vegetable curry", ["vegetable curry", "veg curry", "chickpea curry"], [("pulses", 80), ("rice", 75), ("other_vegetables", 60), ("tomatoes", 40), ("onions", 20)], "A pulse and vegetable curry is one of the lower-carbon hot meals in this set."),
+        ("fish_curry", "Fish curry", ["fish curry", "salmon curry"], [("fish_farmed", 140), ("rice", 75), ("tomatoes", 40), ("onions", 20)], "Fish curry usually sits between a vegetable curry and a beef stew."),
+        ("rice_and_beans", "Rice and beans", ["rice and beans", "beans and rice"], [("rice", 75), ("pulses", 80)], "Rice and beans make a filling plate without meat."),
+        ("fried_rice", "Egg fried rice", ["fried rice", "egg fried rice"], [("rice", 80), ("eggs", 50), ("peas", 30), ("onions", 20)], "Egg fried rice stays modest unless a large portion of meat is added."),
+        ("chicken_rice", "Chicken and rice", ["chicken and rice", "chicken rice"], [("poultry", 140), ("rice", 75), ("other_vegetables", 50)], "Chicken and rice is a common dinner and usually well below beef."),
+        ("tofu_stir_fry", "Tofu stir fry", ["tofu stir fry", "tofu and rice"], [("tofu", 140), ("rice", 75), ("other_vegetables", 80)], "Tofu with rice and vegetables is a low-carbon hot meal."),
+        ("bean_burrito", "Bean burrito", ["burrito", "bean burrito"], [("wheat", 70), ("pulses", 80), ("rice", 40), ("tomatoes", 20)], "A bean burrito gets most of its protein from pulses."),
+        ("beef_burrito", "Beef burrito", ["beef burrito"], [("wheat", 70), ("beef_herd", 90), ("rice", 40), ("cheese", 15)], "A beef burrito carries the footprint of the beef, not just the tortilla."),
+        ("jacket_potato", "Jacket potato with cheese", ["jacket potato", "baked potato"], [("potatoes", 250), ("cheese", 30)], "The potato is low-carbon; a cheese topping is the heavier part."),
+        ("bacon_sandwich", "Bacon sandwich", ["bacon sandwich", "bacon butty", "bacon"], [("wheat", 70), ("pig_meat", 40)], "Bacon is a smaller meat portion than a steak, and the footprint follows that."),
+        ("ham_sandwich", "Ham sandwich", ["ham sandwich"], [("wheat", 70), ("pig_meat", 40), ("other_vegetables", 15)], "A ham sandwich is usually well below a beef burger."),
+        ("blt", "BLT sandwich", ["blt", "bacon lettuce tomato"], [("wheat", 70), ("pig_meat", 35), ("tomatoes", 30), ("other_vegetables", 15)], "A BLT stays in the pork range, not the beef range."),
+        ("tuna_sandwich", "Tuna sandwich", ["tuna sandwich", "tuna"], [("wheat", 70), ("fish_farmed", 60)], "Tinned or farmed fish keeps a sandwich below most meat fillings. This uses the farmed-fish factor as a proxy."),
+        ("falafel_wrap", "Falafel wrap", ["falafel", "falafel wrap"], [("wheat", 70), ("pulses", 70), ("other_vegetables", 30)], "Falafel is a pulse food, so the wrap stays low-carbon."),
+        ("hummus_snack", "Hummus and bread", ["hummus", "houmous"], [("pulses", 40), ("wheat", 40)], "Hummus is mostly chickpeas, so a snack portion stays small.", "one snack"),
+        ("tomato_soup", "Tomato soup", ["tomato soup", "soup"], [("tomatoes", 200), ("onions", 20), ("wheat", 30)], "A vegetable soup is a low-carbon hot meal.", "one bowl"),
+        ("mushroom_pasta", "Mushroom pasta", ["mushroom pasta"], [("wheat", 90), ("other_vegetables", 80), ("tomatoes", 30)], "Mushrooms are scored here with the other-vegetables factor."),
+        ("full_breakfast", "Cooked breakfast", ["full english", "cooked breakfast", "fry up", "fry-up"], [("eggs", 100), ("pig_meat", 40), ("wheat", 50), ("tomatoes", 40)], "A cooked breakfast is higher than porridge, mostly because of the eggs and bacon.", "one breakfast"),
+        ("beans_on_toast", "Beans on toast", ["beans on toast"], [("pulses", 120), ("wheat", 60)], "Beans on toast is a low-carbon lunch or breakfast.", "one plate"),
+        ("porridge_fruit", "Porridge with fruit", ["porridge with fruit", "oats and berries"], [("oatmeal", 40), ("berries", 40)], "Adding fruit to plain oats keeps breakfast low-carbon.", "one bowl"),
+        ("yoghurt_pot", "Yoghurt", ["yoghurt", "yogurt"], [("milk", 125)], "Yoghurt is scored from the milk footprint of a small pot.", "one pot"),
+        ("apple_juice", "Apple juice", ["apple juice", "juice"], [("apple", 200)], "A glass of juice is scored from the fruit footprint of 200 g of apples. Processing is not separated.", "one glass"),
+        ("orange_juice", "Orange juice", ["orange juice"], [("citrus", 200)], "Orange juice is scored from the citrus footprint of 200 g of fruit. Processing is not separated.", "one glass"),
+    ]
+    for meal_args in meals:
+        meal(*meal_args)
+
+    water_supply = desnz_factor(desnz_rows, level1="Water supply", level3="Water supply", uom="cubic metres")
+    water_treat = desnz_factor(desnz_rows, level1="Water treatment", level3="Water treatment", uom="cubic metres")
+    add(
+        item(
+            id="tap_water",
+            label="Tap water",
+            aliases=["water", "tap water", "glass of water"],
+            category="food",
+            unit="one glass",
+            kg_co2e=0.00025 * (water_supply + water_treat),
+            source="desnz_2025",
+            source_url=DESNZ_URL,
+            confidence="medium",
+            notes=f"250 ml of tap water × DESNZ 2025 water supply {water_supply} and treatment {water_treat} kg CO2e per cubic metre.",
+            fact="Tap water is one of the lowest-carbon drinks in this set.",
+        )
+    )
+
+    def trip(item_id, label, aliases, kg_per_km, notes, fact, confidence="high"):
+        add(
+            item(
+                id=item_id,
+                label=label,
+                aliases=aliases,
+                category="transport",
+                unit="one 10 km trip",
+                kg_co2e=kg_per_km * 10,
+                source="desnz_2025",
+                source_url=DESNZ_URL,
+                confidence=confidence,
+                notes=notes,
+                fact=fact,
+            )
+        )
+
+    hybrid = desnz_factor(desnz_rows, level1="Passenger vehicles", level3="Average car", column="Hybrid", uom="km")
+    average_car = desnz_factor(desnz_rows, level1="Passenger vehicles", level3="Average car", column="Unknown", uom="km")
+    bike_small = desnz_factor(desnz_rows, level1="Business travel- land", level2="Motorbike", level3="Small", uom="km")
+    bike_medium = desnz_factor(desnz_rows, level1="Business travel- land", level2="Motorbike", level3="Medium", uom="km")
+    bike_large = desnz_factor(desnz_rows, level1="Business travel- land", level2="Motorbike", level3="Large", uom="km")
+    london_bus = desnz_factor(desnz_rows, level1="Business travel- land", level2="Bus", level3="Local London bus", uom="passenger.km")
+    local_bus = desnz_factor(desnz_rows, level1="Business travel- land", level2="Bus", level3="Local bus (not London)", uom="passenger.km")
+    ferry_car = desnz_factor(desnz_rows, level1="Business travel- sea", level3="Car passenger", uom="passenger.km")
+    trip("hybrid_car_desnz", "Hybrid car", ["hybrid car", "regular hybrid", "self charging hybrid"], hybrid, f"DESNZ 2025 average hybrid car {hybrid} kg CO2e/km × 10 km.", "A hybrid that is not plugged in still burns fuel, so it sits between a petrol car and a plug-in hybrid.")
+    trip("average_car", "Average car, fuel unknown", ["average car", "any car"], average_car, f"DESNZ 2025 average car of unknown fuel {average_car} kg CO2e/km × 10 km.", "If the fuel is unknown, the DESNZ average-car factor is the fair comparison.")
+    trip("motorbike_small", "Small motorbike", ["small motorbike", "moped", "125cc"], bike_small, f"DESNZ 2025 small motorbike {bike_small} kg CO2e/km × 10 km.", "A small motorbike or moped is lower than a large motorcycle for the same distance.")
+    trip("motorbike_medium", "Medium motorbike", ["medium motorbike"], bike_medium, f"DESNZ 2025 medium motorbike {bike_medium} kg CO2e/km × 10 km.", "A medium motorbike sits between a moped and a large motorcycle.")
+    trip("motorbike_large", "Large motorbike", ["large motorbike", "superbike"], bike_large, f"DESNZ 2025 large motorbike {bike_large} kg CO2e/km × 10 km.", "A large motorbike can approach a small car on these factors.")
+    trip("bus_london", "London bus", ["london bus", "red bus"], london_bus, f"DESNZ 2025 London bus {london_bus} kg CO2e per passenger-km × 10 km.", "London buses are lower per passenger-km than the UK local-bus average.")
+    trip("bus_local", "Local bus outside London", ["local bus", "town bus"], local_bus, f"DESNZ 2025 local bus outside London {local_bus} kg CO2e per passenger-km × 10 km.", "A local bus outside London is higher per passenger-km than the London figure, often because fewer people are on board.")
+    trip("ferry_car", "Ferry with a car", ["car ferry", "ferry with car"], ferry_car, f"DESNZ 2025 ferry car passenger {ferry_car} kg CO2e per passenger-km × 10 km.", "Taking a car on a ferry is much higher than crossing as a foot passenger.")
+
+    clothing = desnz_factor(desnz_rows, level1="Material use", level2="Other", level3="Clothing", column="Primary material production", uom="tonnes")
+    clothing_reuse = desnz_factor(desnz_rows, level1="Material use", level2="Other", level3="Clothing", column="Re-used", uom="tonnes")
+    paper = desnz_factor(desnz_rows, level1="Material use", level2="Paper", level3="Paper and board: paper", column="Primary material production", uom="tonnes")
+    paper_recycled = desnz_factor(desnz_rows, level1="Material use", level2="Paper", level3="Paper and board: paper", column="Closed-loop source", uom="tonnes")
+    board = desnz_factor(desnz_rows, level1="Material use", level2="Paper", level3="Paper and board: board", column="Primary material production", uom="tonnes")
+    pet = desnz_factor(desnz_rows, level1="Material use", level2="Plastic", level3="Plastics: PET (incl. forming)", column="Primary material production", uom="tonnes")
+    hdpe = desnz_factor(desnz_rows, level1="Material use", level2="Plastic", level3="Plastics: HDPE (incl. forming)", column="Primary material production", uom="tonnes")
+    pp = desnz_factor(desnz_rows, level1="Material use", level2="Plastic", level3="Plastics: PP (incl. forming)", column="Primary material production", uom="tonnes")
+    glass = desnz_factor(desnz_rows, level1="Material use", level2="Other", level3="Glass", column="Primary material production", uom="tonnes")
+    aluminium = desnz_factor(desnz_rows, level1="Material use", level2="Metal", level3="Metal: aluminium cans and foil (excl. forming)", column="Primary material production", uom="tonnes")
+    steel_mixed = desnz_factor(desnz_rows, level1="Material use", level2="Metal", level3="Metal: mixed cans", column="Primary material production", uom="tonnes")
+    alkaline = desnz_factor(desnz_rows, level1="Material use", level2="Electrical items", level3="Batteries - Alkaline", column="Primary material production", uom="tonnes")
+    small_e = desnz_factor(desnz_rows, level1="Material use", level2="Electrical items", level3="Electrical items - small", column="Primary material production", uom="tonnes")
+
+    def shop(item_id, label, aliases, kg, unit, notes, fact, confidence="medium"):
+        add(item(id=item_id, label=label, aliases=aliases, category="shopping", unit=unit, kg_co2e=kg, source="desnz_2025", source_url=DESNZ_URL, confidence=confidence, notes=notes, fact=fact))
+
+    shop("dress_new", "New dress", ["dress", "new dress"], clothing * 0.40 / 1000, "one dress", f"DESNZ clothing primary material {clothing} kg/tonne × 0.40 kg.", "A dress is scored on the same clothing factor as other new garments.")
+    shop("trousers_new", "New trousers", ["trousers", "pants", "chinos"], clothing * 0.50 / 1000, "one pair", f"DESNZ clothing primary material {clothing} kg/tonne × 0.50 kg.", "Trousers sit close to jeans when scored by garment weight.")
+    shop("shirt_new", "New shirt", ["shirt", "blouse", "new blouse"], clothing * 0.25 / 1000, "one shirt", f"DESNZ clothing primary material {clothing} kg/tonne × 0.25 kg.", "A shirt is a little heavier than a t-shirt on this clothing factor.")
+    shop("socks_new", "New socks", ["socks", "sock"], clothing * 0.05 / 1000, "one pair", f"DESNZ clothing primary material {clothing} kg/tonne × 0.05 kg.", "Socks are light, so one pair is a small clothing answer.")
+    shop("jumper_secondhand", "Second-hand jumper", ["used jumper", "second hand jumper", "thrift sweater"], clothing_reuse * 0.45 / 1000, "one jumper", f"DESNZ reused clothing {clothing_reuse} kg/tonne × 0.45 kg.", "A second-hand jumper avoids most of the footprint of a new one.")
+    shop("shoes_secondhand", "Second-hand shoes", ["used shoes", "second hand shoes", "thrift trainers"], clothing_reuse * 0.80 / 1000, "one pair", f"Uses the DESNZ reused-clothing factor as a proxy × 0.80 kg.", "Second-hand shoes avoid most of a new pair's manufacturing footprint.", confidence="low")
+    shop("paper_bag", "Paper shopping bag", ["paper bag", "paper carrier"], paper * 0.05 / 1000, "one bag", f"DESNZ paper primary {paper} kg/tonne × 50 g.", "A paper bag is light, but a new one still has a production footprint.")
+    shop("paper_bag_recycled", "Recycled paper bag", ["recycled paper bag"], paper_recycled * 0.05 / 1000, "one bag", f"DESNZ closed-loop paper {paper_recycled} kg/tonne × 50 g.", "A recycled paper bag is lower than a bag made from new paper on these factors.")
+    shop("hardback_book", "New hardback book", ["hardback", "hardcover"], (paper * 0.35 + board * 0.15) / 1000, "one book", f"DESNZ paper × 350 g plus board × 150 g.", "A hardback uses more paper and board than a paperback.")
+    shop("newspaper", "Newspaper", ["newspaper", "paper"], paper * 0.20 / 1000, "one newspaper", f"DESNZ paper primary {paper} kg/tonne × 200 g.", "A newspaper is a short-lived paper product.")
+    shop("magazine", "Magazine", ["magazine"], paper * 0.15 / 1000, "one magazine", f"DESNZ paper primary {paper} kg/tonne × 150 g.", "A magazine is scored on its paper weight.")
+    shop("hdpe_bottle", "HDPE plastic bottle", ["milk bottle", "hdpe bottle", "shampoo bottle"], hdpe * 0.04 / 1000, "one bottle", f"DESNZ HDPE {hdpe} kg/tonne × 40 g.", "An HDPE bottle is a different plastic from a PET drinks bottle.")
+    shop("yoghurt_pot_pack", "Plastic yoghurt pot", ["yoghurt pot", "yogurt pot"], pp * 0.01 / 1000, "one pot", f"DESNZ polypropylene {pp} kg/tonne × 10 g.", "The pot is small; the yoghurt inside is usually the larger footprint.")
+    shop("glass_jar", "Glass jar", ["jar", "glass jar"], glass * 0.25 / 1000, "one jar", f"DESNZ primary glass {glass} kg/tonne × 250 g.", "A glass jar is heavy, which is why reuse matters.")
+    shop("aluminium_foil", "Aluminium foil", ["foil", "tin foil", "aluminium foil"], aluminium * 0.01 / 1000, "one sheet", f"DESNZ primary aluminium {aluminium} kg/tonne × 10 g.", "Foil is light, but primary aluminium is energy-intensive.")
+    shop("food_tin", "Mixed metal food can", ["food tin", "tin of beans"], steel_mixed * 0.05 / 1000, "one can", f"DESNZ mixed cans {steel_mixed} kg/tonne × 50 g.", "A food can's metal footprint is separate from the food inside.")
+    shop("alkaline_batteries", "Alkaline batteries", ["batteries", "aa batteries", "alkaline batteries"], alkaline * 0.05 / 1000, "two batteries", f"DESNZ alkaline batteries {alkaline} kg/tonne × 50 g.", "Disposable batteries are a small mass with a noticeable manufacturing factor.")
+    shop("electric_kettle_new", "New electric kettle", ["new kettle", "buy kettle"], small_e * 1.0 / 1000, "one kettle", f"DESNZ small electrical items {small_e} kg/tonne × 1 kg.", "A new kettle is a small appliance; keeping an old one avoids this manufacturing footprint.")
+    add(
+        item(
+            id="phone_repair",
+            label="Repair the phone",
+            aliases=["repair phone", "fix phone", "phone repair"],
+            category="shopping",
+            unit="one repair",
+            kg_co2e=0.4,
+            source="estimate_low_confidence",
+            source_url=DESNZ_URL,
+            confidence="low",
+            notes="Estimate for a typical screen or battery repair, well below a new phone. Not a DESNZ factor.",
+            fact="Repairing a phone usually avoids most of the footprint of replacing it.",
+        )
+    )
+
+    def waste_factor(level3, column):
+        return desnz_factor(desnz_rows, level1="Waste disposal", level3=level3, column=column, uom="tonnes")
+
+    note = "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount."
+
+    def waste(item_id, label, aliases, kg, unit, fact):
+        add(item(id=item_id, label=label, aliases=aliases, category="waste", unit=unit, kg_co2e=kg, source="desnz_2025", source_url=DESNZ_URL, confidence="medium", notes=note, fact=fact))
+
+    waste("books_recycle", "Recycle books", ["recycle books", "book recycling"], waste_factor("Books", "Closed-loop") * 0.25 / 1000, "one paperback", "Recycling a book is scored on the DESNZ collection factor.")
+    waste("books_landfill", "Books in the landfill bin", ["bin books", "landfill books"], waste_factor("Books", "Landfill") * 0.25 / 1000, "one paperback", "Books in landfill use the same high paper factor as other paper.")
+    waste("books_burn", "Books sent for incineration", ["burn books", "incinerate books"], waste_factor("Books", "Incineration with Energy Recovery") * 0.25 / 1000, "one paperback", "DESNZ incineration factors for books are close to the recycling collection factor.")
+    waste("board_recycle", "Recycle cardboard", ["recycle cardboard", "cardboard recycling"], waste_factor("Paper and board: board", "Closed-loop") * 0.30 / 1000, "one box", "Cardboard recycling is scored on collection and sorting.")
+    waste("board_landfill", "Cardboard in the landfill bin", ["bin cardboard", "landfill cardboard"], waste_factor("Paper and board: board", "Landfill") * 0.30 / 1000, "one box", "Cardboard in landfill has a high paper-and-board factor.")
+    waste("steel_recycle", "Recycle a steel can", ["recycle tin", "recycle steel can"], waste_factor("Metal: steel cans", "Closed-loop") * 0.05 / 1000, "one can", "Recycling a steel can keeps the metal in use.")
+    waste("steel_landfill", "Steel can in the landfill bin", ["bin tin", "landfill tin"], waste_factor("Metal: steel cans", "Landfill") * 0.05 / 1000, "one can", "A steel can in landfill misses the recycling route.")
+    waste("garden_ad", "Garden waste to anaerobic digestion", ["garden food caddy"], waste_factor("Organic: garden waste", "Anaerobic digestion") * 1.0 / 1000, "1 kg garden waste", "Garden waste to anaerobic digestion stays close to composting on these factors.")
+    waste("plastic_burn", "Plastic sent for incineration", ["burn plastic", "incinerate plastic"], waste_factor("Plastics: average plastics", "Incineration with Energy Recovery") * 0.05 / 1000, "50 g plastic", "DESNZ incineration factors for plastic are close to the recycling collection factor.")
+    waste("glass_burn", "Glass sent for incineration", ["burn glass"], waste_factor("Glass", "Incineration with Energy Recovery") * 0.40 / 1000, "one glass bottle", "Glass incineration is scored on the DESNZ disposal factor.")
+    waste("can_burn", "Drink can sent for incineration", ["burn can"], waste_factor("Metal: aluminium cans and foil (excl. forming)", "Incineration with Energy Recovery") * 0.015 / 1000, "one aluminium can", "Incinerating a can misses the recycling route.")
+    waste("clothes_burn", "Clothes sent for incineration", ["burn clothes", "incinerate clothes"], waste_factor("Clothing", "Incineration with Energy Recovery") * 0.40 / 1000, "400 g clothing", "Incinerating clothes is scored on the DESNZ disposal factor, not on the lost garment.")
+    waste("paper_burn", "Paper sent for incineration", ["burn paper", "incinerate paper"], waste_factor("Paper and board: paper", "Incineration with Energy Recovery") * 0.20 / 1000, "200 g paper", "DESNZ incineration of paper is much lower than landfilling paper.")
+    waste("food_home_compost", "Home compost food scraps", ["home compost", "compost bin"], waste_factor("Organic: food and drink waste", "Composting") * 0.40 / 1000, "400 g of food waste", "Home composting uses the same DESNZ composting factor as other composting.")
+
+    def device(item_id, label, aliases, kwh, fact):
+        add(
+            item(
+                id=item_id,
+                label=label,
+                aliases=aliases,
+                category="digital",
+                unit="one hour",
+                kg_co2e=kwh * grid_kg,
+                source="ember_via_owid",
+                source_url=OWID_GRID_URL,
+                confidence="low",
+                notes=f"Estimate: {kwh} kWh × world grid {grid_kg:.5f} kg/kWh ({grid_year}). Device power varies.",
+                fact=fact,
+            )
+        )
+
+    device("tablet_hour", "Tablet", ["tablet", "ipad"], 0.01, "A tablet hour sits between a phone and a laptop.")
+    device("monitor_hour", "Computer monitor", ["monitor", "screen"], 0.03, "A monitor is a steady load beside the computer.")
+    device("printer_hour", "Printer left on", ["printer"], 0.01, "A printer left on uses a little electricity even when it is not printing.")
+    device("game_handheld", "Handheld games console", ["nintendo", "switch", "handheld console"], 0.01, "A handheld console uses less electricity than a console plugged into a TV.")
+    device("tv_standby", "Television on standby", ["tv standby", "standby tv"], 0.005, "Standby is small per hour and easy to leave on overnight.")
+    device("wifi_call", "Voice call on wifi", ["whatsapp call", "wifi call", "voice call"], 0.008, "A wifi voice call is close to other phone use.")
+    device("podcast", "Listening to a podcast", ["podcast", "radio app"], 0.006, "Listening on a phone is a small digital hour.")
+    device("music_stream", "Streaming music", ["spotify", "music stream", "streaming music"], 0.006, "Streaming music on a phone is a small hour compared with a television.")
+
+    seen_countries = {"UK", "France", "United States"}
+    for row in desnz_rows:
+        if row["level1"] != "Hotel stay" or row["uom"] != "Room per night":
+            continue
+        country = row["level3"]
+        if country in seen_countries:
+            continue
+        seen_countries.add(country)
+        add(
+            item(
+                id="hotel_" + slug(country),
+                label=f"Hotel night in {country}",
+                aliases=[f"hotel in {country.lower()}", country.lower() + " hotel"],
+                category="wildcard",
+                unit="one room night",
+                kg_co2e=float(row["kg_co2e"]),
+                source="desnz_2025",
+                source_url=DESNZ_URL,
+                confidence="high",
+                notes=f"DESNZ 2025 hotel stay in {country}: {row['kg_co2e']} kg CO2e per room night.",
+                fact=f"A hotel night in {country} is scored with the DESNZ country factor, which differs a lot from one country to another.",
+            )
+        )
+
+    # Common names people type for foods already in the bank.
+    extra_aliases = {
+        "poultry": ["roast chicken", "chicken dinner", "grilled chicken"],
+        "beef_herd": ["roast beef", "beef steak", "minced beef", "ground beef"],
+        "pig_meat": ["pork chop", "pork dinner", "gammon"],
+        "fish_farmed": ["salmon", "cod", "fish dinner"],
+        "wheat": ["slice of bread", "toast", "sandwich bread"],
+        "coffee": ["cup of coffee", "black coffee"],
+        "milk": ["glass of milk"],
+        "tap_water": ["water"],
+    }
+    by_id = {entry["id"]: entry for entry in items}
+    for item_id, aliases in extra_aliases.items():
+        if item_id in by_id:
+            by_id[item_id]["aliases"] = sorted(set(by_id[item_id]["aliases"]) | set(aliases))
+
+
+DRINK_IDS = {"milk", "soy_milk", "coffee", "wine", "tap_water", "apple_juice", "orange_juice", "yoghurt_pot"}
+BREAKFAST_IDS = {
+    "oatmeal", "yogurt_oats", "plant_porridge", "eggs", "omelette_plate", "wheat", "banana", "berries",
+    "apple", "citrus", "milk", "soy_milk", "coffee", "full_breakfast", "beans_on_toast", "porridge_fruit",
+    "yoghurt_pot", "orange_juice", "apple_juice", "bacon_sandwich",
+}
+SNACK_IDS = {
+    "dark_chocolate", "nuts", "groundnuts", "apple", "banana", "cheese", "wheat", "berries", "citrus",
+    "other_fruit", "hummus_snack", "yoghurt_pot",
+}
+SIDE_IDS = {
+    "potatoes", "rice", "wheat", "other_vegetables", "brassicas", "root_veg", "peas", "pulses", "maize",
+    "onions", "tomatoes", "cassava", "barley",
+}
+
+
+def accepted_answers(prompt_id: str, category: str, items: list[dict], fallback: list[str]) -> list[str]:
+    ids = [entry["id"] for entry in items]
+    food_ids = [entry["id"] for entry in items if entry["category"] == "food"]
+    if prompt_id == "food_drink":
+        return [item_id for item_id in food_ids if item_id in DRINK_IDS]
+    if prompt_id == "food_breakfast":
+        return [item_id for item_id in food_ids if item_id in BREAKFAST_IDS]
+    if prompt_id == "food_snack" or prompt_id == "wild_treat":
+        chosen = [item_id for item_id in ids if item_id in SNACK_IDS or item_id in {"dark_chocolate", "wine", "coffee", "apple", "cheese", "berries"}]
+        return chosen
+    if prompt_id == "food_side":
+        return [item_id for item_id in food_ids if item_id in SIDE_IDS]
+    if category == "food" or prompt_id == "food_dinner_protein":
+        return [item_id for item_id in food_ids if item_id not in DRINK_IDS]
+    if category == "transport" or prompt_id == "wild_extra_trip":
+        return [entry["id"] for entry in items if entry["category"] == "transport"]
+    if prompt_id == "wild_night":
+        return [entry["id"] for entry in items if entry["id"].startswith("hotel_") or entry["id"] in {"camp", "stay_home"}]
+    if prompt_id == "wild_parcel" or prompt_id == "wild_gift":
+        return [entry["id"] for entry in items if entry["category"] == "shopping"]
+    if prompt_id == "wild_leftover":
+        return [entry["id"] for entry in items if entry["category"] == "waste" and (entry["id"].startswith("food_") or entry["id"].startswith("epa_food") or entry["id"] == "food_home_compost")]
+    if prompt_id == "home_heat_hour" or prompt_id == "wild_heat_or_layer":
+        return [entry["id"] for entry in items if entry["id"].startswith("heat_") or entry["id"] == "us_grid_hour_heat" or entry["id"] in {"jumper_new", "jumper_secondhand"}]
+    if prompt_id == "home_evening_screen" or prompt_id == "wild_screen_off":
+        return [item_id for item_id in fallback + ["tablet_hour", "monitor_hour", "printer_hour", "tv_standby", "fridge_day", "router_day"] if any(entry["id"] == item_id for entry in items)]
+    if prompt_id == "shop_top":
+        return fallback + [item_id for item_id in ("shirt_new", "dress_new", "socks_new") if item_id not in fallback]
+    if prompt_id == "shop_trousers":
+        return fallback + [item_id for item_id in ("trousers_new",) if item_id not in fallback]
+    if prompt_id == "shop_coat":
+        return fallback + [item_id for item_id in ("jumper_new", "jumper_secondhand") if item_id not in fallback]
+    if prompt_id == "shop_phone":
+        return ["phone_new", "phone_refurbished", "phone_repair", "nothing_new"]
+    if prompt_id == "shop_read":
+        return fallback + [item_id for item_id in ("hardback_book", "newspaper", "magazine", "books_recycle") if item_id not in fallback and any(entry["id"] == item_id for entry in items)]
+    if prompt_id == "shop_drink_pack":
+        return ["plastic_bottle", "hdpe_bottle", "aluminium_can", "aluminium_can_recycled", "glass_bottle", "glass_jar", "tap_water"]
+    if prompt_id == "shop_bag":
+        return ["plastic_bag", "paper_bag", "paper_bag_recycled", "reusable_bag", "cardboard_box"]
+    if prompt_id == "shop_upgrade":
+        return fallback + [item_id for item_id in ("phone_new", "electric_kettle_new", "alkaline_batteries") if item_id not in fallback]
+    if prompt_id == "waste_food":
+        return fallback + ["food_home_compost"]
+    if prompt_id == "waste_paper":
+        return fallback + ["paper_burn", "books_recycle", "books_landfill", "board_recycle", "board_landfill"]
+    if prompt_id == "waste_plastic":
+        return fallback + ["plastic_burn"]
+    if prompt_id == "waste_bottle":
+        return fallback + ["glass_burn"]
+    if prompt_id == "waste_can":
+        return fallback + ["can_burn", "steel_recycle", "steel_landfill"]
+    if prompt_id == "waste_clothes":
+        return fallback + ["clothes_burn"]
+    if prompt_id == "digital_evening":
+        return [entry["id"] for entry in items if entry["category"] == "digital"]
+    if prompt_id == "digital_watch":
+        return fallback + ["tablet_hour", "music_stream"]
+    if prompt_id == "digital_call":
+        return fallback + ["wifi_call"]
+    if prompt_id == "digital_work":
+        return fallback + ["tablet_hour", "monitor_hour"]
+    if prompt_id == "digital_play":
+        return fallback + ["game_handheld"]
+    if prompt_id == "digital_read":
+        return fallback + ["tablet_hour", "podcast"]
+    if prompt_id == "digital_background":
+        return fallback + ["printer_hour", "tv_standby", "monitor_hour"]
+    if prompt_id == "digital_download":
+        return fallback + ["music_stream", "podcast"]
+    return fallback
+
+
 PROMPTS = [
     # food
-    {"id": "food_dinner_protein", "category": "food", "text": "What is the main protein on your dinner plate?", "unit": "one dinner portion", "accepted_items": ["beef_herd", "beef_dairy", "lamb", "pig_meat", "poultry", "fish_farmed", "prawns", "tofu", "pulses", "eggs", "cheese"], "priors": {"poultry": 0.28, "beef_herd": 0.16, "pig_meat": 0.12, "fish_farmed": 0.10, "eggs": 0.08, "cheese": 0.07, "pulses": 0.06, "tofu": 0.04, "lamb": 0.04, "prawns": 0.03, "beef_dairy": 0.02}},
-    {"id": "food_comfort", "category": "food", "text": "What comfort food are you eating tonight?", "unit": "one dinner plate", "accepted_items": ["beef_burger", "cheese_toastie", "chicken_sandwich", "pizza_placeholder", "fish_and_potatoes", "lentil_soup", "pork_stir_fry", "veggie_bowl", "prawn_pasta", "lamb_dinner"], "priors": {}},
-    {"id": "food_breakfast", "category": "food", "text": "What did breakfast look like?", "unit": "one breakfast", "accepted_items": ["oatmeal", "yogurt_oats", "plant_porridge", "eggs", "omelette_plate", "wheat", "banana", "berries"], "priors": {"wheat": 0.24, "eggs": 0.18, "yogurt_oats": 0.16, "oatmeal": 0.12, "omelette_plate": 0.10, "banana": 0.08, "plant_porridge": 0.07, "berries": 0.05}},
-    {"id": "food_side", "category": "food", "text": "Which side fills the rest of the plate?", "unit": "one side serving", "accepted_items": ["potatoes", "rice", "wheat", "other_vegetables", "brassicas", "root_veg", "peas", "pulses", "maize"], "priors": {"potatoes": 0.22, "rice": 0.20, "wheat": 0.14, "other_vegetables": 0.12, "brassicas": 0.10, "root_veg": 0.08, "peas": 0.06, "maize": 0.04, "pulses": 0.04}},
-    {"id": "food_drink", "category": "food", "text": "What are you drinking with the meal?", "unit": "one glass or cup", "accepted_items": ["milk", "soy_milk", "wine", "coffee"], "priors": {"milk": 0.34, "coffee": 0.30, "wine": 0.22, "soy_milk": 0.14}},
-    {"id": "food_snack", "category": "food", "text": "What snack do you reach for?", "unit": "one snack serving", "accepted_items": ["dark_chocolate", "nuts", "groundnuts", "apple", "banana", "cheese", "wheat"], "priors": {"apple": 0.18, "banana": 0.16, "dark_chocolate": 0.16, "wheat": 0.14, "nuts": 0.12, "cheese": 0.12, "groundnuts": 0.12}},
-    {"id": "food_lunch", "category": "food", "text": "What is in your lunch today?", "unit": "one lunch", "accepted_items": ["chicken_sandwich", "cheese_toastie", "veggie_bowl", "lentil_soup", "beef_burger", "prawn_pasta", "pork_stir_fry", "eggs"], "priors": {"chicken_sandwich": 0.24, "cheese_toastie": 0.16, "beef_burger": 0.14, "veggie_bowl": 0.12, "lentil_soup": 0.10, "pork_stir_fry": 0.10, "eggs": 0.08, "prawn_pasta": 0.06}},
-    {"id": "food_roast", "category": "food", "text": "If this were a Sunday roast, what is the centre of the plate?", "unit": "one dinner portion", "accepted_items": ["poultry", "beef_herd", "lamb", "pig_meat", "tofu", "pulses", "fish_farmed"], "priors": {"poultry": 0.36, "beef_herd": 0.24, "pig_meat": 0.12, "lamb": 0.10, "fish_farmed": 0.08, "pulses": 0.06, "tofu": 0.04}},
+    {"id": "food_dinner_protein", "category": "food", "text": "What is the main food in a dinner?", "unit": "one dinner portion", "accepted_items": ["beef_herd", "beef_dairy", "lamb", "pig_meat", "poultry", "fish_farmed", "prawns", "tofu", "pulses", "eggs", "cheese"], "priors": {"poultry": 0.28, "beef_herd": 0.16, "pig_meat": 0.12, "fish_farmed": 0.10, "eggs": 0.08, "cheese": 0.07, "pulses": 0.06, "tofu": 0.04, "lamb": 0.04, "prawns": 0.03, "beef_dairy": 0.02}},
+    {"id": "food_comfort", "category": "food", "text": "What hot meal do you have for dinner?", "unit": "one dinner plate", "accepted_items": ["beef_burger", "cheese_toastie", "chicken_sandwich", "pizza_placeholder", "fish_and_potatoes", "lentil_soup", "pork_stir_fry", "veggie_bowl", "prawn_pasta", "lamb_dinner"], "priors": {}},
+    {"id": "food_breakfast", "category": "food", "text": "What do you eat for breakfast?", "unit": "one breakfast", "accepted_items": ["oatmeal", "yogurt_oats", "plant_porridge", "eggs", "omelette_plate", "wheat", "banana", "berries"], "priors": {"wheat": 0.24, "eggs": 0.18, "yogurt_oats": 0.16, "oatmeal": 0.12, "omelette_plate": 0.10, "banana": 0.08, "plant_porridge": 0.07, "berries": 0.05}},
+    {"id": "food_side", "category": "food", "text": "What side dish do you eat with a meal?", "unit": "one side serving", "accepted_items": ["potatoes", "rice", "wheat", "other_vegetables", "brassicas", "root_veg", "peas", "pulses", "maize"], "priors": {"potatoes": 0.22, "rice": 0.20, "wheat": 0.14, "other_vegetables": 0.12, "brassicas": 0.10, "root_veg": 0.08, "peas": 0.06, "maize": 0.04, "pulses": 0.04}},
+    {"id": "food_drink", "category": "food", "text": "What do you drink with a meal?", "unit": "one glass or cup", "accepted_items": ["milk", "soy_milk", "wine", "coffee"], "priors": {"milk": 0.34, "coffee": 0.30, "wine": 0.22, "soy_milk": 0.14}},
+    {"id": "food_snack", "category": "food", "text": "What snack do you eat?", "unit": "one snack serving", "accepted_items": ["dark_chocolate", "nuts", "groundnuts", "apple", "banana", "cheese", "wheat"], "priors": {"apple": 0.18, "banana": 0.16, "dark_chocolate": 0.16, "wheat": 0.14, "nuts": 0.12, "cheese": 0.12, "groundnuts": 0.12}},
+    {"id": "food_lunch", "category": "food", "text": "What do you eat for lunch?", "unit": "one lunch", "accepted_items": ["chicken_sandwich", "cheese_toastie", "veggie_bowl", "lentil_soup", "beef_burger", "prawn_pasta", "pork_stir_fry", "eggs"], "priors": {"chicken_sandwich": 0.24, "cheese_toastie": 0.16, "beef_burger": 0.14, "veggie_bowl": 0.12, "lentil_soup": 0.10, "pork_stir_fry": 0.10, "eggs": 0.08, "prawn_pasta": 0.06}},
+    {"id": "food_roast", "category": "food", "text": "What is the main food in a roast dinner?", "unit": "one dinner portion", "accepted_items": ["poultry", "beef_herd", "lamb", "pig_meat", "tofu", "pulses", "fish_farmed"], "priors": {"poultry": 0.36, "beef_herd": 0.24, "pig_meat": 0.12, "lamb": 0.10, "fish_farmed": 0.08, "pulses": 0.06, "tofu": 0.04}},
     # transport
-    {"id": "transport_cross_town", "category": "transport", "text": "How do you make a 10 km trip across town?", "unit": "one 10 km trip", "accepted_items": ["walk", "cycle", "ebike", "bus", "underground", "tram", "national_rail", "petrol_car", "diesel_car", "electric_car", "hybrid_car", "motorbike", "taxi", "car_share_2", "car_share_4", "us_passenger_car", "us_light_truck", "us_bus", "us_motorcycle"], "priors": {"petrol_car": 0.23, "bus": 0.12, "cycle": 0.09, "walk": 0.07, "underground": 0.07, "diesel_car": 0.06, "electric_car": 0.05, "car_share_2": 0.05, "us_passenger_car": 0.05, "us_light_truck": 0.05, "taxi": 0.04, "national_rail": 0.03, "hybrid_car": 0.03, "us_bus": 0.02, "motorbike": 0.02, "us_motorcycle": 0.01, "tram": 0.005, "ebike": 0.005}},
-    {"id": "transport_commute", "category": "transport", "text": "How did you cover a 10 km commute?", "unit": "one 10 km trip", "accepted_items": ["petrol_car", "bus", "national_rail", "cycle", "underground", "electric_car", "walk", "car_share_2", "motorbike", "ebike", "hybrid_car", "us_passenger_car", "us_light_truck"], "priors": {"petrol_car": 0.28, "bus": 0.14, "national_rail": 0.11, "cycle": 0.09, "underground": 0.07, "electric_car": 0.06, "us_passenger_car": 0.05, "us_light_truck": 0.05, "car_share_2": 0.05, "walk": 0.04, "hybrid_car": 0.03, "motorbike": 0.02, "ebike": 0.01}},
-    {"id": "transport_station", "category": "transport", "text": "How do you get to a station 10 km away?", "unit": "one 10 km trip", "accepted_items": ["bus", "cycle", "walk", "taxi", "petrol_car", "underground", "car_share_2", "ebike"], "priors": {"bus": 0.28, "petrol_car": 0.22, "taxi": 0.14, "cycle": 0.12, "walk": 0.08, "car_share_2": 0.08, "underground": 0.05, "ebike": 0.03}},
-    {"id": "transport_errand", "category": "transport", "text": "A 10 km errand needs doing. How do you go?", "unit": "one 10 km trip", "accepted_items": ["petrol_car", "cycle", "bus", "walk", "electric_car", "car_share_2", "taxi", "ebike", "diesel_car", "us_light_truck"], "priors": {"petrol_car": 0.30, "cycle": 0.13, "bus": 0.13, "walk": 0.09, "car_share_2": 0.07, "electric_car": 0.06, "us_light_truck": 0.06, "taxi": 0.06, "diesel_car": 0.04, "ebike": 0.03}},
-    {"id": "transport_night", "category": "transport", "text": "It is late, and home is 10 km away. How do you travel?", "unit": "one 10 km trip", "accepted_items": ["taxi", "bus", "petrol_car", "underground", "walk", "cycle", "car_share_2", "black_cab"], "priors": {"taxi": 0.26, "petrol_car": 0.24, "bus": 0.16, "underground": 0.12, "car_share_2": 0.10, "walk": 0.05, "cycle": 0.04, "black_cab": 0.03}},
-    {"id": "transport_intercity", "category": "transport", "text": "For a longer hop, which 10 km slice of the journey is this?", "unit": "one 10 km trip", "accepted_items": ["national_rail", "coach", "petrol_car", "domestic_flight", "short_haul_flight", "electric_car", "car_share_4", "eurostar", "helicopter", "us_intercity_rail", "us_light_truck"], "priors": {"petrol_car": 0.26, "national_rail": 0.20, "coach": 0.12, "car_share_4": 0.09, "electric_car": 0.07, "us_intercity_rail": 0.06, "us_light_truck": 0.05, "short_haul_flight": 0.06, "domestic_flight": 0.04, "eurostar": 0.03, "helicopter": 0.02}},
-    {"id": "transport_school", "category": "transport", "text": "How does a 10 km school or college run happen?", "unit": "one 10 km trip", "accepted_items": ["bus", "petrol_car", "walk", "cycle", "car_share_2", "car_share_4", "underground"], "priors": {"bus": 0.28, "petrol_car": 0.26, "walk": 0.16, "cycle": 0.12, "car_share_2": 0.08, "car_share_4": 0.06, "underground": 0.04}},
-    {"id": "transport_airport", "category": "transport", "text": "The airport is 10 km from the city centre. How do you cover that leg?", "unit": "one 10 km trip", "accepted_items": ["national_rail", "underground", "coach", "bus", "taxi", "petrol_car", "car_share_2", "us_light_truck", "us_transit_rail"], "priors": {"taxi": 0.20, "national_rail": 0.18, "petrol_car": 0.14, "underground": 0.12, "bus": 0.09, "coach": 0.07, "car_share_2": 0.07, "us_light_truck": 0.07, "us_transit_rail": 0.06}},
+    {"id": "transport_cross_town", "category": "transport", "text": "How do you travel 10 km across town?", "unit": "one 10 km trip", "accepted_items": ["walk", "cycle", "ebike", "bus", "underground", "tram", "national_rail", "petrol_car", "diesel_car", "electric_car", "hybrid_car", "motorbike", "taxi", "car_share_2", "car_share_4", "us_passenger_car", "us_light_truck", "us_bus", "us_motorcycle"], "priors": {"petrol_car": 0.23, "bus": 0.12, "cycle": 0.09, "walk": 0.07, "underground": 0.07, "diesel_car": 0.06, "electric_car": 0.05, "car_share_2": 0.05, "us_passenger_car": 0.05, "us_light_truck": 0.05, "taxi": 0.04, "national_rail": 0.03, "hybrid_car": 0.03, "us_bus": 0.02, "motorbike": 0.02, "us_motorcycle": 0.01, "tram": 0.005, "ebike": 0.005}},
+    {"id": "transport_commute", "category": "transport", "text": "How do you travel 10 km to work?", "unit": "one 10 km trip", "accepted_items": ["petrol_car", "bus", "national_rail", "cycle", "underground", "electric_car", "walk", "car_share_2", "motorbike", "ebike", "hybrid_car", "us_passenger_car", "us_light_truck"], "priors": {"petrol_car": 0.28, "bus": 0.14, "national_rail": 0.11, "cycle": 0.09, "underground": 0.07, "electric_car": 0.06, "us_passenger_car": 0.05, "us_light_truck": 0.05, "car_share_2": 0.05, "walk": 0.04, "hybrid_car": 0.03, "motorbike": 0.02, "ebike": 0.01}},
+    {"id": "transport_station", "category": "transport", "text": "How do you travel 10 km to a station?", "unit": "one 10 km trip", "accepted_items": ["bus", "cycle", "walk", "taxi", "petrol_car", "underground", "car_share_2", "ebike"], "priors": {"bus": 0.28, "petrol_car": 0.22, "taxi": 0.14, "cycle": 0.12, "walk": 0.08, "car_share_2": 0.08, "underground": 0.05, "ebike": 0.03}},
+    {"id": "transport_errand", "category": "transport", "text": "How do you travel 10 km to run an errand?", "unit": "one 10 km trip", "accepted_items": ["petrol_car", "cycle", "bus", "walk", "electric_car", "car_share_2", "taxi", "ebike", "diesel_car", "us_light_truck"], "priors": {"petrol_car": 0.30, "cycle": 0.13, "bus": 0.13, "walk": 0.09, "car_share_2": 0.07, "electric_car": 0.06, "us_light_truck": 0.06, "taxi": 0.06, "diesel_car": 0.04, "ebike": 0.03}},
+    {"id": "transport_night", "category": "transport", "text": "How do you travel 10 km home at night?", "unit": "one 10 km trip", "accepted_items": ["taxi", "bus", "petrol_car", "underground", "walk", "cycle", "car_share_2", "black_cab"], "priors": {"taxi": 0.26, "petrol_car": 0.24, "bus": 0.16, "underground": 0.12, "car_share_2": 0.10, "walk": 0.05, "cycle": 0.04, "black_cab": 0.03}},
+    {"id": "transport_intercity", "category": "transport", "text": "How do you travel a 10 km part of a longer journey?", "unit": "one 10 km trip", "accepted_items": ["national_rail", "coach", "petrol_car", "domestic_flight", "short_haul_flight", "electric_car", "car_share_4", "eurostar", "helicopter", "us_intercity_rail", "us_light_truck"], "priors": {"petrol_car": 0.26, "national_rail": 0.20, "coach": 0.12, "car_share_4": 0.09, "electric_car": 0.07, "us_intercity_rail": 0.06, "us_light_truck": 0.05, "short_haul_flight": 0.06, "domestic_flight": 0.04, "eurostar": 0.03, "helicopter": 0.02}},
+    {"id": "transport_school", "category": "transport", "text": "How do you travel 10 km to school or college?", "unit": "one 10 km trip", "accepted_items": ["bus", "petrol_car", "walk", "cycle", "car_share_2", "car_share_4", "underground"], "priors": {"bus": 0.28, "petrol_car": 0.26, "walk": 0.16, "cycle": 0.12, "car_share_2": 0.08, "car_share_4": 0.06, "underground": 0.04}},
+    {"id": "transport_airport", "category": "transport", "text": "How do you travel 10 km to the airport?", "unit": "one 10 km trip", "accepted_items": ["national_rail", "underground", "coach", "bus", "taxi", "petrol_car", "car_share_2", "us_light_truck", "us_transit_rail"], "priors": {"taxi": 0.20, "national_rail": 0.18, "petrol_car": 0.14, "underground": 0.12, "bus": 0.09, "coach": 0.07, "car_share_2": 0.07, "us_light_truck": 0.07, "us_transit_rail": 0.06}},
     # home
-    {"id": "home_heat_hour", "category": "home", "text": "What heats your home for one evening hour?", "unit": "one hour of space heating", "accepted_items": ["heat_gas", "heat_oil", "heat_coal", "heat_lpg", "heat_electric", "heat_pump", "heat_wood", "heat_off", "heat_homeworking_uk", "us_grid_hour_heat"], "priors": {"heat_gas": 0.38, "heat_electric": 0.12, "heat_pump": 0.10, "heat_off": 0.10, "heat_oil": 0.07, "heat_homeworking_uk": 0.06, "us_grid_hour_heat": 0.05, "heat_wood": 0.05, "heat_lpg": 0.04, "heat_coal": 0.03}},
-    {"id": "home_light", "category": "home", "text": "What lights one room for an evening hour?", "unit": "one hour of lighting one room", "accepted_items": ["led_bulb", "incandescent"], "priors": {"led_bulb": 0.78, "incandescent": 0.22}},
-    {"id": "home_laundry_wash", "category": "home", "text": "How do you wash today's clothes?", "unit": "one wash cycle", "accepted_items": ["washing_30", "washing_60"], "priors": {"washing_30": 0.55, "washing_60": 0.45}},
-    {"id": "home_laundry_dry", "category": "home", "text": "How do the clothes dry?", "unit": "one load dried", "accepted_items": ["tumble_dryer", "line_dry"], "priors": {"line_dry": 0.48, "tumble_dryer": 0.52}},
-    {"id": "home_hot_drink", "category": "home", "text": "How do you boil water for a hot drink?", "unit": "one drink of boiled water", "accepted_items": ["kettle_boil", "kettle_cup", "microwave"], "priors": {"kettle_boil": 0.62, "kettle_cup": 0.28, "microwave": 0.10}},
-    {"id": "home_wash_body", "category": "home", "text": "How do you wash this evening?", "unit": "one wash", "accepted_items": ["shower_electric", "shower_gas", "bath"], "priors": {"shower_gas": 0.48, "shower_electric": 0.32, "bath": 0.20}},
+    {"id": "home_heat_hour", "category": "home", "text": "How do you heat a room for one hour?", "unit": "one hour of space heating", "accepted_items": ["heat_gas", "heat_oil", "heat_coal", "heat_lpg", "heat_electric", "heat_pump", "heat_wood", "heat_off", "heat_homeworking_uk", "us_grid_hour_heat"], "priors": {"heat_gas": 0.38, "heat_electric": 0.12, "heat_pump": 0.10, "heat_off": 0.10, "heat_oil": 0.07, "heat_homeworking_uk": 0.06, "us_grid_hour_heat": 0.05, "heat_wood": 0.05, "heat_lpg": 0.04, "heat_coal": 0.03}},
+    {"id": "home_light", "category": "home", "text": "What kind of bulb lights a room for one hour?", "unit": "one hour of lighting one room", "accepted_items": ["led_bulb", "incandescent"], "priors": {"led_bulb": 0.78, "incandescent": 0.22}},
+    {"id": "home_laundry_wash", "category": "home", "text": "How do you wash a load of clothes?", "unit": "one wash cycle", "accepted_items": ["washing_30", "washing_60"], "priors": {"washing_30": 0.55, "washing_60": 0.45}},
+    {"id": "home_laundry_dry", "category": "home", "text": "How do you dry a load of clothes?", "unit": "one load dried", "accepted_items": ["tumble_dryer", "line_dry"], "priors": {"line_dry": 0.48, "tumble_dryer": 0.52}},
+    {"id": "home_hot_drink", "category": "home", "text": "How do you boil water for one hot drink?", "unit": "one drink of boiled water", "accepted_items": ["kettle_boil", "kettle_cup", "microwave"], "priors": {"kettle_boil": 0.62, "kettle_cup": 0.28, "microwave": 0.10}},
+    {"id": "home_wash_body", "category": "home", "text": "How do you wash yourself?", "unit": "one wash", "accepted_items": ["shower_electric", "shower_gas", "bath"], "priors": {"shower_gas": 0.48, "shower_electric": 0.32, "bath": 0.20}},
     {"id": "home_cook", "category": "home", "text": "How do you cook dinner?", "unit": "one cooking session", "accepted_items": ["oven_hour", "microwave", "hob_induction", "hob_gas"], "priors": {"hob_gas": 0.30, "oven_hour": 0.28, "hob_induction": 0.22, "microwave": 0.20}},
-    {"id": "home_evening_screen", "category": "home", "text": "Which home device is on for an evening hour?", "unit": "one hour of use", "accepted_items": ["tv_home", "laptop_home", "desktop_home", "games_console", "standby"], "priors": {"tv_home": 0.40, "laptop_home": 0.24, "games_console": 0.14, "desktop_home": 0.12, "standby": 0.10}},
+    {"id": "home_evening_screen", "category": "home", "text": "Which device is switched on at home for one hour?", "unit": "one hour of use", "accepted_items": ["tv_home", "laptop_home", "desktop_home", "games_console", "standby"], "priors": {"tv_home": 0.40, "laptop_home": 0.24, "games_console": 0.14, "desktop_home": 0.12, "standby": 0.10}},
     # shopping
-    {"id": "shop_top", "category": "shopping", "text": "You need a top to wear. What do you get?", "unit": "one garment", "accepted_items": ["tshirt_new", "tshirt_secondhand", "jumper_new", "repair_clothes", "nothing_new"], "priors": {"tshirt_new": 0.34, "nothing_new": 0.22, "tshirt_secondhand": 0.16, "jumper_new": 0.16, "repair_clothes": 0.12}},
-    {"id": "shop_trousers", "category": "shopping", "text": "You need trousers. What do you choose?", "unit": "one pair", "accepted_items": ["jeans_new", "jeans_secondhand", "repair_clothes", "nothing_new"], "priors": {"jeans_new": 0.40, "nothing_new": 0.24, "jeans_secondhand": 0.22, "repair_clothes": 0.14}},
-    {"id": "shop_coat", "category": "shopping", "text": "Winter is coming. How do you get a coat?", "unit": "one coat", "accepted_items": ["coat_new", "coat_secondhand", "repair_clothes", "nothing_new"], "priors": {"coat_new": 0.38, "nothing_new": 0.28, "coat_secondhand": 0.22, "repair_clothes": 0.12}},
-    {"id": "shop_phone", "category": "shopping", "text": "Your phone is struggling. What do you do?", "unit": "one phone decision", "accepted_items": ["phone_new", "phone_refurbished", "repair_clothes", "nothing_new"], "priors": {"nothing_new": 0.34, "phone_new": 0.30, "phone_refurbished": 0.20, "repair_clothes": 0.16}},
-    {"id": "shop_read", "category": "shopping", "text": "You want something new to read. How do you get it?", "unit": "one book", "accepted_items": ["book_new", "book_library", "book_secondhand", "ebook", "nothing_new"], "priors": {"book_new": 0.24, "book_library": 0.22, "ebook": 0.20, "book_secondhand": 0.18, "nothing_new": 0.16}},
-    {"id": "shop_drink_pack", "category": "shopping", "text": "How is today's cold drink packaged?", "unit": "one drink container", "accepted_items": ["plastic_bottle", "aluminium_can", "aluminium_can_recycled", "glass_bottle", "reusable_bag"], "priors": {"plastic_bottle": 0.34, "aluminium_can": 0.28, "glass_bottle": 0.16, "aluminium_can_recycled": 0.12, "reusable_bag": 0.10}},
-    {"id": "shop_bag", "category": "shopping", "text": "How do you carry the shopping home?", "unit": "one shopping trip", "accepted_items": ["plastic_bag", "reusable_bag", "cardboard_box"], "priors": {"reusable_bag": 0.52, "plastic_bag": 0.34, "cardboard_box": 0.14}},
-    {"id": "shop_upgrade", "category": "shopping", "text": "A gadget at home has caught your eye. What happens?", "unit": "one purchase decision", "accepted_items": ["headphones", "laptop_new", "tablet_new", "tv_new", "nothing_new", "battery_pack"], "priors": {"nothing_new": 0.36, "headphones": 0.18, "tablet_new": 0.12, "laptop_new": 0.12, "tv_new": 0.10, "battery_pack": 0.12}},
+    {"id": "shop_top", "category": "shopping", "text": "How do you get a shirt or top to wear?", "unit": "one garment", "accepted_items": ["tshirt_new", "tshirt_secondhand", "jumper_new", "repair_clothes", "nothing_new"], "priors": {"tshirt_new": 0.34, "nothing_new": 0.22, "tshirt_secondhand": 0.16, "jumper_new": 0.16, "repair_clothes": 0.12}},
+    {"id": "shop_trousers", "category": "shopping", "text": "How do you get a pair of trousers?", "unit": "one pair", "accepted_items": ["jeans_new", "jeans_secondhand", "repair_clothes", "nothing_new"], "priors": {"jeans_new": 0.40, "nothing_new": 0.24, "jeans_secondhand": 0.22, "repair_clothes": 0.14}},
+    {"id": "shop_coat", "category": "shopping", "text": "How do you get a coat?", "unit": "one coat", "accepted_items": ["coat_new", "coat_secondhand", "repair_clothes", "nothing_new"], "priors": {"coat_new": 0.38, "nothing_new": 0.28, "coat_secondhand": 0.22, "repair_clothes": 0.12}},
+    {"id": "shop_phone", "category": "shopping", "text": "Your phone no longer works well. What do you do?", "unit": "one phone decision", "accepted_items": ["phone_new", "phone_refurbished", "repair_clothes", "nothing_new"], "priors": {"nothing_new": 0.34, "phone_new": 0.30, "phone_refurbished": 0.20, "repair_clothes": 0.16}},
+    {"id": "shop_read", "category": "shopping", "text": "How do you get a book to read?", "unit": "one book", "accepted_items": ["book_new", "book_library", "book_secondhand", "ebook", "nothing_new"], "priors": {"book_new": 0.24, "book_library": 0.22, "ebook": 0.20, "book_secondhand": 0.18, "nothing_new": 0.16}},
+    {"id": "shop_drink_pack", "category": "shopping", "text": "What container is your cold drink in?", "unit": "one drink container", "accepted_items": ["plastic_bottle", "aluminium_can", "aluminium_can_recycled", "glass_bottle", "reusable_bag"], "priors": {"plastic_bottle": 0.34, "aluminium_can": 0.28, "glass_bottle": 0.16, "aluminium_can_recycled": 0.12, "reusable_bag": 0.10}},
+    {"id": "shop_bag", "category": "shopping", "text": "What do you use to carry shopping home?", "unit": "one shopping trip", "accepted_items": ["plastic_bag", "reusable_bag", "cardboard_box"], "priors": {"reusable_bag": 0.52, "plastic_bag": 0.34, "cardboard_box": 0.14}},
+    {"id": "shop_upgrade", "category": "shopping", "text": "What do you do when you want a new gadget?", "unit": "one purchase decision", "accepted_items": ["headphones", "laptop_new", "tablet_new", "tv_new", "nothing_new", "battery_pack"], "priors": {"nothing_new": 0.36, "headphones": 0.18, "tablet_new": 0.12, "laptop_new": 0.12, "tv_new": 0.10, "battery_pack": 0.12}},
     # waste
-    {"id": "waste_food", "category": "waste", "text": "Dinner left 400 g of scraps. Where do they go?", "unit": "400 g of food waste", "accepted_items": ["food_landfill", "food_compost", "food_ad", "food_burn", "food_eat", "epa_food_landfill", "epa_food_compost"], "priors": {"food_landfill": 0.28, "food_ad": 0.18, "food_compost": 0.14, "food_eat": 0.14, "food_burn": 0.08, "epa_food_landfill": 0.10, "epa_food_compost": 0.08}},
-    {"id": "waste_bag", "category": "waste", "text": "The kitchen bag is full. How is 1 kg of mixed rubbish handled?", "unit": "1 kg household residual waste", "accepted_items": ["bin_landfill", "bin_burn", "epa_msw_landfill", "epa_msw_burn"], "priors": {"bin_landfill": 0.30, "bin_burn": 0.34, "epa_msw_landfill": 0.18, "epa_msw_burn": 0.18}},
-    {"id": "waste_paper", "category": "waste", "text": "You have 200 g of paper to get rid of. What do you do?", "unit": "200 g paper", "accepted_items": ["paper_recycle", "paper_landfill", "epa_paper_recycle", "epa_paper_landfill"], "priors": {"paper_recycle": 0.52, "paper_landfill": 0.20, "epa_paper_recycle": 0.18, "epa_paper_landfill": 0.10}},
-    {"id": "waste_plastic", "category": "waste", "text": "A handful of plastic packaging is left. Where does it go?", "unit": "50 g plastic", "accepted_items": ["plastic_recycle", "plastic_landfill"], "priors": {"plastic_recycle": 0.64, "plastic_landfill": 0.36}},
-    {"id": "waste_bottle", "category": "waste", "text": "The glass bottle is empty. What next?", "unit": "one glass bottle", "accepted_items": ["glass_recycle", "glass_landfill", "epa_glass_recycle"], "priors": {"glass_recycle": 0.58, "glass_landfill": 0.22, "epa_glass_recycle": 0.20}},
-    {"id": "waste_can", "category": "waste", "text": "You finish a drink from a can. Where does the can go?", "unit": "one aluminium can", "accepted_items": ["can_recycle", "can_landfill", "epa_can_recycle"], "priors": {"can_recycle": 0.58, "can_landfill": 0.22, "epa_can_recycle": 0.20}},
-    {"id": "waste_clothes", "category": "waste", "text": "A worn garment is leaving your wardrobe. What happens to it?", "unit": "400 g clothing", "accepted_items": ["clothes_reuse", "clothes_landfill", "repair_clothes"], "priors": {"clothes_reuse": 0.48, "repair_clothes": 0.22, "clothes_landfill": 0.30}},
-    {"id": "waste_gadget", "category": "waste", "text": "A small dead gadget is in the drawer. How do you dispose of it?", "unit": "300 g small electrical", "accepted_items": ["weee_recycle", "weee_landfill"], "priors": {"weee_recycle": 0.58, "weee_landfill": 0.42}},
+    {"id": "waste_food", "category": "waste", "text": "Where do 400 g of leftover food scraps go?", "unit": "400 g of food waste", "accepted_items": ["food_landfill", "food_compost", "food_ad", "food_burn", "food_eat", "epa_food_landfill", "epa_food_compost"], "priors": {"food_landfill": 0.28, "food_ad": 0.18, "food_compost": 0.14, "food_eat": 0.14, "food_burn": 0.08, "epa_food_landfill": 0.10, "epa_food_compost": 0.08}},
+    {"id": "waste_bag", "category": "waste", "text": "Where does 1 kg of mixed household rubbish go?", "unit": "1 kg household residual waste", "accepted_items": ["bin_landfill", "bin_burn", "epa_msw_landfill", "epa_msw_burn"], "priors": {"bin_landfill": 0.30, "bin_burn": 0.34, "epa_msw_landfill": 0.18, "epa_msw_burn": 0.18}},
+    {"id": "waste_paper", "category": "waste", "text": "Where does 200 g of waste paper go?", "unit": "200 g paper", "accepted_items": ["paper_recycle", "paper_landfill", "epa_paper_recycle", "epa_paper_landfill"], "priors": {"paper_recycle": 0.52, "paper_landfill": 0.20, "epa_paper_recycle": 0.18, "epa_paper_landfill": 0.10}},
+    {"id": "waste_plastic", "category": "waste", "text": "Where does plastic packaging go?", "unit": "50 g plastic", "accepted_items": ["plastic_recycle", "plastic_landfill"], "priors": {"plastic_recycle": 0.64, "plastic_landfill": 0.36}},
+    {"id": "waste_bottle", "category": "waste", "text": "Where does an empty glass bottle go?", "unit": "one glass bottle", "accepted_items": ["glass_recycle", "glass_landfill", "epa_glass_recycle"], "priors": {"glass_recycle": 0.58, "glass_landfill": 0.22, "epa_glass_recycle": 0.20}},
+    {"id": "waste_can", "category": "waste", "text": "Where does an empty drink can go?", "unit": "one aluminium can", "accepted_items": ["can_recycle", "can_landfill", "epa_can_recycle"], "priors": {"can_recycle": 0.58, "can_landfill": 0.22, "epa_can_recycle": 0.20}},
+    {"id": "waste_clothes", "category": "waste", "text": "What do you do with clothes you no longer wear?", "unit": "400 g clothing", "accepted_items": ["clothes_reuse", "clothes_landfill", "repair_clothes"], "priors": {"clothes_reuse": 0.48, "repair_clothes": 0.22, "clothes_landfill": 0.30}},
+    {"id": "waste_gadget", "category": "waste", "text": "Where does a broken small electrical item go?", "unit": "300 g small electrical", "accepted_items": ["weee_recycle", "weee_landfill"], "priors": {"weee_recycle": 0.58, "weee_landfill": 0.42}},
     # digital
-    {"id": "digital_evening", "category": "digital", "text": "How do you spend a digital hour this evening?", "unit": "one hour", "accepted_items": ["phone_scroll", "stream_hd_tv", "stream_phone", "laptop_browse", "gaming_pc", "console_tv", "offline_evening", "video_call_laptop"], "priors": {"phone_scroll": 0.26, "stream_hd_tv": 0.22, "laptop_browse": 0.14, "stream_phone": 0.10, "console_tv": 0.08, "video_call_laptop": 0.08, "offline_evening": 0.07, "gaming_pc": 0.05}},
-    {"id": "digital_watch", "category": "digital", "text": "You want to watch something for an hour. On what?", "unit": "one hour", "accepted_items": ["stream_hd_tv", "stream_4k", "stream_phone", "laptop_browse", "offline_evening"], "priors": {"stream_hd_tv": 0.40, "stream_phone": 0.22, "stream_4k": 0.16, "laptop_browse": 0.14, "offline_evening": 0.08}},
-    {"id": "digital_call", "category": "digital", "text": "You need to talk with someone for an hour. How?", "unit": "one hour", "accepted_items": ["video_call_laptop", "video_call_phone", "phone_scroll", "offline_evening"], "priors": {"video_call_phone": 0.36, "video_call_laptop": 0.34, "phone_scroll": 0.22, "offline_evening": 0.08}},
-    {"id": "digital_work", "category": "digital", "text": "Which setup handles an hour of desk work?", "unit": "one hour", "accepted_items": ["laptop_browse", "desktop_work", "two_screens", "home_office_desnz", "hotspot"], "priors": {"laptop_browse": 0.40, "two_screens": 0.20, "desktop_work": 0.18, "home_office_desnz": 0.14, "hotspot": 0.08}},
-    {"id": "digital_play", "category": "digital", "text": "An hour of play. Which machine is on?", "unit": "one hour", "accepted_items": ["gaming_pc", "console_tv", "phone_scroll", "offline_evening", "laptop_browse"], "priors": {"console_tv": 0.28, "phone_scroll": 0.26, "gaming_pc": 0.18, "laptop_browse": 0.16, "offline_evening": 0.12}},
-    {"id": "digital_read", "category": "digital", "text": "How do you read for an hour?", "unit": "one hour", "accepted_items": ["ebook", "phone_scroll", "laptop_browse", "print_pages", "offline_evening"], "priors": {"phone_scroll": 0.28, "offline_evening": 0.24, "ebook": 0.20, "laptop_browse": 0.18, "print_pages": 0.10}},
-    {"id": "digital_background", "category": "digital", "text": "What is quietly running in the background for an hour?", "unit": "one hour", "accepted_items": ["router_day", "smart_speaker", "cloud_backup", "crypto_browse", "offline_evening"], "priors": {"router_day": 0.46, "smart_speaker": 0.22, "cloud_backup": 0.16, "offline_evening": 0.12, "crypto_browse": 0.04}},
-    {"id": "digital_download", "category": "digital", "text": "Something large needs to arrive on a device. What is it?", "unit": "one download or session", "accepted_items": ["download_game", "cloud_backup", "ai_query", "stream_hd_tv", "laptop_browse"], "priors": {"stream_hd_tv": 0.30, "laptop_browse": 0.24, "ai_query": 0.16, "cloud_backup": 0.16, "download_game": 0.14}},
+    {"id": "digital_evening", "category": "digital", "text": "How do you spend one hour online or on a screen?", "unit": "one hour", "accepted_items": ["phone_scroll", "stream_hd_tv", "stream_phone", "laptop_browse", "gaming_pc", "console_tv", "offline_evening", "video_call_laptop"], "priors": {"phone_scroll": 0.26, "stream_hd_tv": 0.22, "laptop_browse": 0.14, "stream_phone": 0.10, "console_tv": 0.08, "video_call_laptop": 0.08, "offline_evening": 0.07, "gaming_pc": 0.05}},
+    {"id": "digital_watch", "category": "digital", "text": "How do you watch a video for one hour?", "unit": "one hour", "accepted_items": ["stream_hd_tv", "stream_4k", "stream_phone", "laptop_browse", "offline_evening"], "priors": {"stream_hd_tv": 0.40, "stream_phone": 0.22, "stream_4k": 0.16, "laptop_browse": 0.14, "offline_evening": 0.08}},
+    {"id": "digital_call", "category": "digital", "text": "How do you talk to someone for one hour?", "unit": "one hour", "accepted_items": ["video_call_laptop", "video_call_phone", "phone_scroll", "offline_evening"], "priors": {"video_call_phone": 0.36, "video_call_laptop": 0.34, "phone_scroll": 0.22, "offline_evening": 0.08}},
+    {"id": "digital_work", "category": "digital", "text": "What do you use for one hour of computer work?", "unit": "one hour", "accepted_items": ["laptop_browse", "desktop_work", "two_screens", "home_office_desnz", "hotspot"], "priors": {"laptop_browse": 0.40, "two_screens": 0.20, "desktop_work": 0.18, "home_office_desnz": 0.14, "hotspot": 0.08}},
+    {"id": "digital_play", "category": "digital", "text": "How do you play a video game for one hour?", "unit": "one hour", "accepted_items": ["gaming_pc", "console_tv", "phone_scroll", "offline_evening", "laptop_browse"], "priors": {"console_tv": 0.28, "phone_scroll": 0.26, "gaming_pc": 0.18, "laptop_browse": 0.16, "offline_evening": 0.12}},
+    {"id": "digital_read", "category": "digital", "text": "How do you read for one hour?", "unit": "one hour", "accepted_items": ["ebook", "phone_scroll", "laptop_browse", "print_pages", "offline_evening"], "priors": {"phone_scroll": 0.28, "offline_evening": 0.24, "ebook": 0.20, "laptop_browse": 0.18, "print_pages": 0.10}},
+    {"id": "digital_background", "category": "digital", "text": "What stays switched on for one hour while you do something else?", "unit": "one hour", "accepted_items": ["router_day", "smart_speaker", "cloud_backup", "crypto_browse", "offline_evening"], "priors": {"router_day": 0.46, "smart_speaker": 0.22, "cloud_backup": 0.16, "offline_evening": 0.12, "crypto_browse": 0.04}},
+    {"id": "digital_download", "category": "digital", "text": "What are you downloading or streaming onto a device?", "unit": "one download or session", "accepted_items": ["download_game", "cloud_backup", "ai_query", "stream_hd_tv", "laptop_browse"], "priors": {"stream_hd_tv": 0.30, "laptop_browse": 0.24, "ai_query": 0.16, "cloud_backup": 0.16, "download_game": 0.14}},
     # wildcard
-    {"id": "wild_night", "category": "wildcard", "text": "Where do you spend the night?", "unit": "one night", "accepted_items": ["stay_home", "hotel_uk", "hotel_france", "hotel_us", "camp"], "priors": {"stay_home": 0.62, "hotel_uk": 0.16, "camp": 0.08, "hotel_france": 0.08, "hotel_us": 0.06}},
-    {"id": "wild_treat", "category": "wildcard", "text": "What small treat ends the day?", "unit": "one treat", "accepted_items": ["dark_chocolate", "wine", "cheese", "berries", "apple", "coffee"], "priors": {"dark_chocolate": 0.24, "coffee": 0.18, "wine": 0.16, "apple": 0.16, "cheese": 0.14, "berries": 0.12}},
-    {"id": "wild_extra_trip", "category": "wildcard", "text": "One more 10 km trip comes up. How do you do it?", "unit": "one 10 km trip", "accepted_items": ["cycle", "bus", "petrol_car", "walk", "taxi", "electric_car", "helicopter", "us_light_truck"], "priors": {"petrol_car": 0.26, "bus": 0.20, "cycle": 0.14, "walk": 0.11, "taxi": 0.09, "electric_car": 0.07, "us_light_truck": 0.07, "helicopter": 0.02}},
-    {"id": "wild_heat_or_layer", "category": "wildcard", "text": "The room feels cool. What do you do for the next hour?", "unit": "one hour", "accepted_items": ["heat_gas", "heat_pump", "heat_electric", "heat_off", "jumper_new"], "priors": {"heat_gas": 0.40, "heat_off": 0.24, "heat_electric": 0.14, "heat_pump": 0.12, "jumper_new": 0.10}},
-    {"id": "wild_parcel", "category": "wildcard", "text": "A parcel arrives. What is the most climate-relevant thing in your hands?", "unit": "one item", "accepted_items": ["cardboard_box", "tshirt_new", "book_new", "phone_new", "shoes_new"], "priors": {"cardboard_box": 0.28, "tshirt_new": 0.22, "book_new": 0.20, "shoes_new": 0.16, "phone_new": 0.14}},
-    {"id": "wild_leftover", "category": "wildcard", "text": "There is food left after the meal. What do you do?", "unit": "one leftover decision", "accepted_items": ["food_eat", "food_compost", "food_landfill", "food_ad"], "priors": {"food_eat": 0.40, "food_landfill": 0.24, "food_ad": 0.20, "food_compost": 0.16}},
-    {"id": "wild_screen_off", "category": "wildcard", "text": "The day is done. What is still drawing power?", "unit": "one hour", "accepted_items": ["tv_home", "router_day", "standby", "games_console", "offline_evening", "fridge_day"], "priors": {"router_day": 0.24, "fridge_day": 0.22, "standby": 0.18, "tv_home": 0.16, "offline_evening": 0.12, "games_console": 0.08}},
-    {"id": "wild_gift", "category": "wildcard", "text": "You are choosing a small gift. What is it?", "unit": "one gift", "accepted_items": ["book_new", "dark_chocolate", "headphones", "tshirt_new", "book_secondhand", "nothing_new"], "priors": {"dark_chocolate": 0.24, "book_new": 0.20, "tshirt_new": 0.16, "headphones": 0.14, "book_secondhand": 0.14, "nothing_new": 0.12}},
+    {"id": "wild_night", "category": "wildcard", "text": "Where do you sleep tonight?", "unit": "one night", "accepted_items": ["stay_home", "hotel_uk", "hotel_france", "hotel_us", "camp"], "priors": {"stay_home": 0.62, "hotel_uk": 0.16, "camp": 0.08, "hotel_france": 0.08, "hotel_us": 0.06}},
+    {"id": "wild_treat", "category": "wildcard", "text": "What do you eat or drink as an evening treat?", "unit": "one treat", "accepted_items": ["dark_chocolate", "wine", "cheese", "berries", "apple", "coffee"], "priors": {"dark_chocolate": 0.24, "coffee": 0.18, "wine": 0.16, "apple": 0.16, "cheese": 0.14, "berries": 0.12}},
+    {"id": "wild_extra_trip", "category": "wildcard", "text": "How do you make one extra 10 km trip?", "unit": "one 10 km trip", "accepted_items": ["cycle", "bus", "petrol_car", "walk", "taxi", "electric_car", "helicopter", "us_light_truck"], "priors": {"petrol_car": 0.26, "bus": 0.20, "cycle": 0.14, "walk": 0.11, "taxi": 0.09, "electric_car": 0.07, "us_light_truck": 0.07, "helicopter": 0.02}},
+    {"id": "wild_heat_or_layer", "category": "wildcard", "text": "The room is cold. How do you warm up for the next hour?", "unit": "one hour", "accepted_items": ["heat_gas", "heat_pump", "heat_electric", "heat_off", "jumper_new"], "priors": {"heat_gas": 0.40, "heat_off": 0.24, "heat_electric": 0.14, "heat_pump": 0.12, "jumper_new": 0.10}},
+    {"id": "wild_parcel", "category": "wildcard", "text": "What item is in a parcel you receive?", "unit": "one item", "accepted_items": ["cardboard_box", "tshirt_new", "book_new", "phone_new", "shoes_new"], "priors": {"cardboard_box": 0.28, "tshirt_new": 0.22, "book_new": 0.20, "shoes_new": 0.16, "phone_new": 0.14}},
+    {"id": "wild_leftover", "category": "wildcard", "text": "What do you do with food left after a meal?", "unit": "one leftover decision", "accepted_items": ["food_eat", "food_compost", "food_landfill", "food_ad"], "priors": {"food_eat": 0.40, "food_landfill": 0.24, "food_ad": 0.20, "food_compost": 0.16}},
+    {"id": "wild_screen_off", "category": "wildcard", "text": "What is still using electricity after you finish for the day?", "unit": "one hour", "accepted_items": ["tv_home", "router_day", "standby", "games_console", "offline_evening", "fridge_day"], "priors": {"router_day": 0.24, "fridge_day": 0.22, "standby": 0.18, "tv_home": 0.16, "offline_evening": 0.12, "games_console": 0.08}},
+    {"id": "wild_gift", "category": "wildcard", "text": "What small gift do you give?", "unit": "one gift", "accepted_items": ["book_new", "dark_chocolate", "headphones", "tshirt_new", "book_secondhand", "nothing_new"], "priors": {"dark_chocolate": 0.24, "book_new": 0.20, "tshirt_new": 0.16, "headphones": 0.14, "book_secondhand": 0.14, "nothing_new": 0.12}},
 ]
 
 
@@ -815,6 +1177,7 @@ def main() -> None:
     items.extend(build_digital_items(desnz_rows, grid_kg, grid_year))
     items.extend(build_wildcard_items(desnz_rows))
     items.extend(build_epa_items())
+    expand_answer_bank(items, desnz_rows, grid_kg, grid_year)
     attach_protein_crosscheck(items)
 
     # Comfort prompt referenced a pizza item that is just a cheese toastie alias target; drop the placeholder.
@@ -827,7 +1190,7 @@ def main() -> None:
     prompts = []
     priors = {}
     for prompt in PROMPTS:
-        accepted = [item_id for item_id in prompt["accepted_items"] if item_id != "pizza_placeholder"]
+        accepted = accepted_answers(prompt["id"], prompt["category"], items, [item_id for item_id in prompt["accepted_items"] if item_id != "pizza_placeholder"])
         missing = [item_id for item_id in accepted if item_id not in by_id]
         if missing:
             raise SystemExit(f"Prompt {prompt['id']} references missing items: {missing}")

@@ -51,10 +51,13 @@
     "id": "beef_herd",
     "label": "Beef (beef herd)",
     "aliases": [
-      "steak",
       "beef",
       "beef burger patty",
-      "roast beef"
+      "beef steak",
+      "ground beef",
+      "minced beef",
+      "roast beef",
+      "steak"
     ],
     "category": "food",
     "unit": "per one dinner portion (150 g)",
@@ -204,7 +207,9 @@
     "id": "coffee",
     "label": "Coffee",
     "aliases": [
+      "black coffee",
       "coffee",
+      "cup of coffee",
       "espresso",
       "latte coffee"
     ],
@@ -255,9 +260,11 @@
     "id": "fish_farmed",
     "label": "Farmed fish",
     "aliases": [
-      "fish",
-      "salmon",
+      "cod",
       "farmed fish",
+      "fish",
+      "fish dinner",
+      "salmon",
       "trout"
     ],
     "category": "food",
@@ -324,9 +331,10 @@
     "id": "milk",
     "label": "Cow's milk",
     "aliases": [
-      "milk",
       "cow milk",
       "dairy milk",
+      "glass of milk",
+      "milk",
       "whole milk"
     ],
     "category": "food",
@@ -466,11 +474,14 @@
     "id": "pig_meat",
     "label": "Pig meat",
     "aliases": [
-      "pork",
       "bacon",
+      "gammon",
       "ham",
-      "sausage",
-      "pig"
+      "pig",
+      "pork",
+      "pork chop",
+      "pork dinner",
+      "sausage"
     ],
     "category": "food",
     "unit": "per one dinner portion (150 g)",
@@ -504,9 +515,12 @@
     "label": "Poultry",
     "aliases": [
       "chicken",
-      "turkey",
+      "chicken breast",
+      "chicken dinner",
+      "grilled chicken",
       "poultry",
-      "chicken breast"
+      "roast chicken",
+      "turkey"
     ],
     "category": "food",
     "unit": "per one dinner portion (150 g)",
@@ -624,10 +638,12 @@
     "label": "Wheat and rye",
     "aliases": [
       "bread",
-      "wheat",
       "pasta",
+      "rye",
+      "sandwich bread",
+      "slice of bread",
       "toast",
-      "rye"
+      "wheat"
     ],
     "category": "food",
     "unit": "per one bread or pasta serving (80 g)",
@@ -3363,5 +3379,1870 @@
     "confidence": "medium",
     "notes": "US EPA Emission Factors Hub 2025, Table 9, Aluminum Cans recycled: 0.06 metric tons CO2e per short ton, scaled to 0.015 kg. Recycled column. Avoided production is not included. Avoided emissions are not included.",
     "fact": "EPA aluminium recycling here does not include the large saving from avoiding new aluminium."
+  },
+  {
+    "id": "cheese_pizza",
+    "label": "Cheese pizza",
+    "aliases": [
+      "pizza",
+      "cheese pizza",
+      "margherita"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 1.25,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 120 g wheat, 40 g cheese, 50 g tomatoes. Estimate, not a branded product LCA.",
+    "fact": "On a cheese pizza, the cheese usually outweighs the base."
+  },
+  {
+    "id": "pepperoni_pizza",
+    "label": "Pepperoni pizza",
+    "aliases": [
+      "pepperoni pizza",
+      "meat pizza"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 1.6,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 120 g wheat, 40 g cheese, 30 g pig_meat, 40 g tomatoes. Estimate, not a branded product LCA.",
+    "fact": "Adding cured pork raises a pizza above a plain cheese pizza."
+  },
+  {
+    "id": "tomato_pasta",
+    "label": "Tomato pasta",
+    "aliases": [
+      "pasta",
+      "spaghetti",
+      "pasta with tomato sauce"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.319,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 90 g wheat, 80 g tomatoes, 20 g onions. Estimate, not a branded product LCA.",
+    "fact": "Pasta with tomato sauce is a low-carbon dinner if it has no cheese or meat."
+  },
+  {
+    "id": "mac_and_cheese",
+    "label": "Macaroni cheese",
+    "aliases": [
+      "mac and cheese",
+      "macaroni cheese",
+      "macaroni"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 1.34,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 90 g wheat, 45 g cheese, 40 g milk. Estimate, not a branded product LCA.",
+    "fact": "The cheese and milk do most of the work in macaroni cheese."
+  },
+  {
+    "id": "chicken_curry",
+    "label": "Chicken curry",
+    "aliases": [
+      "chicken curry",
+      "curry"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 1.81,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 140 g poultry, 75 g rice, 30 g onions, 40 g tomatoes. Estimate, not a branded product LCA.",
+    "fact": "A chicken curry is usually far below the same plate made with beef or lamb."
+  },
+  {
+    "id": "beef_stew",
+    "label": "Beef stew",
+    "aliases": [
+      "beef stew",
+      "stew",
+      "beef casserole"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 14.01,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 140 g beef_herd, 120 g potatoes, 40 g root_veg, 30 g onions. Estimate, not a branded product LCA.",
+    "fact": "The beef dominates a stew, even when the vegetables are a large share of the plate."
+  },
+  {
+    "id": "lamb_curry",
+    "label": "Lamb curry",
+    "aliases": [
+      "lamb curry"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 5.99,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 140 g lamb, 75 g rice, 30 g onions, 40 g tomatoes. Estimate, not a branded product LCA.",
+    "fact": "Lamb is a ruminant meat, so a lamb curry stays high even with rice."
+  },
+  {
+    "id": "vegetable_curry",
+    "label": "Vegetable curry",
+    "aliases": [
+      "vegetable curry",
+      "veg curry",
+      "chickpea curry"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.602,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 80 g pulses, 75 g rice, 60 g other_vegetables, 40 g tomatoes, 20 g onions. Estimate, not a branded product LCA.",
+    "fact": "A pulse and vegetable curry is one of the lower-carbon hot meals in this set."
+  },
+  {
+    "id": "fish_curry",
+    "label": "Fish curry",
+    "aliases": [
+      "fish curry",
+      "salmon curry"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 2.34,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 140 g fish_farmed, 75 g rice, 40 g tomatoes, 20 g onions. Estimate, not a branded product LCA.",
+    "fact": "Fish curry usually sits between a vegetable curry and a beef stew."
+  },
+  {
+    "id": "rice_and_beans",
+    "label": "Rice and beans",
+    "aliases": [
+      "rice and beans",
+      "beans and rice"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.477,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 75 g rice, 80 g pulses. Estimate, not a branded product LCA.",
+    "fact": "Rice and beans make a filling plate without meat."
+  },
+  {
+    "id": "fried_rice",
+    "label": "Egg fried rice",
+    "aliases": [
+      "fried rice",
+      "egg fried rice"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.629,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 80 g rice, 50 g eggs, 30 g peas, 20 g onions. Estimate, not a branded product LCA.",
+    "fact": "Egg fried rice stays modest unless a large portion of meat is added."
+  },
+  {
+    "id": "chicken_rice",
+    "label": "Chicken and rice",
+    "aliases": [
+      "chicken and rice",
+      "chicken rice"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 1.74,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 140 g poultry, 75 g rice, 50 g other_vegetables. Estimate, not a branded product LCA.",
+    "fact": "Chicken and rice is a common dinner and usually well below beef."
+  },
+  {
+    "id": "tofu_stir_fry",
+    "label": "Tofu stir fry",
+    "aliases": [
+      "tofu stir fry",
+      "tofu and rice"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.819,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 140 g tofu, 75 g rice, 80 g other_vegetables. Estimate, not a branded product LCA.",
+    "fact": "Tofu with rice and vegetables is a low-carbon hot meal."
+  },
+  {
+    "id": "bean_burrito",
+    "label": "Bean burrito",
+    "aliases": [
+      "burrito",
+      "bean burrito"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.473,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 70 g wheat, 80 g pulses, 40 g rice, 20 g tomatoes. Estimate, not a branded product LCA.",
+    "fact": "A bean burrito gets most of its protein from pulses."
+  },
+  {
+    "id": "beef_burrito",
+    "label": "Beef burrito",
+    "aliases": [
+      "beef burrito"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 9.6,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 70 g wheat, 90 g beef_herd, 40 g rice, 15 g cheese. Estimate, not a branded product LCA.",
+    "fact": "A beef burrito carries the footprint of the beef, not just the tortilla."
+  },
+  {
+    "id": "jacket_potato",
+    "label": "Jacket potato with cheese",
+    "aliases": [
+      "jacket potato",
+      "baked potato"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.831,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 250 g potatoes, 30 g cheese. Estimate, not a branded product LCA.",
+    "fact": "The potato is low-carbon; a cheese topping is the heavier part."
+  },
+  {
+    "id": "bacon_sandwich",
+    "label": "Bacon sandwich",
+    "aliases": [
+      "bacon sandwich",
+      "bacon butty",
+      "bacon"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.602,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 70 g wheat, 40 g pig_meat. Estimate, not a branded product LCA.",
+    "fact": "Bacon is a smaller meat portion than a steak, and the footprint follows that."
+  },
+  {
+    "id": "ham_sandwich",
+    "label": "Ham sandwich",
+    "aliases": [
+      "ham sandwich"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.61,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 70 g wheat, 40 g pig_meat, 15 g other_vegetables. Estimate, not a branded product LCA.",
+    "fact": "A ham sandwich is usually well below a beef burger."
+  },
+  {
+    "id": "blt",
+    "label": "BLT sandwich",
+    "aliases": [
+      "blt",
+      "bacon lettuce tomato"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.611,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 70 g wheat, 35 g pig_meat, 30 g tomatoes, 15 g other_vegetables. Estimate, not a branded product LCA.",
+    "fact": "A BLT stays in the pork range, not the beef range."
+  },
+  {
+    "id": "tuna_sandwich",
+    "label": "Tuna sandwich",
+    "aliases": [
+      "tuna sandwich",
+      "tuna"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.928,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 70 g wheat, 60 g fish_farmed. Estimate, not a branded product LCA.",
+    "fact": "Tinned or farmed fish keeps a sandwich below most meat fillings. This uses the farmed-fish factor as a proxy."
+  },
+  {
+    "id": "falafel_wrap",
+    "label": "Falafel wrap",
+    "aliases": [
+      "falafel",
+      "falafel wrap"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.251,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 70 g wheat, 70 g pulses, 30 g other_vegetables. Estimate, not a branded product LCA.",
+    "fact": "Falafel is a pulse food, so the wrap stays low-carbon."
+  },
+  {
+    "id": "hummus_snack",
+    "label": "Hummus and bread",
+    "aliases": [
+      "hummus",
+      "houmous"
+    ],
+    "category": "food",
+    "unit": "one snack",
+    "kg_co2e": 0.134,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 40 g pulses, 40 g wheat. Estimate, not a branded product LCA.",
+    "fact": "Hummus is mostly chickpeas, so a snack portion stays small."
+  },
+  {
+    "id": "tomato_soup",
+    "label": "Tomato soup",
+    "aliases": [
+      "tomato soup",
+      "soup"
+    ],
+    "category": "food",
+    "unit": "one bowl",
+    "kg_co2e": 0.475,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 200 g tomatoes, 20 g onions, 30 g wheat. Estimate, not a branded product LCA.",
+    "fact": "A vegetable soup is a low-carbon hot meal."
+  },
+  {
+    "id": "mushroom_pasta",
+    "label": "Mushroom pasta",
+    "aliases": [
+      "mushroom pasta"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.246,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 90 g wheat, 80 g other_vegetables, 30 g tomatoes. Estimate, not a branded product LCA.",
+    "fact": "Mushrooms are scored here with the other-vegetables factor."
+  },
+  {
+    "id": "full_breakfast",
+    "label": "Cooked breakfast",
+    "aliases": [
+      "full english",
+      "cooked breakfast",
+      "fry up",
+      "fry-up"
+    ],
+    "category": "food",
+    "unit": "one breakfast",
+    "kg_co2e": 1.12,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 100 g eggs, 40 g pig_meat, 50 g wheat, 40 g tomatoes. Estimate, not a branded product LCA.",
+    "fact": "A cooked breakfast is higher than porridge, mostly because of the eggs and bacon."
+  },
+  {
+    "id": "beans_on_toast",
+    "label": "Beans on toast",
+    "aliases": [
+      "beans on toast"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.309,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 120 g pulses, 60 g wheat. Estimate, not a branded product LCA.",
+    "fact": "Beans on toast is a low-carbon lunch or breakfast."
+  },
+  {
+    "id": "porridge_fruit",
+    "label": "Porridge with fruit",
+    "aliases": [
+      "porridge with fruit",
+      "oats and berries"
+    ],
+    "category": "food",
+    "unit": "one bowl",
+    "kg_co2e": 0.16,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 40 g oatmeal, 40 g berries. Estimate, not a branded product LCA.",
+    "fact": "Adding fruit to plain oats keeps breakfast low-carbon."
+  },
+  {
+    "id": "yoghurt_pot",
+    "label": "Yoghurt",
+    "aliases": [
+      "yoghurt",
+      "yogurt"
+    ],
+    "category": "food",
+    "unit": "one pot",
+    "kg_co2e": 0.394,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 125 g milk. Estimate, not a branded product LCA.",
+    "fact": "Yoghurt is scored from the milk footprint of a small pot."
+  },
+  {
+    "id": "apple_juice",
+    "label": "Apple juice",
+    "aliases": [
+      "apple juice",
+      "juice"
+    ],
+    "category": "food",
+    "unit": "one glass",
+    "kg_co2e": 0.086,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 200 g apple. Estimate, not a branded product LCA.",
+    "fact": "A glass of juice is scored from the fruit footprint of 200 g of apples. Processing is not separated."
+  },
+  {
+    "id": "orange_juice",
+    "label": "Orange juice",
+    "aliases": [
+      "orange juice"
+    ],
+    "category": "food",
+    "unit": "one glass",
+    "kg_co2e": 0.078,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 200 g citrus. Estimate, not a branded product LCA.",
+    "fact": "Orange juice is scored from the citrus footprint of 200 g of fruit. Processing is not separated."
+  },
+  {
+    "id": "tap_water",
+    "label": "Tap water",
+    "aliases": [
+      "glass of water",
+      "tap water",
+      "water"
+    ],
+    "category": "food",
+    "unit": "one glass",
+    "kg_co2e": 0.0001,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "250 ml of tap water \u00d7 DESNZ 2025 water supply 0.1913 and treatment 0.17088 kg CO2e per cubic metre.",
+    "fact": "Tap water is one of the lowest-carbon drinks in this set."
+  },
+  {
+    "id": "hybrid_car_desnz",
+    "label": "Hybrid car",
+    "aliases": [
+      "hybrid car",
+      "regular hybrid",
+      "self charging hybrid"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 1.28,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 average hybrid car 0.12825 kg CO2e/km \u00d7 10 km.",
+    "fact": "A hybrid that is not plugged in still burns fuel, so it sits between a petrol car and a plug-in hybrid."
+  },
+  {
+    "id": "average_car",
+    "label": "Average car, fuel unknown",
+    "aliases": [
+      "average car",
+      "any car"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 1.67,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 average car of unknown fuel 0.16725 kg CO2e/km \u00d7 10 km.",
+    "fact": "If the fuel is unknown, the DESNZ average-car factor is the fair comparison."
+  },
+  {
+    "id": "motorbike_small",
+    "label": "Small motorbike",
+    "aliases": [
+      "small motorbike",
+      "moped",
+      "125cc"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.832,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 small motorbike 0.08319 kg CO2e/km \u00d7 10 km.",
+    "fact": "A small motorbike or moped is lower than a large motorcycle for the same distance."
+  },
+  {
+    "id": "motorbike_medium",
+    "label": "Medium motorbike",
+    "aliases": [
+      "medium motorbike"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 1.01,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 medium motorbike 0.10108 kg CO2e/km \u00d7 10 km.",
+    "fact": "A medium motorbike sits between a moped and a large motorcycle."
+  },
+  {
+    "id": "motorbike_large",
+    "label": "Large motorbike",
+    "aliases": [
+      "large motorbike",
+      "superbike"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 1.33,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 large motorbike 0.13252 kg CO2e/km \u00d7 10 km.",
+    "fact": "A large motorbike can approach a small car on these factors."
+  },
+  {
+    "id": "bus_london",
+    "label": "London bus",
+    "aliases": [
+      "london bus",
+      "red bus"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.688,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 London bus 0.06875 kg CO2e per passenger-km \u00d7 10 km.",
+    "fact": "London buses are lower per passenger-km than the UK local-bus average."
+  },
+  {
+    "id": "bus_local",
+    "label": "Local bus outside London",
+    "aliases": [
+      "local bus",
+      "town bus"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 1.25,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 local bus outside London 0.12525 kg CO2e per passenger-km \u00d7 10 km.",
+    "fact": "A local bus outside London is higher per passenger-km than the London figure, often because fewer people are on board."
+  },
+  {
+    "id": "ferry_car",
+    "label": "Ferry with a car",
+    "aliases": [
+      "car ferry",
+      "ferry with car"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 1.29,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 ferry car passenger 0.12933 kg CO2e per passenger-km \u00d7 10 km.",
+    "fact": "Taking a car on a ferry is much higher than crossing as a foot passenger."
+  },
+  {
+    "id": "dress_new",
+    "label": "New dress",
+    "aliases": [
+      "dress",
+      "new dress"
+    ],
+    "category": "shopping",
+    "unit": "one dress",
+    "kg_co2e": 8.92,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ clothing primary material 22310.0 kg/tonne \u00d7 0.40 kg.",
+    "fact": "A dress is scored on the same clothing factor as other new garments."
+  },
+  {
+    "id": "trousers_new",
+    "label": "New trousers",
+    "aliases": [
+      "trousers",
+      "pants",
+      "chinos"
+    ],
+    "category": "shopping",
+    "unit": "one pair",
+    "kg_co2e": 11.15,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ clothing primary material 22310.0 kg/tonne \u00d7 0.50 kg.",
+    "fact": "Trousers sit close to jeans when scored by garment weight."
+  },
+  {
+    "id": "shirt_new",
+    "label": "New shirt",
+    "aliases": [
+      "shirt",
+      "blouse",
+      "new blouse"
+    ],
+    "category": "shopping",
+    "unit": "one shirt",
+    "kg_co2e": 5.58,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ clothing primary material 22310.0 kg/tonne \u00d7 0.25 kg.",
+    "fact": "A shirt is a little heavier than a t-shirt on this clothing factor."
+  },
+  {
+    "id": "socks_new",
+    "label": "New socks",
+    "aliases": [
+      "socks",
+      "sock"
+    ],
+    "category": "shopping",
+    "unit": "one pair",
+    "kg_co2e": 1.12,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ clothing primary material 22310.0 kg/tonne \u00d7 0.05 kg.",
+    "fact": "Socks are light, so one pair is a small clothing answer."
+  },
+  {
+    "id": "jumper_secondhand",
+    "label": "Second-hand jumper",
+    "aliases": [
+      "used jumper",
+      "second hand jumper",
+      "thrift sweater"
+    ],
+    "category": "shopping",
+    "unit": "one jumper",
+    "kg_co2e": 0.069,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ reused clothing 152.25 kg/tonne \u00d7 0.45 kg.",
+    "fact": "A second-hand jumper avoids most of the footprint of a new one."
+  },
+  {
+    "id": "shoes_secondhand",
+    "label": "Second-hand shoes",
+    "aliases": [
+      "used shoes",
+      "second hand shoes",
+      "thrift trainers"
+    ],
+    "category": "shopping",
+    "unit": "one pair",
+    "kg_co2e": 0.122,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "low",
+    "notes": "Uses the DESNZ reused-clothing factor as a proxy \u00d7 0.80 kg.",
+    "fact": "Second-hand shoes avoid most of a new pair's manufacturing footprint."
+  },
+  {
+    "id": "paper_bag",
+    "label": "Paper shopping bag",
+    "aliases": [
+      "paper bag",
+      "paper carrier"
+    ],
+    "category": "shopping",
+    "unit": "one bag",
+    "kg_co2e": 0.067,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ paper primary 1345.0779 kg/tonne \u00d7 50 g.",
+    "fact": "A paper bag is light, but a new one still has a production footprint."
+  },
+  {
+    "id": "paper_bag_recycled",
+    "label": "Recycled paper bag",
+    "aliases": [
+      "recycled paper bag"
+    ],
+    "category": "shopping",
+    "unit": "one bag",
+    "kg_co2e": 0.053,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ closed-loop paper 1050.0779 kg/tonne \u00d7 50 g.",
+    "fact": "A recycled paper bag is lower than a bag made from new paper on these factors."
+  },
+  {
+    "id": "hardback_book",
+    "label": "New hardback book",
+    "aliases": [
+      "hardback",
+      "hardcover"
+    ],
+    "category": "shopping",
+    "unit": "one book",
+    "kg_co2e": 0.651,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ paper \u00d7 350 g plus board \u00d7 150 g.",
+    "fact": "A hardback uses more paper and board than a paperback."
+  },
+  {
+    "id": "newspaper",
+    "label": "Newspaper",
+    "aliases": [
+      "newspaper",
+      "paper"
+    ],
+    "category": "shopping",
+    "unit": "one newspaper",
+    "kg_co2e": 0.269,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ paper primary 1345.0779 kg/tonne \u00d7 200 g.",
+    "fact": "A newspaper is a short-lived paper product."
+  },
+  {
+    "id": "magazine",
+    "label": "Magazine",
+    "aliases": [
+      "magazine"
+    ],
+    "category": "shopping",
+    "unit": "one magazine",
+    "kg_co2e": 0.202,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ paper primary 1345.0779 kg/tonne \u00d7 150 g.",
+    "fact": "A magazine is scored on its paper weight."
+  },
+  {
+    "id": "hdpe_bottle",
+    "label": "HDPE plastic bottle",
+    "aliases": [
+      "milk bottle",
+      "hdpe bottle",
+      "shampoo bottle"
+    ],
+    "category": "shopping",
+    "unit": "one bottle",
+    "kg_co2e": 0.124,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ HDPE 3095.15524 kg/tonne \u00d7 40 g.",
+    "fact": "An HDPE bottle is a different plastic from a PET drinks bottle."
+  },
+  {
+    "id": "yoghurt_pot_pack",
+    "label": "Plastic yoghurt pot",
+    "aliases": [
+      "yoghurt pot",
+      "yogurt pot"
+    ],
+    "category": "shopping",
+    "unit": "one pot",
+    "kg_co2e": 0.026,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ polypropylene 2577.57172 kg/tonne \u00d7 10 g.",
+    "fact": "The pot is small; the yoghurt inside is usually the larger footprint."
+  },
+  {
+    "id": "glass_jar",
+    "label": "Glass jar",
+    "aliases": [
+      "jar",
+      "glass jar"
+    ],
+    "category": "shopping",
+    "unit": "one jar",
+    "kg_co2e": 0.351,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ primary glass 1402.76667 kg/tonne \u00d7 250 g.",
+    "fact": "A glass jar is heavy, which is why reuse matters."
+  },
+  {
+    "id": "aluminium_foil",
+    "label": "Aluminium foil",
+    "aliases": [
+      "foil",
+      "tin foil",
+      "aluminium foil"
+    ],
+    "category": "shopping",
+    "unit": "one sheet",
+    "kg_co2e": 0.091,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ primary aluminium 9115.90131 kg/tonne \u00d7 10 g.",
+    "fact": "Foil is light, but primary aluminium is energy-intensive."
+  },
+  {
+    "id": "food_tin",
+    "label": "Mixed metal food can",
+    "aliases": [
+      "food tin",
+      "tin of beans"
+    ],
+    "category": "shopping",
+    "unit": "one can",
+    "kg_co2e": 0.256,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ mixed cans 5114.62131 kg/tonne \u00d7 50 g.",
+    "fact": "A food can's metal footprint is separate from the food inside."
+  },
+  {
+    "id": "alkaline_batteries",
+    "label": "Alkaline batteries",
+    "aliases": [
+      "batteries",
+      "aa batteries",
+      "alkaline batteries"
+    ],
+    "category": "shopping",
+    "unit": "two batteries",
+    "kg_co2e": 0.232,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ alkaline batteries 4633.47826 kg/tonne \u00d7 50 g.",
+    "fact": "Disposable batteries are a small mass with a noticeable manufacturing factor."
+  },
+  {
+    "id": "electric_kettle_new",
+    "label": "New electric kettle",
+    "aliases": [
+      "new kettle",
+      "buy kettle"
+    ],
+    "category": "shopping",
+    "unit": "one kettle",
+    "kg_co2e": 5.65,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ small electrical items 5647.94563 kg/tonne \u00d7 1 kg.",
+    "fact": "A new kettle is a small appliance; keeping an old one avoids this manufacturing footprint."
+  },
+  {
+    "id": "phone_repair",
+    "label": "Repair the phone",
+    "aliases": [
+      "repair phone",
+      "fix phone",
+      "phone repair"
+    ],
+    "category": "shopping",
+    "unit": "one repair",
+    "kg_co2e": 0.4,
+    "source": "estimate_low_confidence",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "low",
+    "notes": "Estimate for a typical screen or battery repair, well below a new phone. Not a DESNZ factor.",
+    "fact": "Repairing a phone usually avoids most of the footprint of replacing it."
+  },
+  {
+    "id": "books_recycle",
+    "label": "Recycle books",
+    "aliases": [
+      "recycle books",
+      "book recycling"
+    ],
+    "category": "waste",
+    "unit": "one paperback",
+    "kg_co2e": 0.0012,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "Recycling a book is scored on the DESNZ collection factor."
+  },
+  {
+    "id": "books_landfill",
+    "label": "Books in the landfill bin",
+    "aliases": [
+      "bin books",
+      "landfill books"
+    ],
+    "category": "waste",
+    "unit": "one paperback",
+    "kg_co2e": 0.291,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "Books in landfill use the same high paper factor as other paper."
+  },
+  {
+    "id": "books_burn",
+    "label": "Books sent for incineration",
+    "aliases": [
+      "burn books",
+      "incinerate books"
+    ],
+    "category": "waste",
+    "unit": "one paperback",
+    "kg_co2e": 0.0012,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "DESNZ incineration factors for books are close to the recycling collection factor."
+  },
+  {
+    "id": "board_recycle",
+    "label": "Recycle cardboard",
+    "aliases": [
+      "recycle cardboard",
+      "cardboard recycling"
+    ],
+    "category": "waste",
+    "unit": "one box",
+    "kg_co2e": 0.0014,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "Cardboard recycling is scored on collection and sorting."
+  },
+  {
+    "id": "board_landfill",
+    "label": "Cardboard in the landfill bin",
+    "aliases": [
+      "bin cardboard",
+      "landfill cardboard"
+    ],
+    "category": "waste",
+    "unit": "one box",
+    "kg_co2e": 0.349,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "Cardboard in landfill has a high paper-and-board factor."
+  },
+  {
+    "id": "steel_recycle",
+    "label": "Recycle a steel can",
+    "aliases": [
+      "recycle tin",
+      "recycle steel can"
+    ],
+    "category": "waste",
+    "unit": "one can",
+    "kg_co2e": 0.0002,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "Recycling a steel can keeps the metal in use."
+  },
+  {
+    "id": "steel_landfill",
+    "label": "Steel can in the landfill bin",
+    "aliases": [
+      "bin tin",
+      "landfill tin"
+    ],
+    "category": "waste",
+    "unit": "one can",
+    "kg_co2e": 0.0004,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "A steel can in landfill misses the recycling route."
+  },
+  {
+    "id": "garden_ad",
+    "label": "Garden waste to anaerobic digestion",
+    "aliases": [
+      "garden food caddy"
+    ],
+    "category": "waste",
+    "unit": "1 kg garden waste",
+    "kg_co2e": 0.009,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "Garden waste to anaerobic digestion stays close to composting on these factors."
+  },
+  {
+    "id": "plastic_burn",
+    "label": "Plastic sent for incineration",
+    "aliases": [
+      "burn plastic",
+      "incinerate plastic"
+    ],
+    "category": "waste",
+    "unit": "50 g plastic",
+    "kg_co2e": 0.0002,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "DESNZ incineration factors for plastic are close to the recycling collection factor."
+  },
+  {
+    "id": "glass_burn",
+    "label": "Glass sent for incineration",
+    "aliases": [
+      "burn glass"
+    ],
+    "category": "waste",
+    "unit": "one glass bottle",
+    "kg_co2e": 0.0019,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "Glass incineration is scored on the DESNZ disposal factor."
+  },
+  {
+    "id": "can_burn",
+    "label": "Drink can sent for incineration",
+    "aliases": [
+      "burn can"
+    ],
+    "category": "waste",
+    "unit": "one aluminium can",
+    "kg_co2e": 0.0001,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "Incinerating a can misses the recycling route."
+  },
+  {
+    "id": "clothes_burn",
+    "label": "Clothes sent for incineration",
+    "aliases": [
+      "burn clothes",
+      "incinerate clothes"
+    ],
+    "category": "waste",
+    "unit": "400 g clothing",
+    "kg_co2e": 0.0019,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "Incinerating clothes is scored on the DESNZ disposal factor, not on the lost garment."
+  },
+  {
+    "id": "paper_burn",
+    "label": "Paper sent for incineration",
+    "aliases": [
+      "burn paper",
+      "incinerate paper"
+    ],
+    "category": "waste",
+    "unit": "200 g paper",
+    "kg_co2e": 0.0009,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "DESNZ incineration of paper is much lower than landfilling paper."
+  },
+  {
+    "id": "food_home_compost",
+    "label": "Home compost food scraps",
+    "aliases": [
+      "home compost",
+      "compost bin"
+    ],
+    "category": "waste",
+    "unit": "400 g of food waste",
+    "kg_co2e": 0.0036,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors, scaled from tonnes to a household amount.",
+    "fact": "Home composting uses the same DESNZ composting factor as other composting."
+  },
+  {
+    "id": "tablet_hour",
+    "label": "Tablet",
+    "aliases": [
+      "tablet",
+      "ipad"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.0046,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Estimate: 0.01 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Device power varies.",
+    "fact": "A tablet hour sits between a phone and a laptop."
+  },
+  {
+    "id": "monitor_hour",
+    "label": "Computer monitor",
+    "aliases": [
+      "monitor",
+      "screen"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.014,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Estimate: 0.03 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Device power varies.",
+    "fact": "A monitor is a steady load beside the computer."
+  },
+  {
+    "id": "printer_hour",
+    "label": "Printer left on",
+    "aliases": [
+      "printer"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.0046,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Estimate: 0.01 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Device power varies.",
+    "fact": "A printer left on uses a little electricity even when it is not printing."
+  },
+  {
+    "id": "game_handheld",
+    "label": "Handheld games console",
+    "aliases": [
+      "nintendo",
+      "switch",
+      "handheld console"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.0046,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Estimate: 0.01 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Device power varies.",
+    "fact": "A handheld console uses less electricity than a console plugged into a TV."
+  },
+  {
+    "id": "tv_standby",
+    "label": "Television on standby",
+    "aliases": [
+      "tv standby",
+      "standby tv"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.0023,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Estimate: 0.005 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Device power varies.",
+    "fact": "Standby is small per hour and easy to leave on overnight."
+  },
+  {
+    "id": "wifi_call",
+    "label": "Voice call on wifi",
+    "aliases": [
+      "whatsapp call",
+      "wifi call",
+      "voice call"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.0037,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Estimate: 0.008 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Device power varies.",
+    "fact": "A wifi voice call is close to other phone use."
+  },
+  {
+    "id": "podcast",
+    "label": "Listening to a podcast",
+    "aliases": [
+      "podcast",
+      "radio app"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.0027,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Estimate: 0.006 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Device power varies.",
+    "fact": "Listening on a phone is a small digital hour."
+  },
+  {
+    "id": "music_stream",
+    "label": "Streaming music",
+    "aliases": [
+      "spotify",
+      "music stream",
+      "streaming music"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.0027,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Estimate: 0.006 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Device power varies.",
+    "fact": "Streaming music on a phone is a small hour compared with a television."
+  },
+  {
+    "id": "hotel_uk_london",
+    "label": "Hotel night in UK (London)",
+    "aliases": [
+      "hotel in uk (london)",
+      "uk (london) hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 11.5,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in UK (London): 11.5 kg CO2e per room night.",
+    "fact": "A hotel night in UK (London) is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_australia",
+    "label": "Hotel night in Australia",
+    "aliases": [
+      "hotel in australia",
+      "australia hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 35.0,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Australia: 35 kg CO2e per room night.",
+    "fact": "A hotel night in Australia is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_belgium",
+    "label": "Hotel night in Belgium",
+    "aliases": [
+      "hotel in belgium",
+      "belgium hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 12.2,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Belgium: 12.2 kg CO2e per room night.",
+    "fact": "A hotel night in Belgium is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_brazil",
+    "label": "Hotel night in Brazil",
+    "aliases": [
+      "hotel in brazil",
+      "brazil hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 8.7,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Brazil: 8.7 kg CO2e per room night.",
+    "fact": "A hotel night in Brazil is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_canada",
+    "label": "Hotel night in Canada",
+    "aliases": [
+      "hotel in canada",
+      "canada hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 7.4,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Canada: 7.4 kg CO2e per room night.",
+    "fact": "A hotel night in Canada is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_chile",
+    "label": "Hotel night in Chile",
+    "aliases": [
+      "hotel in chile",
+      "chile hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 27.6,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Chile: 27.6 kg CO2e per room night.",
+    "fact": "A hotel night in Chile is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_china",
+    "label": "Hotel night in China",
+    "aliases": [
+      "hotel in china",
+      "china hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 53.5,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in China: 53.5 kg CO2e per room night.",
+    "fact": "A hotel night in China is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_colombia",
+    "label": "Hotel night in Colombia",
+    "aliases": [
+      "hotel in colombia",
+      "colombia hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 14.7,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Colombia: 14.7 kg CO2e per room night.",
+    "fact": "A hotel night in Colombia is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_costa_rica",
+    "label": "Hotel night in Costa Rica",
+    "aliases": [
+      "hotel in costa rica",
+      "costa rica hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 4.7,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Costa Rica: 4.7 kg CO2e per room night.",
+    "fact": "A hotel night in Costa Rica is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_egypt",
+    "label": "Hotel night in Egypt",
+    "aliases": [
+      "hotel in egypt",
+      "egypt hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 44.2,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Egypt: 44.2 kg CO2e per room night.",
+    "fact": "A hotel night in Egypt is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_germany",
+    "label": "Hotel night in Germany",
+    "aliases": [
+      "hotel in germany",
+      "germany hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 13.2,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Germany: 13.2 kg CO2e per room night.",
+    "fact": "A hotel night in Germany is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_hong_kong_china",
+    "label": "Hotel night in Hong Kong, China",
+    "aliases": [
+      "hotel in hong kong, china",
+      "hong kong, china hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 51.5,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Hong Kong, China: 51.5 kg CO2e per room night.",
+    "fact": "A hotel night in Hong Kong, China is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_india",
+    "label": "Hotel night in India",
+    "aliases": [
+      "hotel in india",
+      "india hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 58.9,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in India: 58.9 kg CO2e per room night.",
+    "fact": "A hotel night in India is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_indonesia",
+    "label": "Hotel night in Indonesia",
+    "aliases": [
+      "hotel in indonesia",
+      "indonesia hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 62.7,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Indonesia: 62.7 kg CO2e per room night.",
+    "fact": "A hotel night in Indonesia is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_italy",
+    "label": "Hotel night in Italy",
+    "aliases": [
+      "hotel in italy",
+      "italy hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 14.3,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Italy: 14.3 kg CO2e per room night.",
+    "fact": "A hotel night in Italy is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_japan",
+    "label": "Hotel night in Japan",
+    "aliases": [
+      "hotel in japan",
+      "japan hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 39.0,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Japan: 39 kg CO2e per room night.",
+    "fact": "A hotel night in Japan is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_jordan",
+    "label": "Hotel night in Jordan",
+    "aliases": [
+      "hotel in jordan",
+      "jordan hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 68.9,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Jordan: 68.9 kg CO2e per room night.",
+    "fact": "A hotel night in Jordan is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_korea",
+    "label": "Hotel night in Korea",
+    "aliases": [
+      "hotel in korea",
+      "korea hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 55.8,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Korea: 55.8 kg CO2e per room night.",
+    "fact": "A hotel night in Korea is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_malaysia",
+    "label": "Hotel night in Malaysia",
+    "aliases": [
+      "hotel in malaysia",
+      "malaysia hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 61.5,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Malaysia: 61.5 kg CO2e per room night.",
+    "fact": "A hotel night in Malaysia is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_maldives",
+    "label": "Hotel night in Maldives",
+    "aliases": [
+      "hotel in maldives",
+      "maldives hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 152.2,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Maldives: 152.2 kg CO2e per room night.",
+    "fact": "A hotel night in Maldives is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_mexico",
+    "label": "Hotel night in Mexico",
+    "aliases": [
+      "hotel in mexico",
+      "mexico hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 19.3,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Mexico: 19.3 kg CO2e per room night.",
+    "fact": "A hotel night in Mexico is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_netherlands",
+    "label": "Hotel night in Netherlands",
+    "aliases": [
+      "hotel in netherlands",
+      "netherlands hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 14.8,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Netherlands: 14.8 kg CO2e per room night.",
+    "fact": "A hotel night in Netherlands is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_oman",
+    "label": "Hotel night in Oman",
+    "aliases": [
+      "hotel in oman",
+      "oman hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 90.3,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Oman: 90.3 kg CO2e per room night.",
+    "fact": "A hotel night in Oman is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_philippines",
+    "label": "Hotel night in Philippines",
+    "aliases": [
+      "hotel in philippines",
+      "philippines hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 54.3,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Philippines: 54.3 kg CO2e per room night.",
+    "fact": "A hotel night in Philippines is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_portugal",
+    "label": "Hotel night in Portugal",
+    "aliases": [
+      "hotel in portugal",
+      "portugal hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 19.0,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Portugal: 19 kg CO2e per room night.",
+    "fact": "A hotel night in Portugal is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_qatar",
+    "label": "Hotel night in Qatar",
+    "aliases": [
+      "hotel in qatar",
+      "qatar hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 86.2,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Qatar: 86.2 kg CO2e per room night.",
+    "fact": "A hotel night in Qatar is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_russian_federation",
+    "label": "Hotel night in Russian Federation",
+    "aliases": [
+      "hotel in russian federation",
+      "russian federation hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 24.2,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Russian Federation: 24.2 kg CO2e per room night.",
+    "fact": "A hotel night in Russian Federation is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_saudi_arabia",
+    "label": "Hotel night in Saudi Arabia",
+    "aliases": [
+      "hotel in saudi arabia",
+      "saudi arabia hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 106.4,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Saudi Arabia: 106.4 kg CO2e per room night.",
+    "fact": "A hotel night in Saudi Arabia is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_singapore",
+    "label": "Hotel night in Singapore",
+    "aliases": [
+      "hotel in singapore",
+      "singapore hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 24.5,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Singapore: 24.5 kg CO2e per room night.",
+    "fact": "A hotel night in Singapore is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_south_africa",
+    "label": "Hotel night in South Africa",
+    "aliases": [
+      "hotel in south africa",
+      "south africa hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 51.4,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in South Africa: 51.4 kg CO2e per room night.",
+    "fact": "A hotel night in South Africa is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_spain",
+    "label": "Hotel night in Spain",
+    "aliases": [
+      "hotel in spain",
+      "spain hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 7.0,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Spain: 7 kg CO2e per room night.",
+    "fact": "A hotel night in Spain is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_switzerland",
+    "label": "Hotel night in Switzerland",
+    "aliases": [
+      "hotel in switzerland",
+      "switzerland hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 6.6,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Switzerland: 6.6 kg CO2e per room night.",
+    "fact": "A hotel night in Switzerland is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_thailand",
+    "label": "Hotel night in Thailand",
+    "aliases": [
+      "hotel in thailand",
+      "thailand hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 43.4,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Thailand: 43.4 kg CO2e per room night.",
+    "fact": "A hotel night in Thailand is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_turkey",
+    "label": "Hotel night in Turkey",
+    "aliases": [
+      "hotel in turkey",
+      "turkey hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 32.1,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Turkey: 32.1 kg CO2e per room night.",
+    "fact": "A hotel night in Turkey is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_united_arab_emirates",
+    "label": "Hotel night in United Arab Emirates",
+    "aliases": [
+      "hotel in united arab emirates",
+      "united arab emirates hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 63.8,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in United Arab Emirates: 63.8 kg CO2e per room night.",
+    "fact": "A hotel night in United Arab Emirates is scored with the DESNZ country factor, which differs a lot from one country to another."
+  },
+  {
+    "id": "hotel_vietnam",
+    "label": "Hotel night in Vietnam",
+    "aliases": [
+      "hotel in vietnam",
+      "vietnam hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 38.5,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 hotel stay in Vietnam: 38.5 kg CO2e per room night.",
+    "fact": "A hotel night in Vietnam is scored with the DESNZ country factor, which differs a lot from one country to another."
   }
 ]
