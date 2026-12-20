@@ -1,13 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { createMatcher } from "../src/match.js";
 import { isRejectedInput } from "../src/profanity.js";
 import { buildShareText } from "../src/share.js";
+import { loadTestData } from "./load-data.js";
 
-const items = JSON.parse(readFileSync(new URL("../data/items.json", import.meta.url)));
-const aliases = JSON.parse(readFileSync(new URL("../data/aliases.json", import.meta.url)));
-const prompts = JSON.parse(readFileSync(new URL("../data/prompts.json", import.meta.url)));
+const { items, aliases, prompts } = loadTestData();
 const matcher = createMatcher(items, aliases);
 
 test("aliases resolve to the intended item inside a prompt", () => {
@@ -45,11 +43,39 @@ test("unknown answers do not match", () => {
   assert.equal(matcher.search("teleporter", prompt.accepted_items), null);
 });
 
+test("common typed answers hit the intended item", () => {
+  const purchase = prompts.find((entry) => entry.id === "wild_parcel");
+  const drink = prompts.find((entry) => entry.id === "food_drink");
+  const snack = prompts.find((entry) => entry.id === "food_snack");
+  const travel = prompts.find((entry) => entry.id === "transport_cross_town");
+  const cook = prompts.find((entry) => entry.id === "home_cook");
+  assert.equal(matcher.search("car", purchase.accepted_items)?.id, "new_petrol_car");
+  assert.equal(matcher.search("car", travel.accepted_items)?.id, "petrol_car");
+  assert.equal(matcher.search("coke", drink.accepted_items)?.id, "agb_18018");
+  assert.equal(matcher.search("soda", drink.accepted_items)?.id, "agb_18018");
+  assert.equal(matcher.search("chips", snack.accepted_items)?.id, "agb_4004");
+  assert.equal(matcher.search("air fryer", cook.accepted_items)?.id, "air_fryer");
+  assert.ok(matcher.search("car", purchase.accepted_items).kg_co2e > 1000);
+});
+
+test("researched answers are in the database with scores", () => {
+  const dinner = prompts.find((entry) => entry.id === "food_dinner_protein");
+  const drink = prompts.find((entry) => entry.id === "food_drink");
+  const travel = prompts.find((entry) => entry.id === "transport_cross_town");
+  assert.equal(matcher.search("cheeseburger", dinner.accepted_items)?.id, "agb_25414");
+  assert.equal(matcher.search("beer", drink.accepted_items)?.id, "agb_5001");
+  assert.equal(matcher.search("suv", travel.accepted_items)?.id, "us_light_truck");
+  assert.ok(items.length > 1000);
+  assert.ok(items.every((entry) => entry.kg_co2e >= 0 && entry.source_url));
+});
+
 test("a short word does not match a longer unrelated word", () => {
   const purchase = prompts.find((entry) => entry.id === "wild_parcel");
-  assert.equal(matcher.search("car", purchase.accepted_items), null);
+  assert.equal(matcher.search("car", purchase.accepted_items)?.id, "new_petrol_car");
+  assert.notEqual(matcher.search("car", purchase.accepted_items)?.id, "cardboard_box");
   assert.equal(matcher.search("cardboard", purchase.accepted_items)?.id, "cardboard_box");
   assert.equal(matcher.search("box", purchase.accepted_items)?.id, "cardboard_box");
+  assert.equal(matcher.search("xyz", purchase.accepted_items), null);
 });
 
 test("profanity and gibberish are rejected before scoring", () => {

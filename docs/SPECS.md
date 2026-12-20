@@ -67,7 +67,7 @@ Stack:
 Repo layout:
 ```
 /src            app code (ui, scoring, tree renderer)
-/data           items.json, aliases.json, prompts.json, schedule.json, rarity_priors.json
+/data           treevia.sqlite
 /scripts        build_dataset.py (ETL), validate.py
 /.github/workflows  build-deploy.yml, nightly-rarity.yml
 /docs           SPECS.md, DATA_SOURCES.md
@@ -94,7 +94,7 @@ Item schema:
   "notes": "Includes land-use change"
 }
 ```
-ETL (`build_dataset.py`): ingest CSVs, convert to the prompt's functional unit (kg to serving, per-km to trip distance), attach source and confidence, write `items.json`. Every figure must have a source field. Items with low confidence show an "estimate" badge in the reveal.
+ETL (`build_dataset.py`): ingest the source tables, convert to the prompt's functional unit (kg to serving, per-km to trip distance), attach source and confidence, and write `data/treevia.sqlite`. Every figure must have a source field. Items with low confidence show an "estimate" badge in the reveal.
 
 Typical answer: weighted median of `kg_co2e` using the prompt's rarity priors.
 

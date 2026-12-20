@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Build Treevia static datasets from open source tables.
+"""Build the Treevia SQLite answer database from open source tables.
 
-Reads CSVs in data/raw and writes:
-  data/items.json, aliases.json, prompts.json, schedule.json, rarity_priors.json
+Reads the bundled source files in data/raw and writes data/treevia.sqlite.
 """
 
 from __future__ import annotations
@@ -10,8 +9,11 @@ from __future__ import annotations
 import csv
 import json
 import math
+import sqlite3
 from datetime import date, timedelta
 from pathlib import Path
+
+from research_bank import SHARED_ALIASES, add_researched_answers, collect_factors, widen_accepted
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -1178,6 +1180,7 @@ def main() -> None:
     items.extend(build_wildcard_items(desnz_rows))
     items.extend(build_epa_items())
     expand_answer_bank(items, desnz_rows, grid_kg, grid_year)
+    add_researched_answers(items, item, round_kg)
     attach_protein_crosscheck(items)
 
     # Comfort prompt referenced a pizza item that is just a cheese toastie alias target; drop the placeholder.
@@ -1191,6 +1194,8 @@ def main() -> None:
     priors = {}
     for prompt in PROMPTS:
         accepted = accepted_answers(prompt["id"], prompt["category"], items, [item_id for item_id in prompt["accepted_items"] if item_id != "pizza_placeholder"])
+        accepted = widen_accepted(prompt["id"], prompt["category"], items, accepted)
+        accepted = list(dict.fromkeys(accepted))
         missing = [item_id for item_id in accepted if item_id not in by_id]
         if missing:
             raise SystemExit(f"Prompt {prompt['id']} references missing items: {missing}")
@@ -1215,7 +1220,19 @@ def main() -> None:
         )
         priors[prompt["id"]] = prompt_priors
 
-    aliases = {entry["id"]: sorted(set([entry["label"].lower(), *entry["aliases"]])) for entry in items}
+    aliases = {}
+    claimed_aliases = set()
+    for entry in items:
+        names = []
+        for alias in [entry["label"].lower(), *entry["aliases"]]:
+            key = " ".join(str(alias).lower().split())
+            if not key or (key in claimed_aliases and key not in SHARED_ALIASES):
+                continue
+            claimed_aliases.add(key)
+            names.append(key)
+        if not names:
+            names = [entry["id"].replace("_", " ")]
+        aliases[entry["id"]] = sorted(set(names))
     schedule = build_schedule(prompts)
 
     # Strip helper fields not in the public schema, but keep fact for the reveal.
@@ -1238,13 +1255,152 @@ def main() -> None:
         )
 
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "items.json").write_text(json.dumps(public_items, indent=2) + "\n", encoding="utf-8")
-    (OUT / "aliases.json").write_text(json.dumps(aliases, indent=2) + "\n", encoding="utf-8")
-    (OUT / "prompts.json").write_text(json.dumps(prompts, indent=2) + "\n", encoding="utf-8")
-    (OUT / "schedule.json").write_text(json.dumps(schedule, indent=2) + "\n", encoding="utf-8")
-    (OUT / "rarity_priors.json").write_text(json.dumps(priors, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {len(public_items)} items, {len(prompts)} prompts, {len(schedule)} schedule days")
+    factors = collect_factors()
+    write_database(OUT / "treevia.sqlite", public_items, aliases, prompts, schedule, priors, factors)
+    for stale in ("items.json", "aliases.json", "prompts.json", "schedule.json", "rarity_priors.json"):
+        stale_path = OUT / stale
+        if stale_path.exists():
+            stale_path.unlink()
+    print(f"Wrote {len(public_items)} items, {len(factors)} factors, {len(prompts)} prompts, {len(schedule)} schedule days")
     print(f"World grid {grid_year}: {grid_kg:.5f} kg CO2e/kWh")
+
+
+def write_database(path: Path, items, aliases, prompts, schedule, priors, factors) -> None:
+    if path.exists():
+        path.unlink()
+    connection = sqlite3.connect(path)
+    connection.executescript(
+        """
+        CREATE TABLE meta (
+          key TEXT PRIMARY KEY,
+          value TEXT NOT NULL
+        );
+        CREATE TABLE sources (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          url TEXT NOT NULL,
+          licence TEXT NOT NULL
+        );
+        CREATE TABLE factors (
+          id TEXT PRIMARY KEY,
+          source_id TEXT NOT NULL,
+          name TEXT NOT NULL,
+          group_name TEXT,
+          unit TEXT NOT NULL,
+          kg_co2e REAL NOT NULL,
+          notes TEXT
+        );
+        CREATE TABLE items (
+          id TEXT PRIMARY KEY,
+          label TEXT NOT NULL,
+          category TEXT NOT NULL,
+          unit TEXT NOT NULL,
+          kg_co2e REAL NOT NULL,
+          source TEXT NOT NULL,
+          source_url TEXT NOT NULL,
+          confidence TEXT NOT NULL,
+          notes TEXT NOT NULL,
+          fact TEXT NOT NULL
+        );
+        CREATE TABLE aliases (
+          item_id TEXT NOT NULL,
+          alias TEXT NOT NULL,
+          PRIMARY KEY (item_id, alias)
+        );
+        CREATE TABLE prompts (
+          id TEXT PRIMARY KEY,
+          category TEXT NOT NULL,
+          text TEXT NOT NULL,
+          unit TEXT NOT NULL,
+          kg_cap REAL NOT NULL
+        );
+        CREATE TABLE prompt_items (
+          prompt_id TEXT NOT NULL,
+          item_id TEXT NOT NULL,
+          position INTEGER NOT NULL,
+          PRIMARY KEY (prompt_id, item_id)
+        );
+        CREATE TABLE schedule (
+          day TEXT NOT NULL,
+          slot INTEGER NOT NULL,
+          prompt_id TEXT NOT NULL,
+          PRIMARY KEY (day, slot)
+        );
+        CREATE TABLE rarity_priors (
+          prompt_id TEXT NOT NULL,
+          item_id TEXT NOT NULL,
+          weight REAL NOT NULL,
+          PRIMARY KEY (prompt_id, item_id)
+        );
+        """
+    )
+    connection.executemany(
+        "INSERT INTO meta (key, value) VALUES (?, ?)",
+        [
+            ("name", "Treevia answer database"),
+            ("item_count", str(len(items))),
+            ("factor_count", str(len(factors))),
+        ],
+    )
+    connection.executemany(
+        "INSERT INTO sources (id, name, url, licence) VALUES (?, ?, ?, ?)",
+        [
+            ("poore_nemecek_2018", "Poore & Nemecek 2018 via Our World in Data", OWID_FOOD_URL, "CC BY 4.0"),
+            ("agribalyse_31", "Agribalyse 3.1, ADEME", "https://data.ademe.fr/datasets/agribalyse-31-synthese", "Licence Ouverte"),
+            ("desnz_2025", "UK DESNZ GHG conversion factors 2025", DESNZ_URL, "Open Government Licence v3.0"),
+            ("desnz_via_owid_travel", "UK DESNZ travel factors via Our World in Data", OWID_TRAVEL_URL, "CC BY 4.0"),
+            ("ember_via_owid", "Ember electricity intensity via Our World in Data", OWID_GRID_URL, "CC BY 4.0"),
+            ("epa_2025", "US EPA GHG Emission Factors Hub 2025", EPA_URL, "US government work"),
+            ("owid_travel_discussion", "Our World in Data travel discussion", OWID_TRAVEL_URL, "CC BY 4.0"),
+            ("estimate_low_confidence", "Labelled estimate", DESNZ_URL, "Estimate"),
+            ("defined_zero", "Defined zero operating emissions", OWID_TRAVEL_URL, "Defined"),
+        ],
+    )
+    connection.executemany(
+        "INSERT INTO factors (id, source_id, name, group_name, unit, kg_co2e, notes) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        [(row["id"], row["source_id"], row["name"], row["group_name"], row["unit"], row["kg_co2e"], row["notes"]) for row in factors],
+    )
+    connection.executemany(
+        """INSERT INTO items (id, label, category, unit, kg_co2e, source, source_url, confidence, notes, fact)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        [
+            (
+                entry["id"],
+                entry["label"],
+                entry["category"],
+                entry["unit"],
+                entry["kg_co2e"],
+                entry["source"],
+                entry["source_url"],
+                entry["confidence"],
+                entry["notes"],
+                entry["fact"],
+            )
+            for entry in items
+        ],
+    )
+    connection.executemany(
+        "INSERT INTO aliases (item_id, alias) VALUES (?, ?)",
+        [(item_id, alias) for item_id, names in aliases.items() for alias in names],
+    )
+    connection.executemany(
+        "INSERT INTO prompts (id, category, text, unit, kg_cap) VALUES (?, ?, ?, ?, ?)",
+        [(prompt["id"], prompt["category"], prompt["text"], prompt["unit"], prompt["kg_cap"]) for prompt in prompts],
+    )
+    connection.executemany(
+        "INSERT INTO prompt_items (prompt_id, item_id, position) VALUES (?, ?, ?)",
+        [(prompt["id"], item_id, index) for prompt in prompts for index, item_id in enumerate(prompt["accepted_items"])],
+    )
+    connection.executemany(
+        "INSERT INTO schedule (day, slot, prompt_id) VALUES (?, ?, ?)",
+        [(day, slot, prompt_id) for day, prompt_ids in schedule.items() for slot, prompt_id in enumerate(prompt_ids)],
+    )
+    connection.executemany(
+        "INSERT INTO rarity_priors (prompt_id, item_id, weight) VALUES (?, ?, ?)",
+        [(prompt_id, item_id, weight) for prompt_id, weights in priors.items() for item_id, weight in weights.items()],
+    )
+    connection.commit()
+    connection.close()
 
 
 if __name__ == "__main__":

@@ -15,7 +15,8 @@ function serveData() {
           next();
           return;
         }
-        res.setHeader("Content-Type", extname(file) === ".json" ? "application/json" : "text/plain");
+        const types = { ".json": "application/json", ".sqlite": "application/vnd.sqlite3", ".wasm": "application/wasm" };
+        res.setHeader("Content-Type", types[extname(file)] || "application/octet-stream");
         createReadStream(file).pipe(res);
       });
     },

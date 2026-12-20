@@ -1,4 +1,4 @@
-const CACHE = "treevia-v2";
+const CACHE = "treevia-v3";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
