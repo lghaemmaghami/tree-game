@@ -20,6 +20,9 @@ SOURCES = {
     "estimate_low_confidence",
     "defined_zero",
     "epa_2025",
+    "icct_2025",
+    "dolci_2024",
+    "which_2024",
 }
 
 

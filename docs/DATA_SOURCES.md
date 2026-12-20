@@ -13,6 +13,10 @@ Treevia stores researched factors and playable answers in `data/treevia.sqlite`.
 | UK DESNZ GHG conversion factors 2025 | Fuels, waste disposal, material use, hotels, some vehicle factors | Open Government Licence v3.0 | Full flat file `data/raw/desnz-2025-flat.xlsx`; selected rows also in `data/raw/desnz-2025-selected.csv` |
 | Poore & Nemecek (2018), via Our World in Data | Greenhouse gas emissions per 100 g protein | CC BY 4.0 (OWID) | Cross-check note on food items; raw table in `data/raw/owid-food-ghg-per-100g-protein.csv` |
 | US EPA GHG Emission Factors Hub 2025 | US passenger travel, eGRID electricity, and WARM-based waste factors | US government work | Workbook `data/raw/epa-2025.xlsx`; selected rows also in `data/raw/epa-2025-selected.csv` |
+| ICCT 2025 EU passenger-car LCA | Manufacturing and recycling of a new petrol or electric car | ICCT report, citing Hill et al. 2020 and GREET 2024 | 7.2 t for a gasoline car; 6.5 t plus 3.9 t of battery for an electric car |
+| Dolci et al. 2024 | Manufacturing a bicycle sold in Europe | Published journal article | Midpoint of the 141–166 kg range for a bicycle made in China |
+| Which? air-fryer tests | Electricity for one air-fryer cooking session | Which? laboratory measurements | 0.54 kWh for a roast chicken, times the world grid factor |
+| Energy Saving Trust lighting comparison | Halogen and compact-fluorescent wattage for the same brightness as a 60 W bulb | EST comparison tables | 42 W halogen and 14 W compact fluorescent, times the world grid factor |
 
 Our World in Data material is used under CC BY. Credit: Poore & Nemecek (2018), Ember, and Hannah Ritchie's travel article, published by Our World in Data.
 

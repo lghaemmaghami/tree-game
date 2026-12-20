@@ -13,7 +13,7 @@ import sqlite3
 from datetime import date, timedelta
 from pathlib import Path
 
-from research_bank import add_researched_answers, collect_factors, widen_accepted
+from research_bank import SHARED_ALIASES, add_researched_answers, collect_factors, widen_accepted
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -1226,7 +1226,7 @@ def main() -> None:
         names = []
         for alias in [entry["label"].lower(), *entry["aliases"]]:
             key = " ".join(str(alias).lower().split())
-            if not key or key in claimed_aliases:
+            if not key or (key in claimed_aliases and key not in SHARED_ALIASES):
                 continue
             claimed_aliases.add(key)
             names.append(key)

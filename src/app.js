@@ -477,6 +477,9 @@ function sourceLabel(source) {
     estimate_low_confidence: "Estimate",
     owid_travel_discussion: "Our World in Data",
     defined_zero: "No operating emissions",
+    icct_2025: "ICCT 2025",
+    dolci_2024: "Dolci et al. 2024",
+    which_2024: "Which? 2024",
   };
   return labels[source] || source || "";
 }

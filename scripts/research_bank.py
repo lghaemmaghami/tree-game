@@ -583,8 +583,182 @@ def add_researched_answers(items: list[dict], item_factory, round_kg) -> None:
     epa_waste("epa_electronics_landfill", "US electronics to landfill", ["landfill electronics"], "Mixed Electronics", "landfilled", 0.30, "300 g small electrical", "waste_gadget")
     epa_waste("epa_yard_compost", "US compost garden waste", ["compost garden waste", "compost leaves"], "Yard Trimmings", "composted", 1.0, "1 kg garden waste", "waste_bag")
 
-    # Silence unused import if round_kg is only part of the shared builder contract.
+    add_common_answers(items, item_factory, desnz, grid_kg=None)
     _ = round_kg
+
+
+ICCT_CAR_URL = "https://theicct.org/wp-content/uploads/2025/07/ID-392-%E2%80%93-Life-cycle-GHG_report_final.pdf"
+BICYCLE_URL = "https://link.springer.com/article/10.1007/s10668-024-05550-0"
+LIGHTING_URL = "https://energysavingtrust.org.uk/advice/lighting/"
+AIR_FRYER_URL = "https://www.which.co.uk/reviews/air-fryers/article/air-fryer-vs-oven-energy-cost-cooking-results-compared-aPpAt8D1Agy5"
+
+# The same everyday word can name different answers on different prompts.
+SHARED_ALIASES = {"car", "chips", "bike"}
+
+
+def add_common_answers(items, item_factory, desnz, grid_kg=None) -> None:
+    """Attach names people actually type, and add answers the first sources omitted."""
+    by_id = {entry["id"]: entry for entry in items}
+    world_grid = next((entry for entry in items if entry["id"] == "led_bulb"), None)
+    grid = None
+    if world_grid and "world grid intensity" in world_grid["notes"]:
+        grid = float(world_grid["notes"].split("world grid intensity")[1].split("kg")[0].strip())
+
+    def add(entry: dict) -> None:
+        if entry["id"] in by_id:
+            raise SystemExit(f"Common answer duplicates {entry['id']}")
+        by_id[entry["id"]] = entry
+        items.append(entry)
+
+    def alias(item_id: str, *names: str, role: str | None = None) -> None:
+        entry = by_id.get(item_id)
+        if not entry:
+            raise SystemExit(f"Cannot alias missing item {item_id}")
+        entry["aliases"] = list(dict.fromkeys([*entry["aliases"], *names]))
+        if role:
+            entry["role"] = role
+
+    alias("agb_18018", "cola", "coke", "soda", "coca-cola", role="drink")
+    alias("agb_4004", "crisps", "potato crisps", "chips", "crisps packet", role="snack")
+    alias("agb_32014", "cereal", "corn flakes", "cornflakes", "breakfast cereal", role="breakfast")
+    alias("agb_18905", "oat milk", "oat drink", role="drink")
+    alias("agb_18107", "almond milk", role="drink")
+    alias("agb_2500", "smoothie", role="drink")
+    alias("agb_18104", "hot chocolate", "cocoa", role="drink")
+    alias("agb_23851", "waffle", "waffles", role="breakfast")
+    alias("agb_26259", "coleslaw", role="side")
+    alias("agb_18430", "bottled water", "mineral water", role="drink")
+    alias("agb_9085", "noodles", "ramen", role="dinner")
+    alias("agb_13004", "avocado", "avocado toast", role="breakfast")
+    alias("potatoes", "mash", "mashed potato", "mashed potatoes")
+    alias("other_fruit", "fruit")
+    alias("console_tv", "playstation", "xbox", "ps5")
+    alias("food_landfill", "trash", "garbage", "rubbish")
+    alias("bin_landfill", "trash", "garbage", "dump")
+    alias("book_new", "bookshop", "buy a book")
+    alias("phone_scroll", "text", "texting", "message")
+    alias("laptop_browse", "email", "mac")
+    alias("line_dry", "hang dry")
+    alias("agb_5001", "beer")
+    alias("dark_chocolate", "chocolate")
+    alias("wine", "wine")
+
+    add(
+        item_factory(
+            id="new_petrol_car",
+            label="New petrol car",
+            aliases=["car", "buy a car", "new car"],
+            category="shopping",
+            unit="one car, manufacture and recycling",
+            kg_co2e=7200,
+            source="icct_2025",
+            source_url=ICCT_CAR_URL,
+            confidence="high",
+            notes="ICCT 2025 EU passenger-car LCA, Table 1, citing Hill et al. 2020: 7.2 t CO2e to produce and recycle a gasoline car, excluding fuel use.",
+            fact="Buying a petrol car is scored on manufacturing and recycling, not on one trip.",
+            role="shopping",
+        )
+    )
+    add(
+        item_factory(
+            id="new_electric_car",
+            label="New electric car",
+            aliases=["buy an electric car", "new ev"],
+            category="shopping",
+            unit="one car, manufacture, battery, and recycling",
+            kg_co2e=10400,
+            source="icct_2025",
+            source_url=ICCT_CAR_URL,
+            confidence="high",
+            notes="ICCT 2025: 6.5 t CO2e to produce and recycle a battery-electric car, plus 3.9 t CO2e for a 53.4 kWh battery at 72.8 kg CO2e/kWh. Driving is not included.",
+            fact="A new electric car carries a larger factory footprint than a petrol car, mostly because of the battery.",
+            role="shopping",
+        )
+    )
+    add(
+        item_factory(
+            id="new_bicycle",
+            label="New bicycle",
+            aliases=["bike", "buy a bike", "new bike", "bicycle"],
+            category="shopping",
+            unit="one bicycle, manufacture",
+            kg_co2e=153.5,
+            source="dolci_2024",
+            source_url=BICYCLE_URL,
+            confidence="medium",
+            notes="Dolci et al. 2024: a bicycle made in China and sold in Europe is 141–166 kg CO2e. This uses the midpoint, 153.5 kg. Riding is not included.",
+            fact="A new bicycle is far below a new car, and the score here is the factory footprint only.",
+            role="shopping",
+        )
+    )
+
+    petrol_van = desnz_value(desnz, level1="Delivery vehicles", level2="Vans", level3="Average (up to 3.5 tonnes)", column="Petrol", uom="km")
+    diesel_van = desnz_value(desnz, level1="Delivery vehicles", level2="Vans", level3="Average (up to 3.5 tonnes)", column="Diesel", uom="km")
+    for item_id, label, aliases, factor, fuel in (
+        ("petrol_van", "Petrol van", ["van", "petrol van"], petrol_van, "petrol"),
+        ("diesel_van", "Diesel van", ["diesel van"], diesel_van, "diesel"),
+    ):
+        add(
+            item_factory(
+                id=item_id,
+                label=label,
+                aliases=aliases,
+                category="transport",
+                unit="one 10 km trip",
+                kg_co2e=factor * 10,
+                source="desnz_2025",
+                source_url=DESNZ_URL,
+                confidence="high",
+                notes=f"DESNZ 2025 average {fuel} van up to 3.5 tonnes: {factor} kg CO2e/km × 10 km.",
+                fact=f"A {fuel} van is scored on the DESNZ delivery-vehicle factor for a 10 km trip.",
+                role="transport",
+            )
+        )
+
+    if grid is None:
+        raise SystemExit("Could not read the world grid intensity used for lighting")
+    for item_id, label, aliases, kwh, fact, notes in (
+        (
+            "halogen_bulb",
+            "Halogen bulb",
+            ["halogen", "halogen bulb"],
+            0.042,
+            "A halogen bulb uses more electricity than an LED for the same brightness.",
+            "42 W for one hour, the Energy Saving Trust equivalent of a 60 W incandescent, × the world grid factor.",
+        ),
+        (
+            "cfl_bulb",
+            "Compact fluorescent bulb",
+            ["cfl", "fluorescent", "energy saving bulb"],
+            0.014,
+            "A compact fluorescent bulb sits between a halogen and an LED.",
+            "14 W for one hour, the Energy Saving Trust equivalent of a 60 W incandescent, × the world grid factor.",
+        ),
+        (
+            "air_fryer",
+            "Air fryer",
+            ["air fryer", "airfryer"],
+            0.54,
+            "Which? measured less energy for an air fryer than for a full oven on the same roast chicken.",
+            "Which? laboratory test: 0.54 kWh to cook a roast chicken in an air fryer, × the world grid factor.",
+        ),
+    ):
+        add(
+            item_factory(
+                id=item_id,
+                label=label,
+                aliases=aliases,
+                category="home" if item_id != "air_fryer" else "home",
+                unit="one hour of lighting one room" if item_id.endswith("bulb") else "one cooking session",
+                kg_co2e=kwh * grid,
+                source="ember_via_owid" if item_id != "air_fryer" else "which_2024",
+                source_url=LIGHTING_URL if item_id.endswith("bulb") else AIR_FRYER_URL,
+                confidence="medium",
+                notes=f"{notes} World grid {grid:.5f} kg CO2e/kWh.",
+                fact=fact,
+                role="light" if item_id.endswith("bulb") else "cook",
+            )
+        )
 
 
 def widen_accepted(prompt_id: str, category: str, items: list[dict], accepted: list[str]) -> list[str]:
@@ -631,4 +805,20 @@ def widen_accepted(prompt_id: str, category: str, items: list[dict], accepted: l
         take(lambda entry: entry["id"] in {"pet_tray", "polystyrene_cup"})
     elif prompt_id == "shop_upgrade":
         take(lambda entry: entry["id"] == "lithium_battery")
+    elif prompt_id == "home_light":
+        take(lambda entry: entry.get("role") == "light")
+    elif prompt_id == "home_cook":
+        take(lambda entry: entry.get("role") == "cook")
+    elif prompt_id == "home_evening_screen":
+        take(lambda entry: entry["id"] in {"phone_scroll", "stream_phone"})
+    elif prompt_id == "digital_play":
+        take(lambda entry: entry["id"] == "offline_evening")
+    elif prompt_id == "digital_background":
+        take(lambda entry: entry["id"] in {"fridge_day", "games_console"})
+    elif prompt_id == "food_breakfast":
+        take(lambda entry: entry["id"] in {"other_fruit", "agb_13004"})
+    elif prompt_id == "wild_gift":
+        take(lambda entry: entry["id"] in {"dark_chocolate", "wine", "new_bicycle"})
+    elif prompt_id == "wild_treat":
+        take(lambda entry: entry["id"] in {"agb_5001", "agb_18020", "agb_4004"})
     return chosen
