@@ -9,7 +9,7 @@ const EMPTY = {
 
 export function loadState(storage = globalThis.localStorage) {
   try {
-    const raw = storage?.getItem(CONFIG.storageKey);
+    const raw = storage?.getItem(CONFIG.storageKey) || storage?.getItem(CONFIG.legacyStorageKey);
     if (!raw) return structuredClone(EMPTY);
     const parsed = JSON.parse(raw);
     return {

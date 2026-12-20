@@ -3,7 +3,7 @@ import { formatKg, tileFor } from "./scoring.js";
 
 export function buildShareText({ diveNumber, tierName, score, kg, answers, siteUrl }) {
   const lines = [
-    `Footprint Dive #${diveNumber}  ${tierName}  ${score}/700`,
+    `Treevia #${diveNumber}  ${tierName}  ${score}/700`,
     `Carbon: ${formatKg(kg)} kg`,
   ];
   answers.forEach((answer, index) => {
@@ -19,7 +19,7 @@ export function buildShareText({ diveNumber, tierName, score, kg, answers, siteU
 export async function shareResult(text) {
   if (navigator.share) {
     try {
-      await navigator.share({ text, title: "Footprint Dive" });
+      await navigator.share({ text, title: "Treevia" });
       return "shared";
     } catch (error) {
       if (error?.name === "AbortError") return "cancelled";

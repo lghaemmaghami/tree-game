@@ -1,4 +1,4 @@
-const CACHE = "footprint-dive-v1";
+const CACHE = "treevia-v1";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./fonts/nunito-latin.woff2"];
 
 self.addEventListener("install", (event) => {

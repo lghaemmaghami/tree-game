@@ -17,6 +17,20 @@ test("aliases resolve to the intended item inside a prompt", () => {
   assert.equal(matcher.search("lentils", prompt.accepted_items)?.id, "pulses");
 });
 
+test("matching ignores case", () => {
+  const prompt = prompts.find((entry) => entry.id === "food_dinner_protein");
+  assert.equal(matcher.search("STEAK", prompt.accepted_items)?.id, "beef_herd");
+  assert.equal(matcher.search("Chicken", prompt.accepted_items)?.id, "poultry");
+});
+
+test("close typos still match", () => {
+  const food = prompts.find((entry) => entry.id === "food_dinner_protein");
+  const travel = prompts.find((entry) => entry.id === "transport_cross_town");
+  assert.equal(matcher.search("chiken", food.accepted_items)?.id, "poultry");
+  assert.equal(matcher.search("bycicle", travel.accepted_items)?.id, "cycle");
+  assert.equal(matcher.search("SUVV", travel.accepted_items)?.id, "us_light_truck");
+});
+
 test("unknown answers do not match", () => {
   const prompt = prompts.find((entry) => entry.id === "transport_cross_town");
   assert.equal(matcher.search("teleporter", prompt.accepted_items), null);
@@ -37,7 +51,7 @@ test("share text hides the player's answers", () => {
     answers: Array.from({ length: 7 }, (_, index) => ({ points: index * 15, matched: true, label: "secret steak" })),
     siteUrl: "https://example.test/dive",
   });
-  assert.match(text, /Footprint Dive #1/);
+  assert.match(text, /Treevia #1/);
   assert.match(text, /Carbon: 7.8 kg/);
   assert.doesNotMatch(text, /10 kg/);
   assert.doesNotMatch(text, /secret steak/);

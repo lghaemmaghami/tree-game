@@ -229,22 +229,22 @@ function renderHome() {
   app.innerHTML = `
     <header class="top">
       <p class="eyebrow">Daily climate trivia</p>
-      <h1>Footprint Dive</h1>
+      <h1>Treevia</h1>
       <p class="lede">Seven everyday prompts. See the carbon, and grow the tree as tall as you can.</p>
     </header>
     ${nav("home")}
     <section class="card home-card">
       <div>
-        <p class="kicker">Dive #${number} · ${date} UTC</p>
-        <h2>${done?.completed ? "Today's tree is planted" : inProgress ? "Continue today's Dive" : "Today's Dive is open"}</h2>
+        <p class="kicker">Treevia #${number} · ${date} UTC</p>
+        <h2>${done?.completed ? "Today's tree is planted" : inProgress ? "Continue today's Treevia" : "Today's Treevia is open"}</h2>
         <p>${done?.completed ? `${done.tier} · ${done.score}/700 · ${formatKg(done.kg)} kg` : "Same seven prompts for everyone until midnight UTC."}</p>
-        <p class="countdown">Next Dive in <strong data-countdown>${formatCountdown(msUntilNextUtcMidnight())}</strong></p>
+        <p class="countdown">Next round in <strong data-countdown>${formatCountdown(msUntilNextUtcMidnight())}</strong></p>
         <p>Streak: <strong>${streak}</strong> day${streak === 1 ? "" : "s"}</p>
         <div class="actions">
           ${
             done?.completed
               ? `<button class="primary" data-go="results">See today's results</button>`
-              : `<button class="primary" data-go="play">${inProgress ? "Continue" : "Start Dive"}</button>`
+              : `<button class="primary" data-go="play">${inProgress ? "Continue" : "Start Treevia"}</button>`
           }
         </div>
         <label class="toggle">
@@ -304,7 +304,7 @@ function renderPlay() {
             : `
           <form class="answer-form" data-answer-form>
             <label for="answer">Your answer</label>
-            <input id="answer" name="answer" autocomplete="off" spellcheck="false" value="${escapeAttr(state.query)}" placeholder="Type an answer" />
+            <input id="answer" name="answer" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" value="${escapeAttr(state.query)}" placeholder="Type an answer" />
             <div class="suggest" role="listbox" aria-label="Suggestions">
               ${suggestions
                 .map((item) => `<button type="button" class="chip" data-suggest="${escapeAttr(item.label)}">${escapeHtml(item.label)}</button>`)
@@ -353,7 +353,7 @@ function renderReveal(answer) {
       <p class="diff ${high ? "is-high" : "is-low"}">${answer.matched ? diffLabel : "No footprint scored"} · ${answer.points} points${answer.repeated ? " · repeat, half score" : ""}</p>
       ${answer.confidence === "low" ? `<p class="badge">Estimate</p>` : ""}
       <p>${escapeHtml(answer.fact)}</p>
-      ${answer.source_url ? `<p class="fine"><a href="${escapeAttr(answer.source_url)}" target="_blank" rel="noreferrer">Source</a> · ${escapeHtml(answer.unit || "")}</p>` : ""}
+      ${answer.source_url ? `<p class="fine"><a href="${escapeAttr(answer.source_url)}" target="_blank" rel="noreferrer">Source</a> · ${escapeHtml(sourceLabel(answer.source))} · ${escapeHtml(answer.unit || "")}</p>` : ""}
       <button class="primary" data-next>Next</button>
     </div>
   `;
@@ -371,7 +371,7 @@ function renderResults() {
     ${growthBar(record.score)}
     <section class="card results-card">
       <div>
-        <p class="kicker">Dive #${diveNumber(today())}</p>
+        <p class="kicker">Treevia #${diveNumber(today())}</p>
         <h2>${tier.name}</h2>
         <p>${tier.stage} · ${record.score} / 700</p>
         <p>${formatKg(record.kg)} kg across seven answers.</p>
@@ -425,7 +425,7 @@ function renderForest() {
     <section class="card">
       <p class="kicker">Forest</p>
       <h2>${days.length} tree${days.length === 1 ? "" : "s"} planted</h2>
-      <p>Each finished Dive adds a tree. Streaks add rings. Current streak: ${streak}.</p>
+      <p>Each finished round adds a tree. Streaks add rings. Current streak: ${streak}.</p>
     </section>
     <div class="forest">
       ${
@@ -440,7 +440,7 @@ function renderForest() {
             </article>`,
               )
               .join("")
-          : `<p class="fine">Finish a Dive and its tree will stand here.</p>`
+          : `<p class="fine">Finish a round and its tree will stand here.</p>`
       }
     </div>
   `;
@@ -455,24 +455,40 @@ function renderAbout() {
     ${nav("about")}
     <section class="card prose">
       <p class="kicker">About</p>
-      <h2>What this Dive measures</h2>
-      <p>Footprint Dive compares everyday answers with published average footprints. It is educational, not a personal carbon audit. Figures vary by region, season, and how something was made.</p>
+      <h2>What this round measures</h2>
+      <p>Treevia compares everyday answers with published average footprints. It is educational, not a personal carbon audit. Figures vary by region, season, and how something was made.</p>
       <h3>Sources</h3>
       <ul>
-        <li>Food: Poore &amp; Nemecek (2018), via Our World in Data, CC BY.</li>
+        <li>Food: Poore &amp; Nemecek (2018), via Our World in Data, CC BY. Protein footprints from the same study are stored as a cross-check.</li>
         <li>Travel: Our World in Data travel chart, based on UK DESNZ factors, CC BY. Walking and cycling notes come from the same article.</li>
-        <li>Electricity: Ember world grid intensity, via Our World in Data, CC BY. The game uses the latest world average, not a local grid.</li>
+        <li>US travel, waste, and grid: EPA GHG Emission Factors Hub 2025, including eGRID electricity and WARM-based waste factors. US government work.</li>
+        <li>Electricity: Ember world grid intensity, via Our World in Data, CC BY. Most electricity answers use the latest world average, not a local grid.</li>
         <li>Fuels, waste, materials, hotels, and some travel factors: UK DESNZ greenhouse gas conversion factors 2025, Open Government Licence.</li>
       </ul>
+      <p>Answers are matched without regard to capital letters, and close typos are accepted.</p>
       <p>Low-confidence items show an Estimate badge. Helicopter, some appliance cycles, and refurbished goods are order-of-magnitude estimates and are labelled that way.</p>
       <h3>How scoring works</h3>
       <p>Each answer earns up to 100 points from rarity and carbon impact. Rare high-carbon answers score near zero. Those points grow the tree. The goal is to grow it as tall as possible, up to 700.</p>
       <p>Rarity in this version comes from curated priors, not live player counts. Nothing you type is sent to a server. Progress stays in this browser.</p>
       <p>Unmatched answers logged on this device: ${state.store.unmatched.length}.</p>
       <h3>Defaults for open questions</h3>
-      <p>Answers are free text with suggestions. Footprints are global averages until a later region pack.</p>
+      <p>Answers are free text with suggestions. Most footprints are global averages. Some travel, waste, and heating answers use US EPA factors, and those items say so on the reveal.</p>
     </section>
   `;
+}
+
+function sourceLabel(source) {
+  const labels = {
+    poore_nemecek_2018: "Poore & Nemecek 2018",
+    desnz_2025: "UK DESNZ 2025",
+    ember_via_owid: "Ember via Our World in Data",
+    desnz_via_owid_travel: "UK DESNZ via Our World in Data",
+    epa_2025: "US EPA 2025",
+    estimate_low_confidence: "Estimate",
+    owid_travel_discussion: "Our World in Data",
+    defined_zero: "No operating emissions",
+  };
+  return labels[source] || source || "";
 }
 
 function escapeHtml(value) {
@@ -490,7 +506,7 @@ function escapeAttr(value) {
 function render() {
   state.route = routeFromHash();
   if (!state.data) {
-    app.innerHTML = `<p class="lede">Loading today's Dive…</p>`;
+    app.innerHTML = `<p class="lede">Loading today's Treevia…</p>`;
     return;
   }
   if (state.route === "play") renderPlay();
@@ -583,7 +599,7 @@ export async function start() {
   try {
     await loadData();
   } catch (error) {
-    app.innerHTML = `<p class="lede">Today's Dive could not load. ${escapeHtml(error.message)}</p>`;
+    app.innerHTML = `<p class="lede">Today's Treevia could not load. ${escapeHtml(error.message)}</p>`;
     return;
   }
 

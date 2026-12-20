@@ -1,0 +1,18 @@
+source,table,name,co2,ch4_g,n2o_g,unit,notes
+epa_2025,Table 6,US Average electricity,771.5,0.057,0.008,lb per MWh,CO2 CH4 and N2O are pounds per MWh. GWP AR5 CH4 28 N2O 265.
+epa_2025,Table 10,Passenger Car,0.297,0.0059,0.0053,vehicle-mile,CO2 is kg per vehicle-mile. CH4 and N2O are grams.
+epa_2025,Table 10,Light-Duty Truck,0.394,0.0109,0.0088,vehicle-mile,Includes SUVs minivans and pickup trucks.
+epa_2025,Table 10,Motorcycle,0.368,0.0888,0.0188,vehicle-mile,EPA motorcycle factor is higher than the UK DESNZ motorbike factor.
+epa_2025,Table 10,Bus,0.066,0.0046,0.0019,passenger-mile,Passenger-mile factor.
+epa_2025,Table 10,Transit Rail,0.093,0.0075,0.0010,passenger-mile,Subway and tram.
+epa_2025,Table 10,Intercity Rail National Average,0.096,0.0080,0.0020,passenger-mile,US intercity rail national average.
+epa_2025,Table 9,Food Waste landfill,0.68,,,metric ton CO2e per short ton,EPA waste factors are already CO2e. Landfill column.
+epa_2025,Table 9,Food Waste compost,0.11,,,metric ton CO2e per short ton,Composted column.
+epa_2025,Table 9,Mixed MSW landfill,0.58,,,metric ton CO2e per short ton,Landfill column.
+epa_2025,Table 9,Mixed MSW combusted,0.43,,,metric ton CO2e per short ton,Combusted column.
+epa_2025,Table 9,Mixed Paper recycled,0.07,,,metric ton CO2e per short ton,Recycled column.
+epa_2025,Table 9,Mixed Paper landfill,0.89,,,metric ton CO2e per short ton,Landfill column.
+epa_2025,Table 9,Glass recycled,0.05,,,metric ton CO2e per short ton,Recycled column.
+epa_2025,Table 9,Glass landfill,0.02,,,metric ton CO2e per short ton,Landfill column.
+epa_2025,Table 9,Aluminum Cans recycled,0.06,,,metric ton CO2e per short ton,Recycled column. Avoided production is not included.
+epa_2025,Table 9,Aluminum Cans landfill,0.02,,,metric ton CO2e per short ton,Landfill column.

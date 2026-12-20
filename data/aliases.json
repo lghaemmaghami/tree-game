@@ -1007,5 +1007,78 @@
     "sleep at home",
     "stay at home",
     "stay home"
+  ],
+  "us_passenger_car": [
+    "american car",
+    "sedan",
+    "us car",
+    "us passenger car"
+  ],
+  "us_light_truck": [
+    "4x4",
+    "light truck",
+    "pickup",
+    "pickup truck",
+    "suv",
+    "suv or pickup truck"
+  ],
+  "us_motorcycle": [
+    "harley",
+    "us motorcycle"
+  ],
+  "us_bus": [
+    "city bus",
+    "transit bus",
+    "us bus"
+  ],
+  "us_transit_rail": [
+    "transit rail",
+    "us metro",
+    "us subway",
+    "us subway or tram"
+  ],
+  "us_intercity_rail": [
+    "amtrak",
+    "us intercity rail",
+    "us train"
+  ],
+  "us_grid_hour_heat": [
+    "american electric heating",
+    "us electric heat",
+    "us grid electric heating"
+  ],
+  "epa_food_landfill": [
+    "us food landfill",
+    "us food waste to landfill"
+  ],
+  "epa_food_compost": [
+    "us compost",
+    "us compost food scraps"
+  ],
+  "epa_msw_landfill": [
+    "american landfill",
+    "us landfill",
+    "us mixed rubbish to landfill"
+  ],
+  "epa_msw_burn": [
+    "us incinerator",
+    "us mixed rubbish to combustion",
+    "waste to energy us"
+  ],
+  "epa_paper_recycle": [
+    "us paper recycling",
+    "us recycle paper"
+  ],
+  "epa_paper_landfill": [
+    "us paper landfill",
+    "us paper to landfill"
+  ],
+  "epa_glass_recycle": [
+    "us glass recycling",
+    "us recycle glass"
+  ],
+  "epa_can_recycle": [
+    "us can recycling",
+    "us recycle a drink can"
   ]
 }

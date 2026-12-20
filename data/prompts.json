@@ -139,7 +139,7 @@
     "category": "transport",
     "text": "How do you make a 10 km trip across town?",
     "unit": "one 10 km trip",
-    "kg_cap": 1.7955,
+    "kg_cap": 2.583,
     "accepted_items": [
       "walk",
       "cycle",
@@ -155,7 +155,11 @@
       "motorbike",
       "taxi",
       "car_share_2",
-      "car_share_4"
+      "car_share_4",
+      "us_passenger_car",
+      "us_light_truck",
+      "us_bus",
+      "us_motorcycle"
     ]
   },
   {
@@ -163,7 +167,7 @@
     "category": "transport",
     "text": "How did you cover a 10 km commute?",
     "unit": "one 10 km trip",
-    "kg_cap": 1.785,
+    "kg_cap": 2.583,
     "accepted_items": [
       "petrol_car",
       "bus",
@@ -175,7 +179,9 @@
       "car_share_2",
       "motorbike",
       "ebike",
-      "hybrid_car"
+      "hybrid_car",
+      "us_passenger_car",
+      "us_light_truck"
     ]
   },
   {
@@ -200,7 +206,7 @@
     "category": "transport",
     "text": "A 10 km errand needs doing. How do you go?",
     "unit": "one 10 km trip",
-    "kg_cap": 1.7955,
+    "kg_cap": 2.583,
     "accepted_items": [
       "petrol_car",
       "cycle",
@@ -210,7 +216,8 @@
       "car_share_2",
       "taxi",
       "ebike",
-      "diesel_car"
+      "diesel_car",
+      "us_light_truck"
     ]
   },
   {
@@ -245,7 +252,9 @@
       "electric_car",
       "car_share_4",
       "eurostar",
-      "helicopter"
+      "helicopter",
+      "us_intercity_rail",
+      "us_light_truck"
     ]
   },
   {
@@ -269,7 +278,7 @@
     "category": "transport",
     "text": "The airport is 10 km from the city centre. How do you cover that leg?",
     "unit": "one 10 km trip",
-    "kg_cap": 1.785,
+    "kg_cap": 2.583,
     "accepted_items": [
       "national_rail",
       "underground",
@@ -277,7 +286,9 @@
       "bus",
       "taxi",
       "petrol_car",
-      "car_share_2"
+      "car_share_2",
+      "us_light_truck",
+      "us_transit_rail"
     ]
   },
   {
@@ -295,7 +306,8 @@
       "heat_pump",
       "heat_wood",
       "heat_off",
-      "heat_homeworking_uk"
+      "heat_homeworking_uk",
+      "us_grid_hour_heat"
     ]
   },
   {
@@ -495,13 +507,15 @@
     "category": "waste",
     "text": "Dinner left 400 g of scraps. Where do they go?",
     "unit": "400 g of food waste",
-    "kg_cap": 0.294,
+    "kg_cap": 0.315,
     "accepted_items": [
       "food_landfill",
       "food_compost",
       "food_ad",
       "food_burn",
-      "food_eat"
+      "food_eat",
+      "epa_food_landfill",
+      "epa_food_compost"
     ]
   },
   {
@@ -509,10 +523,12 @@
     "category": "waste",
     "text": "The kitchen bag is full. How is 1 kg of mixed rubbish handled?",
     "unit": "1 kg household residual waste",
-    "kg_cap": 0.52185,
+    "kg_cap": 0.67095,
     "accepted_items": [
       "bin_landfill",
-      "bin_burn"
+      "bin_burn",
+      "epa_msw_landfill",
+      "epa_msw_burn"
     ]
   },
   {
@@ -523,7 +539,9 @@
     "kg_cap": 0.24465,
     "accepted_items": [
       "paper_recycle",
-      "paper_landfill"
+      "paper_landfill",
+      "epa_paper_recycle",
+      "epa_paper_landfill"
     ]
   },
   {
@@ -542,10 +560,11 @@
     "category": "waste",
     "text": "The glass bottle is empty. What next?",
     "unit": "one glass bottle",
-    "kg_cap": 0.00378,
+    "kg_cap": 0.0231,
     "accepted_items": [
       "glass_recycle",
-      "glass_landfill"
+      "glass_landfill",
+      "epa_glass_recycle"
     ]
   },
   {
@@ -553,10 +572,11 @@
     "category": "waste",
     "text": "You finish a drink from a can. Where does the can go?",
     "unit": "one aluminium can",
-    "kg_cap": 0.000105,
+    "kg_cap": 0.00105,
     "accepted_items": [
       "can_recycle",
-      "can_landfill"
+      "can_landfill",
+      "epa_can_recycle"
     ]
   },
   {
@@ -738,7 +758,8 @@
       "walk",
       "taxi",
       "electric_car",
-      "helicopter"
+      "helicopter",
+      "us_light_truck"
     ]
   },
   {

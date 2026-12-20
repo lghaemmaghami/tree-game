@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Footprint Dive datasets."""
+"""Validate Treevia datasets."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ SOURCES = {
     "owid_travel_discussion",
     "estimate_low_confidence",
     "defined_zero",
+    "epa_2025",
 }
 
 

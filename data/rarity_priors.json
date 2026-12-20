@@ -79,34 +79,40 @@
     "fish_farmed": 0.08
   },
   "transport_cross_town": {
-    "walk": 0.078431,
-    "cycle": 0.098039,
-    "ebike": 0.009804,
-    "bus": 0.137255,
-    "underground": 0.078431,
-    "tram": 0.009804,
+    "walk": 0.068627,
+    "cycle": 0.088235,
+    "ebike": 0.004902,
+    "bus": 0.117647,
+    "underground": 0.068627,
+    "tram": 0.004902,
     "national_rail": 0.029412,
-    "petrol_car": 0.27451,
-    "diesel_car": 0.068627,
-    "electric_car": 0.058824,
+    "petrol_car": 0.22549,
+    "diesel_car": 0.058824,
+    "electric_car": 0.04902,
     "hybrid_car": 0.029412,
     "motorbike": 0.019608,
     "taxi": 0.039216,
     "car_share_2": 0.04902,
-    "car_share_4": 0.019608
+    "car_share_4": 0.019608,
+    "us_passenger_car": 0.04902,
+    "us_light_truck": 0.04902,
+    "us_bus": 0.019608,
+    "us_motorcycle": 0.009804
   },
   "transport_commute": {
-    "petrol_car": 0.32,
-    "bus": 0.16,
-    "national_rail": 0.12,
-    "cycle": 0.1,
-    "underground": 0.08,
-    "electric_car": 0.07,
+    "petrol_car": 0.28,
+    "bus": 0.14,
+    "national_rail": 0.11,
+    "cycle": 0.09,
+    "underground": 0.07,
+    "electric_car": 0.06,
     "walk": 0.04,
     "car_share_2": 0.05,
     "motorbike": 0.02,
     "ebike": 0.01,
-    "hybrid_car": 0.03
+    "hybrid_car": 0.03,
+    "us_passenger_car": 0.05,
+    "us_light_truck": 0.05
   },
   "transport_station": {
     "bus": 0.28,
@@ -119,15 +125,16 @@
     "ebike": 0.03
   },
   "transport_errand": {
-    "petrol_car": 0.34,
-    "cycle": 0.14,
-    "bus": 0.14,
-    "walk": 0.1,
-    "electric_car": 0.07,
-    "car_share_2": 0.08,
-    "taxi": 0.06,
-    "ebike": 0.03,
-    "diesel_car": 0.04
+    "petrol_car": 0.309278,
+    "cycle": 0.134021,
+    "bus": 0.134021,
+    "walk": 0.092784,
+    "electric_car": 0.061856,
+    "car_share_2": 0.072165,
+    "taxi": 0.061856,
+    "ebike": 0.030928,
+    "diesel_car": 0.041237,
+    "us_light_truck": 0.061856
   },
   "transport_night": {
     "taxi": 0.26,
@@ -140,15 +147,17 @@
     "black_cab": 0.03
   },
   "transport_intercity": {
-    "national_rail": 0.24,
-    "coach": 0.14,
-    "petrol_car": 0.3,
+    "national_rail": 0.2,
+    "coach": 0.12,
+    "petrol_car": 0.26,
     "domestic_flight": 0.04,
     "short_haul_flight": 0.06,
-    "electric_car": 0.08,
-    "car_share_4": 0.1,
+    "electric_car": 0.07,
+    "car_share_4": 0.09,
     "eurostar": 0.03,
-    "helicopter": 0.01
+    "helicopter": 0.02,
+    "us_intercity_rail": 0.06,
+    "us_light_truck": 0.05
   },
   "transport_school": {
     "bus": 0.28,
@@ -160,24 +169,27 @@
     "underground": 0.04
   },
   "transport_airport": {
-    "national_rail": 0.2,
-    "underground": 0.14,
-    "coach": 0.08,
-    "bus": 0.1,
-    "taxi": 0.24,
-    "petrol_car": 0.16,
-    "car_share_2": 0.08
+    "national_rail": 0.18,
+    "underground": 0.12,
+    "coach": 0.07,
+    "bus": 0.09,
+    "taxi": 0.2,
+    "petrol_car": 0.14,
+    "car_share_2": 0.07,
+    "us_light_truck": 0.07,
+    "us_transit_rail": 0.06
   },
   "home_heat_hour": {
-    "heat_gas": 0.42,
-    "heat_oil": 0.08,
-    "heat_coal": 0.02,
-    "heat_lpg": 0.03,
-    "heat_electric": 0.14,
+    "heat_gas": 0.38,
+    "heat_oil": 0.07,
+    "heat_coal": 0.03,
+    "heat_lpg": 0.04,
+    "heat_electric": 0.12,
     "heat_pump": 0.1,
     "heat_wood": 0.05,
     "heat_off": 0.1,
-    "heat_homeworking_uk": 0.06
+    "heat_homeworking_uk": 0.06,
+    "us_grid_hour_heat": 0.05
   },
   "home_light": {
     "led_bulb": 0.78,
@@ -267,31 +279,39 @@
     "battery_pack": 0.12
   },
   "waste_food": {
-    "food_landfill": 0.34,
-    "food_compost": 0.18,
-    "food_ad": 0.22,
-    "food_burn": 0.1,
-    "food_eat": 0.16
+    "food_landfill": 0.28,
+    "food_compost": 0.14,
+    "food_ad": 0.18,
+    "food_burn": 0.08,
+    "food_eat": 0.14,
+    "epa_food_landfill": 0.1,
+    "epa_food_compost": 0.08
   },
   "waste_bag": {
-    "bin_landfill": 0.46,
-    "bin_burn": 0.54
+    "bin_landfill": 0.3,
+    "bin_burn": 0.34,
+    "epa_msw_landfill": 0.18,
+    "epa_msw_burn": 0.18
   },
   "waste_paper": {
-    "paper_recycle": 0.72,
-    "paper_landfill": 0.28
+    "paper_recycle": 0.52,
+    "paper_landfill": 0.2,
+    "epa_paper_recycle": 0.18,
+    "epa_paper_landfill": 0.1
   },
   "waste_plastic": {
     "plastic_recycle": 0.64,
     "plastic_landfill": 0.36
   },
   "waste_bottle": {
-    "glass_recycle": 0.74,
-    "glass_landfill": 0.26
+    "glass_recycle": 0.58,
+    "glass_landfill": 0.22,
+    "epa_glass_recycle": 0.2
   },
   "waste_can": {
-    "can_recycle": 0.76,
-    "can_landfill": 0.24
+    "can_recycle": 0.58,
+    "can_landfill": 0.22,
+    "epa_can_recycle": 0.2
   },
   "waste_clothes": {
     "clothes_reuse": 0.48,
@@ -376,13 +396,14 @@
     "coffee": 0.18
   },
   "wild_extra_trip": {
-    "cycle": 0.16,
-    "bus": 0.22,
-    "petrol_car": 0.3,
-    "walk": 0.12,
-    "taxi": 0.1,
-    "electric_car": 0.08,
-    "helicopter": 0.02
+    "cycle": 0.145833,
+    "bus": 0.208333,
+    "petrol_car": 0.270833,
+    "walk": 0.114583,
+    "taxi": 0.09375,
+    "electric_car": 0.072917,
+    "helicopter": 0.020833,
+    "us_light_truck": 0.072917
   },
   "wild_heat_or_layer": {
     "heat_gas": 0.4,

@@ -5,8 +5,9 @@ export const CONFIG = {
   impactExponent: 1.0,
   repeatMultiplier: 0.5,
   epoch: "2026-12-20",
-  storageKey: "footprint-dive-v1",
-  siteName: "Footprint Dive",
+  storageKey: "treevia-v1",
+  legacyStorageKey: "footprint-dive-v1",
+  siteName: "Treevia",
 };
 
 export const CATEGORIES = [

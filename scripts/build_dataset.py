@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Footprint Dive static datasets from open source tables.
+"""Build Treevia static datasets from open source tables.
 
 Reads CSVs in data/raw and writes:
   data/items.json, aliases.json, prompts.json, schedule.json, rarity_priors.json
@@ -20,7 +20,11 @@ OUT = ROOT / "data"
 OWID_FOOD_URL = "https://ourworldindata.org/grapher/ghg-per-kg-poore"
 OWID_TRAVEL_URL = "https://ourworldindata.org/grapher/carbon-footprint-travel-mode"
 OWID_GRID_URL = "https://ourworldindata.org/grapher/carbon-intensity-electricity"
+OWID_PROTEIN_URL = "https://ourworldindata.org/grapher/ghg-per-protein-poore"
 DESNZ_URL = "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025"
+EPA_URL = "https://www.epa.gov/climateleadership/ghg-emission-factors-hub"
+MILE_KM = 1.609344
+SHORT_TON_KG = 907.18474
 
 SCHEDULE_START = date(2026, 12, 20)
 SCHEDULE_DAYS = 90
@@ -139,6 +143,26 @@ def item(**kwargs) -> dict:
     kwargs.setdefault("notes", "")
     kwargs.setdefault("fact", "")
     return kwargs
+
+
+def load_epa() -> dict[str, dict]:
+    return {row["name"]: row for row in read_csv(RAW / "epa-2025-selected.csv")}
+
+
+def epa_travel_kg_per_km(row: dict) -> float:
+    # EPA Table 10 lists CO2 in kg and CH4/N2O in grams. Convert with AR5 GWPs from the same hub.
+    kg_per_mile = float(row["co2"]) + (float(row["ch4_g"]) / 1000.0) * 28 + (float(row["n2o_g"]) / 1000.0) * 265
+    return kg_per_mile / MILE_KM
+
+
+def epa_electricity_kg_per_kwh(row: dict) -> float:
+    lb_per_mwh = float(row["co2"]) + float(row["ch4_g"]) * 28 + float(row["n2o_g"]) * 265
+    return (lb_per_mwh / 2.2046226218) / 1000.0
+
+
+def epa_waste_kg(row: dict, kg_material: float) -> float:
+    # Table 9 is metric tons CO2e per short ton of material. Convert to kg CO2e.
+    return float(row["co2"]) * (kg_material / SHORT_TON_KG) * 1000.0
 
 
 def world_grid_kg_per_kwh() -> tuple[float, str]:
@@ -564,16 +588,16 @@ PROMPTS = [
     {"id": "food_lunch", "category": "food", "text": "What is in your lunch today?", "unit": "one lunch", "accepted_items": ["chicken_sandwich", "cheese_toastie", "veggie_bowl", "lentil_soup", "beef_burger", "prawn_pasta", "pork_stir_fry", "eggs"], "priors": {"chicken_sandwich": 0.24, "cheese_toastie": 0.16, "beef_burger": 0.14, "veggie_bowl": 0.12, "lentil_soup": 0.10, "pork_stir_fry": 0.10, "eggs": 0.08, "prawn_pasta": 0.06}},
     {"id": "food_roast", "category": "food", "text": "If this were a Sunday roast, what is the centre of the plate?", "unit": "one dinner portion", "accepted_items": ["poultry", "beef_herd", "lamb", "pig_meat", "tofu", "pulses", "fish_farmed"], "priors": {"poultry": 0.36, "beef_herd": 0.24, "pig_meat": 0.12, "lamb": 0.10, "fish_farmed": 0.08, "pulses": 0.06, "tofu": 0.04}},
     # transport
-    {"id": "transport_cross_town", "category": "transport", "text": "How do you make a 10 km trip across town?", "unit": "one 10 km trip", "accepted_items": ["walk", "cycle", "ebike", "bus", "underground", "tram", "national_rail", "petrol_car", "diesel_car", "electric_car", "hybrid_car", "motorbike", "taxi", "car_share_2", "car_share_4"], "priors": {"petrol_car": 0.28, "bus": 0.14, "cycle": 0.10, "walk": 0.08, "underground": 0.08, "diesel_car": 0.07, "electric_car": 0.06, "car_share_2": 0.05, "taxi": 0.04, "national_rail": 0.03, "hybrid_car": 0.03, "motorbike": 0.02, "tram": 0.01, "ebike": 0.01}},
-    {"id": "transport_commute", "category": "transport", "text": "How did you cover a 10 km commute?", "unit": "one 10 km trip", "accepted_items": ["petrol_car", "bus", "national_rail", "cycle", "underground", "electric_car", "walk", "car_share_2", "motorbike", "ebike", "hybrid_car"], "priors": {"petrol_car": 0.32, "bus": 0.16, "national_rail": 0.12, "cycle": 0.10, "underground": 0.08, "electric_car": 0.07, "car_share_2": 0.05, "walk": 0.04, "hybrid_car": 0.03, "motorbike": 0.02, "ebike": 0.01}},
+    {"id": "transport_cross_town", "category": "transport", "text": "How do you make a 10 km trip across town?", "unit": "one 10 km trip", "accepted_items": ["walk", "cycle", "ebike", "bus", "underground", "tram", "national_rail", "petrol_car", "diesel_car", "electric_car", "hybrid_car", "motorbike", "taxi", "car_share_2", "car_share_4", "us_passenger_car", "us_light_truck", "us_bus", "us_motorcycle"], "priors": {"petrol_car": 0.23, "bus": 0.12, "cycle": 0.09, "walk": 0.07, "underground": 0.07, "diesel_car": 0.06, "electric_car": 0.05, "car_share_2": 0.05, "us_passenger_car": 0.05, "us_light_truck": 0.05, "taxi": 0.04, "national_rail": 0.03, "hybrid_car": 0.03, "us_bus": 0.02, "motorbike": 0.02, "us_motorcycle": 0.01, "tram": 0.005, "ebike": 0.005}},
+    {"id": "transport_commute", "category": "transport", "text": "How did you cover a 10 km commute?", "unit": "one 10 km trip", "accepted_items": ["petrol_car", "bus", "national_rail", "cycle", "underground", "electric_car", "walk", "car_share_2", "motorbike", "ebike", "hybrid_car", "us_passenger_car", "us_light_truck"], "priors": {"petrol_car": 0.28, "bus": 0.14, "national_rail": 0.11, "cycle": 0.09, "underground": 0.07, "electric_car": 0.06, "us_passenger_car": 0.05, "us_light_truck": 0.05, "car_share_2": 0.05, "walk": 0.04, "hybrid_car": 0.03, "motorbike": 0.02, "ebike": 0.01}},
     {"id": "transport_station", "category": "transport", "text": "How do you get to a station 10 km away?", "unit": "one 10 km trip", "accepted_items": ["bus", "cycle", "walk", "taxi", "petrol_car", "underground", "car_share_2", "ebike"], "priors": {"bus": 0.28, "petrol_car": 0.22, "taxi": 0.14, "cycle": 0.12, "walk": 0.08, "car_share_2": 0.08, "underground": 0.05, "ebike": 0.03}},
-    {"id": "transport_errand", "category": "transport", "text": "A 10 km errand needs doing. How do you go?", "unit": "one 10 km trip", "accepted_items": ["petrol_car", "cycle", "bus", "walk", "electric_car", "car_share_2", "taxi", "ebike", "diesel_car"], "priors": {"petrol_car": 0.34, "cycle": 0.14, "bus": 0.14, "walk": 0.10, "car_share_2": 0.08, "electric_car": 0.07, "taxi": 0.06, "diesel_car": 0.04, "ebike": 0.03}},
+    {"id": "transport_errand", "category": "transport", "text": "A 10 km errand needs doing. How do you go?", "unit": "one 10 km trip", "accepted_items": ["petrol_car", "cycle", "bus", "walk", "electric_car", "car_share_2", "taxi", "ebike", "diesel_car", "us_light_truck"], "priors": {"petrol_car": 0.30, "cycle": 0.13, "bus": 0.13, "walk": 0.09, "car_share_2": 0.07, "electric_car": 0.06, "us_light_truck": 0.06, "taxi": 0.06, "diesel_car": 0.04, "ebike": 0.03}},
     {"id": "transport_night", "category": "transport", "text": "It is late, and home is 10 km away. How do you travel?", "unit": "one 10 km trip", "accepted_items": ["taxi", "bus", "petrol_car", "underground", "walk", "cycle", "car_share_2", "black_cab"], "priors": {"taxi": 0.26, "petrol_car": 0.24, "bus": 0.16, "underground": 0.12, "car_share_2": 0.10, "walk": 0.05, "cycle": 0.04, "black_cab": 0.03}},
-    {"id": "transport_intercity", "category": "transport", "text": "For a longer hop, which 10 km slice of the journey is this?", "unit": "one 10 km trip", "accepted_items": ["national_rail", "coach", "petrol_car", "domestic_flight", "short_haul_flight", "electric_car", "car_share_4", "eurostar", "helicopter"], "priors": {"petrol_car": 0.30, "national_rail": 0.24, "coach": 0.14, "car_share_4": 0.10, "electric_car": 0.08, "short_haul_flight": 0.06, "domestic_flight": 0.04, "eurostar": 0.03, "helicopter": 0.01}},
+    {"id": "transport_intercity", "category": "transport", "text": "For a longer hop, which 10 km slice of the journey is this?", "unit": "one 10 km trip", "accepted_items": ["national_rail", "coach", "petrol_car", "domestic_flight", "short_haul_flight", "electric_car", "car_share_4", "eurostar", "helicopter", "us_intercity_rail", "us_light_truck"], "priors": {"petrol_car": 0.26, "national_rail": 0.20, "coach": 0.12, "car_share_4": 0.09, "electric_car": 0.07, "us_intercity_rail": 0.06, "us_light_truck": 0.05, "short_haul_flight": 0.06, "domestic_flight": 0.04, "eurostar": 0.03, "helicopter": 0.02}},
     {"id": "transport_school", "category": "transport", "text": "How does a 10 km school or college run happen?", "unit": "one 10 km trip", "accepted_items": ["bus", "petrol_car", "walk", "cycle", "car_share_2", "car_share_4", "underground"], "priors": {"bus": 0.28, "petrol_car": 0.26, "walk": 0.16, "cycle": 0.12, "car_share_2": 0.08, "car_share_4": 0.06, "underground": 0.04}},
-    {"id": "transport_airport", "category": "transport", "text": "The airport is 10 km from the city centre. How do you cover that leg?", "unit": "one 10 km trip", "accepted_items": ["national_rail", "underground", "coach", "bus", "taxi", "petrol_car", "car_share_2"], "priors": {"taxi": 0.24, "national_rail": 0.20, "petrol_car": 0.16, "underground": 0.14, "bus": 0.10, "coach": 0.08, "car_share_2": 0.08}},
+    {"id": "transport_airport", "category": "transport", "text": "The airport is 10 km from the city centre. How do you cover that leg?", "unit": "one 10 km trip", "accepted_items": ["national_rail", "underground", "coach", "bus", "taxi", "petrol_car", "car_share_2", "us_light_truck", "us_transit_rail"], "priors": {"taxi": 0.20, "national_rail": 0.18, "petrol_car": 0.14, "underground": 0.12, "bus": 0.09, "coach": 0.07, "car_share_2": 0.07, "us_light_truck": 0.07, "us_transit_rail": 0.06}},
     # home
-    {"id": "home_heat_hour", "category": "home", "text": "What heats your home for one evening hour?", "unit": "one hour of space heating", "accepted_items": ["heat_gas", "heat_oil", "heat_coal", "heat_lpg", "heat_electric", "heat_pump", "heat_wood", "heat_off", "heat_homeworking_uk"], "priors": {"heat_gas": 0.42, "heat_electric": 0.14, "heat_pump": 0.10, "heat_off": 0.10, "heat_oil": 0.08, "heat_homeworking_uk": 0.06, "heat_wood": 0.05, "heat_lpg": 0.03, "heat_coal": 0.02}},
+    {"id": "home_heat_hour", "category": "home", "text": "What heats your home for one evening hour?", "unit": "one hour of space heating", "accepted_items": ["heat_gas", "heat_oil", "heat_coal", "heat_lpg", "heat_electric", "heat_pump", "heat_wood", "heat_off", "heat_homeworking_uk", "us_grid_hour_heat"], "priors": {"heat_gas": 0.38, "heat_electric": 0.12, "heat_pump": 0.10, "heat_off": 0.10, "heat_oil": 0.07, "heat_homeworking_uk": 0.06, "us_grid_hour_heat": 0.05, "heat_wood": 0.05, "heat_lpg": 0.04, "heat_coal": 0.03}},
     {"id": "home_light", "category": "home", "text": "What lights one room for an evening hour?", "unit": "one hour of lighting one room", "accepted_items": ["led_bulb", "incandescent"], "priors": {"led_bulb": 0.78, "incandescent": 0.22}},
     {"id": "home_laundry_wash", "category": "home", "text": "How do you wash today's clothes?", "unit": "one wash cycle", "accepted_items": ["washing_30", "washing_60"], "priors": {"washing_30": 0.55, "washing_60": 0.45}},
     {"id": "home_laundry_dry", "category": "home", "text": "How do the clothes dry?", "unit": "one load dried", "accepted_items": ["tumble_dryer", "line_dry"], "priors": {"line_dry": 0.48, "tumble_dryer": 0.52}},
@@ -591,12 +615,12 @@ PROMPTS = [
     {"id": "shop_bag", "category": "shopping", "text": "How do you carry the shopping home?", "unit": "one shopping trip", "accepted_items": ["plastic_bag", "reusable_bag", "cardboard_box"], "priors": {"reusable_bag": 0.52, "plastic_bag": 0.34, "cardboard_box": 0.14}},
     {"id": "shop_upgrade", "category": "shopping", "text": "A gadget at home has caught your eye. What happens?", "unit": "one purchase decision", "accepted_items": ["headphones", "laptop_new", "tablet_new", "tv_new", "nothing_new", "battery_pack"], "priors": {"nothing_new": 0.36, "headphones": 0.18, "tablet_new": 0.12, "laptop_new": 0.12, "tv_new": 0.10, "battery_pack": 0.12}},
     # waste
-    {"id": "waste_food", "category": "waste", "text": "Dinner left 400 g of scraps. Where do they go?", "unit": "400 g of food waste", "accepted_items": ["food_landfill", "food_compost", "food_ad", "food_burn", "food_eat"], "priors": {"food_landfill": 0.34, "food_ad": 0.22, "food_compost": 0.18, "food_eat": 0.16, "food_burn": 0.10}},
-    {"id": "waste_bag", "category": "waste", "text": "The kitchen bag is full. How is 1 kg of mixed rubbish handled?", "unit": "1 kg household residual waste", "accepted_items": ["bin_landfill", "bin_burn"], "priors": {"bin_landfill": 0.46, "bin_burn": 0.54}},
-    {"id": "waste_paper", "category": "waste", "text": "You have 200 g of paper to get rid of. What do you do?", "unit": "200 g paper", "accepted_items": ["paper_recycle", "paper_landfill"], "priors": {"paper_recycle": 0.72, "paper_landfill": 0.28}},
+    {"id": "waste_food", "category": "waste", "text": "Dinner left 400 g of scraps. Where do they go?", "unit": "400 g of food waste", "accepted_items": ["food_landfill", "food_compost", "food_ad", "food_burn", "food_eat", "epa_food_landfill", "epa_food_compost"], "priors": {"food_landfill": 0.28, "food_ad": 0.18, "food_compost": 0.14, "food_eat": 0.14, "food_burn": 0.08, "epa_food_landfill": 0.10, "epa_food_compost": 0.08}},
+    {"id": "waste_bag", "category": "waste", "text": "The kitchen bag is full. How is 1 kg of mixed rubbish handled?", "unit": "1 kg household residual waste", "accepted_items": ["bin_landfill", "bin_burn", "epa_msw_landfill", "epa_msw_burn"], "priors": {"bin_landfill": 0.30, "bin_burn": 0.34, "epa_msw_landfill": 0.18, "epa_msw_burn": 0.18}},
+    {"id": "waste_paper", "category": "waste", "text": "You have 200 g of paper to get rid of. What do you do?", "unit": "200 g paper", "accepted_items": ["paper_recycle", "paper_landfill", "epa_paper_recycle", "epa_paper_landfill"], "priors": {"paper_recycle": 0.52, "paper_landfill": 0.20, "epa_paper_recycle": 0.18, "epa_paper_landfill": 0.10}},
     {"id": "waste_plastic", "category": "waste", "text": "A handful of plastic packaging is left. Where does it go?", "unit": "50 g plastic", "accepted_items": ["plastic_recycle", "plastic_landfill"], "priors": {"plastic_recycle": 0.64, "plastic_landfill": 0.36}},
-    {"id": "waste_bottle", "category": "waste", "text": "The glass bottle is empty. What next?", "unit": "one glass bottle", "accepted_items": ["glass_recycle", "glass_landfill"], "priors": {"glass_recycle": 0.74, "glass_landfill": 0.26}},
-    {"id": "waste_can", "category": "waste", "text": "You finish a drink from a can. Where does the can go?", "unit": "one aluminium can", "accepted_items": ["can_recycle", "can_landfill"], "priors": {"can_recycle": 0.76, "can_landfill": 0.24}},
+    {"id": "waste_bottle", "category": "waste", "text": "The glass bottle is empty. What next?", "unit": "one glass bottle", "accepted_items": ["glass_recycle", "glass_landfill", "epa_glass_recycle"], "priors": {"glass_recycle": 0.58, "glass_landfill": 0.22, "epa_glass_recycle": 0.20}},
+    {"id": "waste_can", "category": "waste", "text": "You finish a drink from a can. Where does the can go?", "unit": "one aluminium can", "accepted_items": ["can_recycle", "can_landfill", "epa_can_recycle"], "priors": {"can_recycle": 0.58, "can_landfill": 0.22, "epa_can_recycle": 0.20}},
     {"id": "waste_clothes", "category": "waste", "text": "A worn garment is leaving your wardrobe. What happens to it?", "unit": "400 g clothing", "accepted_items": ["clothes_reuse", "clothes_landfill", "repair_clothes"], "priors": {"clothes_reuse": 0.48, "repair_clothes": 0.22, "clothes_landfill": 0.30}},
     {"id": "waste_gadget", "category": "waste", "text": "A small dead gadget is in the drawer. How do you dispose of it?", "unit": "300 g small electrical", "accepted_items": ["weee_recycle", "weee_landfill"], "priors": {"weee_recycle": 0.58, "weee_landfill": 0.42}},
     # digital
@@ -611,7 +635,7 @@ PROMPTS = [
     # wildcard
     {"id": "wild_night", "category": "wildcard", "text": "Where do you spend the night?", "unit": "one night", "accepted_items": ["stay_home", "hotel_uk", "hotel_france", "hotel_us", "camp"], "priors": {"stay_home": 0.62, "hotel_uk": 0.16, "camp": 0.08, "hotel_france": 0.08, "hotel_us": 0.06}},
     {"id": "wild_treat", "category": "wildcard", "text": "What small treat ends the day?", "unit": "one treat", "accepted_items": ["dark_chocolate", "wine", "cheese", "berries", "apple", "coffee"], "priors": {"dark_chocolate": 0.24, "coffee": 0.18, "wine": 0.16, "apple": 0.16, "cheese": 0.14, "berries": 0.12}},
-    {"id": "wild_extra_trip", "category": "wildcard", "text": "One more 10 km trip comes up. How do you do it?", "unit": "one 10 km trip", "accepted_items": ["cycle", "bus", "petrol_car", "walk", "taxi", "electric_car", "helicopter"], "priors": {"petrol_car": 0.30, "bus": 0.22, "cycle": 0.16, "walk": 0.12, "taxi": 0.10, "electric_car": 0.08, "helicopter": 0.02}},
+    {"id": "wild_extra_trip", "category": "wildcard", "text": "One more 10 km trip comes up. How do you do it?", "unit": "one 10 km trip", "accepted_items": ["cycle", "bus", "petrol_car", "walk", "taxi", "electric_car", "helicopter", "us_light_truck"], "priors": {"petrol_car": 0.26, "bus": 0.20, "cycle": 0.14, "walk": 0.11, "taxi": 0.09, "electric_car": 0.07, "us_light_truck": 0.07, "helicopter": 0.02}},
     {"id": "wild_heat_or_layer", "category": "wildcard", "text": "The room feels cool. What do you do for the next hour?", "unit": "one hour", "accepted_items": ["heat_gas", "heat_pump", "heat_electric", "heat_off", "jumper_new"], "priors": {"heat_gas": 0.40, "heat_off": 0.24, "heat_electric": 0.14, "heat_pump": 0.12, "jumper_new": 0.10}},
     {"id": "wild_parcel", "category": "wildcard", "text": "A parcel arrives. What is the most climate-relevant thing in your hands?", "unit": "one item", "accepted_items": ["cardboard_box", "tshirt_new", "book_new", "phone_new", "shoes_new"], "priors": {"cardboard_box": 0.28, "tshirt_new": 0.22, "book_new": 0.20, "shoes_new": 0.16, "phone_new": 0.14}},
     {"id": "wild_leftover", "category": "wildcard", "text": "There is food left after the meal. What do you do?", "unit": "one leftover decision", "accepted_items": ["food_eat", "food_compost", "food_landfill", "food_ad"], "priors": {"food_eat": 0.40, "food_landfill": 0.24, "food_ad": 0.20, "food_compost": 0.16}},
@@ -682,6 +706,102 @@ def build_schedule(prompts: list[dict]) -> dict:
     return schedule
 
 
+def build_epa_items() -> list[dict]:
+    epa = load_epa()
+    items = []
+
+    def travel(item_id, label, aliases, row_name, fact):
+        row = epa[row_name]
+        kg_km = epa_travel_kg_per_km(row)
+        items.append(
+            item(
+                id=item_id,
+                label=label,
+                aliases=aliases,
+                category="transport",
+                unit="one 10 km trip",
+                kg_co2e=kg_km * 10,
+                source="epa_2025",
+                source_url=EPA_URL,
+                confidence="high",
+                notes=(
+                    f"US EPA GHG Emission Factors Hub 2025, {row['table']}, {row_name}: "
+                    f"{row['co2']} kg CO2 plus CH4 and N2O converted with AR5 GWPs, per {row['unit']}. "
+                    f"Scaled from miles to a 10 km trip. {row['notes']}"
+                ),
+                fact=fact,
+            )
+        )
+
+    travel("us_passenger_car", "US passenger car", ["us car", "american car", "sedan"], "Passenger Car", "The EPA passenger-car factor is a US average, and it differs from the UK petrol-car figure used elsewhere in the game.")
+    travel("us_light_truck", "SUV or pickup truck", ["suv", "pickup", "pickup truck", "light truck", "4x4"], "Light-Duty Truck", "SUVs and pickups are scored with the EPA light-duty truck factor, which is higher than a passenger car.")
+    travel("us_motorcycle", "US motorcycle", ["us motorcycle", "harley"], "Motorcycle", "The EPA motorcycle factor is a US fleet average and is not the same as the UK motorbike figure.")
+    travel("us_bus", "US bus", ["us bus", "city bus", "transit bus"], "Bus", "The EPA bus factor is per passenger-mile, so a fuller bus is already reflected in the average.")
+    travel("us_transit_rail", "US subway or tram", ["us subway", "us metro", "transit rail"], "Transit Rail", "US transit rail is a separate EPA factor from the London Underground figure.")
+    travel("us_intercity_rail", "US intercity rail", ["amtrak", "us train"], "Intercity Rail National Average", "US intercity rail is higher-carbon per kilometre than UK national rail on these published factors.")
+
+    grid = epa_electricity_kg_per_kwh(epa["US Average electricity"])
+    items.append(
+        item(
+            id="us_grid_hour_heat",
+            label="US grid electric heating",
+            aliases=["us electric heat", "american electric heating"],
+            category="home",
+            unit="one hour of space heating",
+            kg_co2e=2.5 * grid,
+            source="epa_2025",
+            source_url=EPA_URL,
+            confidence="medium",
+            notes=f"2.5 kWh of resistance heat × EPA eGRID US average {grid:.5f} kg CO2e/kWh, converted from Table 6 with AR5 GWPs. The rest of the game uses the world grid.",
+            fact="The US average grid is lower-carbon than the world average used for most electricity answers, and higher than the UK grid.",
+        )
+    )
+
+    def waste(item_id, label, aliases, row_name, kg_material, unit, fact):
+        row = epa[row_name]
+        items.append(
+            item(
+                id=item_id,
+                label=label,
+                aliases=aliases,
+                category="waste",
+                unit=unit,
+                kg_co2e=epa_waste_kg(row, kg_material),
+                source="epa_2025",
+                source_url=EPA_URL,
+                confidence="medium",
+                notes=(
+                    f"US EPA Emission Factors Hub 2025, Table 9, {row_name}: {row['co2']} metric tons CO2e per short ton, "
+                    f"scaled to {kg_material} kg. {row['notes']} Avoided emissions are not included."
+                ),
+                fact=fact,
+            )
+        )
+
+    waste("epa_food_landfill", "US food waste to landfill", ["us food landfill"], "Food Waste landfill", 0.40, "400 g of food waste", "EPA's US food-waste landfill factor is a second published estimate beside the UK DESNZ figure.")
+    waste("epa_food_compost", "US compost food scraps", ["us compost"], "Food Waste compost", 0.40, "400 g of food waste", "On the EPA factors, composting food waste is lower than sending it to landfill.")
+    waste("epa_msw_landfill", "US mixed rubbish to landfill", ["us landfill", "american landfill"], "Mixed MSW landfill", 1.0, "1 kg household residual waste", "EPA mixed municipal waste to landfill is a US disposal factor, separate from the UK residual-waste factor.")
+    waste("epa_msw_burn", "US mixed rubbish to combustion", ["us incinerator", "waste to energy us"], "Mixed MSW combusted", 1.0, "1 kg household residual waste", "EPA combustion factors exclude avoided electricity, so they are not a full credit for energy recovery.")
+    waste("epa_paper_recycle", "US recycle paper", ["us paper recycling"], "Mixed Paper recycled", 0.20, "200 g paper", "EPA recycling factors cover transport and sorting, not the avoided production of new paper.")
+    waste("epa_paper_landfill", "US paper to landfill", ["us paper landfill"], "Mixed Paper landfill", 0.20, "200 g paper", "Paper in a US landfill has a much higher EPA factor than paper sent for recycling.")
+    waste("epa_glass_recycle", "US recycle glass", ["us glass recycling"], "Glass recycled", 0.40, "one glass bottle", "EPA glass recycling is scored on collection and sorting.")
+    waste("epa_can_recycle", "US recycle a drink can", ["us can recycling"], "Aluminum Cans recycled", 0.015, "one aluminium can", "EPA aluminium recycling here does not include the large saving from avoiding new aluminium.")
+    return items
+
+
+def attach_protein_crosscheck(items: list[dict]) -> None:
+    protein = {row["Entity"]: float(row["Greenhouse gas emissions per 100g protein"]) for row in read_csv(RAW / "owid-food-ghg-per-100g-protein.csv")}
+    id_by_entity = {entity: meta[0] for entity, meta in FOOD_SERVINGS.items()}
+    by_id = {entry["id"]: entry for entry in items}
+    for entity, value in protein.items():
+        item_id = id_by_entity.get(entity)
+        if not item_id or item_id not in by_id:
+            continue
+        by_id[item_id]["notes"] += (
+            f" Cross-check: {value:.2f} kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data ({OWID_PROTEIN_URL})."
+        )
+
+
 def main() -> None:
     desnz_rows = load_desnz()
     grid_kg, grid_year = world_grid_kg_per_kwh()
@@ -694,6 +814,8 @@ def main() -> None:
     items.extend(build_waste_items(desnz_rows))
     items.extend(build_digital_items(desnz_rows, grid_kg, grid_year))
     items.extend(build_wildcard_items(desnz_rows))
+    items.extend(build_epa_items())
+    attach_protein_crosscheck(items)
 
     # Comfort prompt referenced a pizza item that is just a cheese toastie alias target; drop the placeholder.
     by_id = {}
