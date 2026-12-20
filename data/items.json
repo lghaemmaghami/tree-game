@@ -1,0 +1,3367 @@
+[
+  {
+    "id": "apple",
+    "label": "Apple",
+    "aliases": [
+      "apples",
+      "apple"
+    ],
+    "category": "food",
+    "unit": "per one piece of fruit (120 g)",
+    "kg_co2e": 0.052,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 0.43 kg CO2e/kg \u00d7 120 g. Includes land-use change where reported. Cross-check: 14.33 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Apple is scored for one piece of fruit, so answers stay comparable."
+  },
+  {
+    "id": "banana",
+    "label": "Banana",
+    "aliases": [
+      "bananas",
+      "banana"
+    ],
+    "category": "food",
+    "unit": "per one piece of fruit (120 g)",
+    "kg_co2e": 0.103,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 0.86 kg CO2e/kg \u00d7 120 g. Includes land-use change where reported. Cross-check: 9.56 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Banana is scored for one piece of fruit, so answers stay comparable."
+  },
+  {
+    "id": "barley",
+    "label": "Barley",
+    "aliases": [
+      "pearl barley",
+      "barley"
+    ],
+    "category": "food",
+    "unit": "per one grain serving (75 g)",
+    "kg_co2e": 0.088,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 1.18 kg CO2e/kg \u00d7 75 g. Includes land-use change where reported.",
+    "fact": "Barley is scored for one grain serving, so answers stay comparable."
+  },
+  {
+    "id": "beef_herd",
+    "label": "Beef (beef herd)",
+    "aliases": [
+      "steak",
+      "beef",
+      "beef burger patty",
+      "roast beef"
+    ],
+    "category": "food",
+    "unit": "per one dinner portion (150 g)",
+    "kg_co2e": 14.92,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 99.48 kg CO2e/kg \u00d7 150 g. Includes land-use change where reported. Cross-check: 49.89 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Beef from a dedicated beef herd is among the most greenhouse-gas intensive foods, partly because of methane and land use."
+  },
+  {
+    "id": "beef_dairy",
+    "label": "Beef (dairy herd)",
+    "aliases": [
+      "dairy beef",
+      "beef mince"
+    ],
+    "category": "food",
+    "unit": "per one dinner portion (150 g)",
+    "kg_co2e": 5.0,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 33.3 kg CO2e/kg \u00d7 150 g. Includes land-use change where reported. Cross-check: 16.87 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Beef from dairy herds shares the cow's footprint with milk, so each kilo is usually lower than beef-herd beef."
+  },
+  {
+    "id": "beet_sugar",
+    "label": "Beet sugar",
+    "aliases": [
+      "sugar",
+      "beet sugar"
+    ],
+    "category": "food",
+    "unit": "per one sweet serving (20 g)",
+    "kg_co2e": 0.036,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 1.81 kg CO2e/kg \u00d7 20 g. Includes land-use change where reported.",
+    "fact": "Beet sugar is scored for one sweet serving, so answers stay comparable."
+  },
+  {
+    "id": "berries",
+    "label": "Berries and grapes",
+    "aliases": [
+      "berries",
+      "grapes",
+      "strawberries",
+      "blueberries"
+    ],
+    "category": "food",
+    "unit": "per one fruit serving (100 g)",
+    "kg_co2e": 0.153,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 1.53 kg CO2e/kg \u00d7 100 g. Includes land-use change where reported. Cross-check: 15.30 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Berries and grapes is scored for one fruit serving, so answers stay comparable."
+  },
+  {
+    "id": "brassicas",
+    "label": "Cabbage and broccoli",
+    "aliases": [
+      "broccoli",
+      "cabbage",
+      "kale",
+      "cauliflower",
+      "brassicas"
+    ],
+    "category": "food",
+    "unit": "per one vegetable serving (80 g)",
+    "kg_co2e": 0.041,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 0.51 kg CO2e/kg \u00d7 80 g. Includes land-use change where reported. Cross-check: 4.64 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Cabbage and broccoli is scored for one vegetable serving, so answers stay comparable."
+  },
+  {
+    "id": "cane_sugar",
+    "label": "Cane sugar",
+    "aliases": [
+      "cane sugar"
+    ],
+    "category": "food",
+    "unit": "per one sweet serving (20 g)",
+    "kg_co2e": 0.064,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 3.2 kg CO2e/kg \u00d7 20 g. Includes land-use change where reported.",
+    "fact": "Cane sugar is scored for one sweet serving, so answers stay comparable."
+  },
+  {
+    "id": "cassava",
+    "label": "Cassava",
+    "aliases": [
+      "cassava",
+      "yuca"
+    ],
+    "category": "food",
+    "unit": "per one dinner portion (150 g)",
+    "kg_co2e": 0.198,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 1.32 kg CO2e/kg \u00d7 150 g. Includes land-use change where reported. Cross-check: 14.67 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Cassava is scored for one dinner portion, so answers stay comparable."
+  },
+  {
+    "id": "cheese",
+    "label": "Cheese",
+    "aliases": [
+      "cheese",
+      "cheddar",
+      "mozzarella"
+    ],
+    "category": "food",
+    "unit": "per one cheese serving (40 g)",
+    "kg_co2e": 0.955,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 23.88 kg CO2e/kg \u00d7 40 g. Includes land-use change where reported. Cross-check: 10.82 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Cheese concentrates milk, so a small serving can outweigh a much larger vegetable portion."
+  },
+  {
+    "id": "citrus",
+    "label": "Citrus fruit",
+    "aliases": [
+      "orange",
+      "lemon",
+      "citrus",
+      "grapefruit"
+    ],
+    "category": "food",
+    "unit": "per one piece of fruit (130 g)",
+    "kg_co2e": 0.051,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 0.39 kg CO2e/kg \u00d7 130 g. Includes land-use change where reported. Cross-check: 6.50 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Citrus fruit is scored for one piece of fruit, so answers stay comparable."
+  },
+  {
+    "id": "coffee",
+    "label": "Coffee",
+    "aliases": [
+      "coffee",
+      "espresso",
+      "latte coffee"
+    ],
+    "category": "food",
+    "unit": "per one coffee serving of beans (15 g)",
+    "kg_co2e": 0.428,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 28.53 kg CO2e/kg \u00d7 15 g. Includes land-use change where reported. Cross-check: 35.66 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Most of coffee's footprint sits in farming and processing, even though the serving is small."
+  },
+  {
+    "id": "dark_chocolate",
+    "label": "Dark chocolate",
+    "aliases": [
+      "chocolate",
+      "dark chocolate",
+      "cocoa"
+    ],
+    "category": "food",
+    "unit": "per one chocolate serving (40 g)",
+    "kg_co2e": 1.87,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 46.65 kg CO2e/kg \u00d7 40 g. Includes land-use change where reported. Cross-check: 93.30 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Cocoa can be land-intensive, so a small chocolate serving can rival a meat side."
+  },
+  {
+    "id": "eggs",
+    "label": "Eggs",
+    "aliases": [
+      "egg",
+      "eggs",
+      "omelette"
+    ],
+    "category": "food",
+    "unit": "per two eggs (100 g)",
+    "kg_co2e": 0.467,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 4.67 kg CO2e/kg \u00d7 100 g. Includes land-use change where reported. Cross-check: 4.21 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Eggs is scored for two eggs, so answers stay comparable."
+  },
+  {
+    "id": "fish_farmed",
+    "label": "Farmed fish",
+    "aliases": [
+      "fish",
+      "salmon",
+      "farmed fish",
+      "trout"
+    ],
+    "category": "food",
+    "unit": "per one dinner portion (150 g)",
+    "kg_co2e": 2.04,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 13.63 kg CO2e/kg \u00d7 150 g. Includes land-use change where reported. Cross-check: 5.98 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Farmed fish is scored for one dinner portion, so answers stay comparable."
+  },
+  {
+    "id": "groundnuts",
+    "label": "Groundnuts",
+    "aliases": [
+      "peanuts",
+      "groundnuts",
+      "peanut butter"
+    ],
+    "category": "food",
+    "unit": "per one nut serving (30 g)",
+    "kg_co2e": 0.097,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 3.23 kg CO2e/kg \u00d7 30 g. Includes land-use change where reported. Cross-check: 1.23 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Groundnuts is scored for one nut serving, so answers stay comparable."
+  },
+  {
+    "id": "lamb",
+    "label": "Lamb and mutton",
+    "aliases": [
+      "lamb",
+      "mutton",
+      "lamb chop"
+    ],
+    "category": "food",
+    "unit": "per one dinner portion (150 g)",
+    "kg_co2e": 5.96,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 39.72 kg CO2e/kg \u00d7 150 g. Includes land-use change where reported. Cross-check: 19.85 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Lamb and mutton are ruminant meats, so methane is a large part of the footprint."
+  },
+  {
+    "id": "maize",
+    "label": "Maize",
+    "aliases": [
+      "corn",
+      "maize",
+      "sweetcorn"
+    ],
+    "category": "food",
+    "unit": "per one grain serving (80 g)",
+    "kg_co2e": 0.136,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 1.7 kg CO2e/kg \u00d7 80 g. Includes land-use change where reported. Cross-check: 1.79 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Maize is scored for one grain serving, so answers stay comparable."
+  },
+  {
+    "id": "milk",
+    "label": "Cow's milk",
+    "aliases": [
+      "milk",
+      "cow milk",
+      "dairy milk",
+      "whole milk"
+    ],
+    "category": "food",
+    "unit": "per one glass (200 g)",
+    "kg_co2e": 0.63,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 3.15 kg CO2e/kg \u00d7 200 g. Includes land-use change where reported. Cross-check: 9.50 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "A glass of cow's milk is modest next to cheese, but higher than most plant drinks."
+  },
+  {
+    "id": "nuts",
+    "label": "Nuts",
+    "aliases": [
+      "nuts",
+      "almonds",
+      "walnuts",
+      "cashews"
+    ],
+    "category": "food",
+    "unit": "per one nut serving (30 g)",
+    "kg_co2e": 0.013,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 0.43 kg CO2e/kg \u00d7 30 g. Includes land-use change where reported. Cross-check: 0.26 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Most nuts have a low footprint per kilo; almonds can be higher where irrigation is intensive."
+  },
+  {
+    "id": "oatmeal",
+    "label": "Oatmeal",
+    "aliases": [
+      "oats",
+      "oatmeal",
+      "porridge"
+    ],
+    "category": "food",
+    "unit": "per one bowl of dry oats (40 g)",
+    "kg_co2e": 0.099,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 2.48 kg CO2e/kg \u00d7 40 g. Includes land-use change where reported. Cross-check: 1.91 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Oats are a low-carbon staple for breakfast or a side."
+  },
+  {
+    "id": "onions",
+    "label": "Onions and leeks",
+    "aliases": [
+      "onion",
+      "onions",
+      "leek",
+      "leeks"
+    ],
+    "category": "food",
+    "unit": "per one vegetable serving (80 g)",
+    "kg_co2e": 0.04,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 0.5 kg CO2e/kg \u00d7 80 g. Includes land-use change where reported. Cross-check: 3.85 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Onions and leeks is scored for one vegetable serving, so answers stay comparable."
+  },
+  {
+    "id": "other_fruit",
+    "label": "Other fruit",
+    "aliases": [
+      "fruit",
+      "pear",
+      "peach",
+      "mango"
+    ],
+    "category": "food",
+    "unit": "per one piece of fruit (120 g)",
+    "kg_co2e": 0.126,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 1.05 kg CO2e/kg \u00d7 120 g. Includes land-use change where reported.",
+    "fact": "Other fruit is scored for one piece of fruit, so answers stay comparable."
+  },
+  {
+    "id": "pulses",
+    "label": "Pulses",
+    "aliases": [
+      "beans",
+      "lentils",
+      "chickpeas",
+      "pulses"
+    ],
+    "category": "food",
+    "unit": "per one pulse serving (80 g)",
+    "kg_co2e": 0.143,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 1.79 kg CO2e/kg \u00d7 80 g. Includes land-use change where reported. Cross-check: 0.84 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Beans, lentils and chickpeas are among the lowest-carbon ways to put protein on a plate."
+  },
+  {
+    "id": "other_vegetables",
+    "label": "Other vegetables",
+    "aliases": [
+      "vegetables",
+      "salad",
+      "peppers",
+      "courgette",
+      "zucchini"
+    ],
+    "category": "food",
+    "unit": "per one vegetable serving (80 g)",
+    "kg_co2e": 0.042,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 0.53 kg CO2e/kg \u00d7 80 g. Includes land-use change where reported.",
+    "fact": "Other vegetables is scored for one vegetable serving, so answers stay comparable."
+  },
+  {
+    "id": "peas",
+    "label": "Peas",
+    "aliases": [
+      "peas",
+      "pea"
+    ],
+    "category": "food",
+    "unit": "per one vegetable serving (80 g)",
+    "kg_co2e": 0.078,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 0.98 kg CO2e/kg \u00d7 80 g. Includes land-use change where reported. Cross-check: 0.44 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Peas is scored for one vegetable serving, so answers stay comparable."
+  },
+  {
+    "id": "pig_meat",
+    "label": "Pig meat",
+    "aliases": [
+      "pork",
+      "bacon",
+      "ham",
+      "sausage",
+      "pig"
+    ],
+    "category": "food",
+    "unit": "per one dinner portion (150 g)",
+    "kg_co2e": 1.85,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 12.31 kg CO2e/kg \u00d7 150 g. Includes land-use change where reported. Cross-check: 7.61 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Pork sits between poultry and ruminant meat in most lifecycle studies."
+  },
+  {
+    "id": "potatoes",
+    "label": "Potatoes",
+    "aliases": [
+      "potato",
+      "potatoes",
+      "chips",
+      "fries"
+    ],
+    "category": "food",
+    "unit": "per one potato serving (200 g)",
+    "kg_co2e": 0.092,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 0.46 kg CO2e/kg \u00d7 200 g. Includes land-use change where reported. Cross-check: 2.71 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Potatoes are a low-carbon staple, even as a generous dinner portion."
+  },
+  {
+    "id": "poultry",
+    "label": "Poultry",
+    "aliases": [
+      "chicken",
+      "turkey",
+      "poultry",
+      "chicken breast"
+    ],
+    "category": "food",
+    "unit": "per one dinner portion (150 g)",
+    "kg_co2e": 1.48,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 9.87 kg CO2e/kg \u00d7 150 g. Includes land-use change where reported. Cross-check: 5.70 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Chicken is usually far lower-carbon than beef or lamb for the same dinner portion."
+  },
+  {
+    "id": "prawns",
+    "label": "Farmed prawns",
+    "aliases": [
+      "prawns",
+      "shrimp",
+      "prawn"
+    ],
+    "category": "food",
+    "unit": "per one dinner portion (150 g)",
+    "kg_co2e": 4.03,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 26.87 kg CO2e/kg \u00d7 150 g. Includes land-use change where reported. Cross-check: 18.19 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Farmed prawns are often higher-carbon than many finfish because of feed and pond management."
+  },
+  {
+    "id": "rice",
+    "label": "Rice",
+    "aliases": [
+      "rice",
+      "white rice",
+      "brown rice"
+    ],
+    "category": "food",
+    "unit": "per one dry rice serving (75 g)",
+    "kg_co2e": 0.334,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 4.45 kg CO2e/kg \u00d7 75 g. Includes land-use change where reported. Cross-check: 6.27 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Flooded rice paddies emit methane, so rice is higher-carbon than many other staples."
+  },
+  {
+    "id": "root_veg",
+    "label": "Root vegetables",
+    "aliases": [
+      "carrot",
+      "carrots",
+      "beetroot",
+      "parsnip",
+      "roots"
+    ],
+    "category": "food",
+    "unit": "per one vegetable serving (80 g)",
+    "kg_co2e": 0.034,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 0.43 kg CO2e/kg \u00d7 80 g. Includes land-use change where reported. Cross-check: 4.30 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Root vegetables is scored for one vegetable serving, so answers stay comparable."
+  },
+  {
+    "id": "soy_milk",
+    "label": "Soy milk",
+    "aliases": [
+      "soy milk",
+      "soya milk",
+      "plant milk"
+    ],
+    "category": "food",
+    "unit": "per one glass (200 g)",
+    "kg_co2e": 0.196,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 0.98 kg CO2e/kg \u00d7 200 g. Includes land-use change where reported.",
+    "fact": "Soy milk is typically much lower-carbon than cow's milk per glass."
+  },
+  {
+    "id": "tofu",
+    "label": "Tofu",
+    "aliases": [
+      "tofu",
+      "bean curd"
+    ],
+    "category": "food",
+    "unit": "per one dinner portion (150 g)",
+    "kg_co2e": 0.474,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 3.16 kg CO2e/kg \u00d7 150 g. Includes land-use change where reported. Cross-check: 1.98 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Tofu delivers protein with a fraction of the footprint of ruminant meat."
+  },
+  {
+    "id": "tomatoes",
+    "label": "Tomatoes",
+    "aliases": [
+      "tomato",
+      "tomatoes"
+    ],
+    "category": "food",
+    "unit": "per one vegetable serving (80 g)",
+    "kg_co2e": 0.167,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 2.09 kg CO2e/kg \u00d7 80 g. Includes land-use change where reported. Cross-check: 19.00 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Tomatoes is scored for one vegetable serving, so answers stay comparable."
+  },
+  {
+    "id": "wheat",
+    "label": "Wheat and rye",
+    "aliases": [
+      "bread",
+      "wheat",
+      "pasta",
+      "toast",
+      "rye"
+    ],
+    "category": "food",
+    "unit": "per one bread or pasta serving (80 g)",
+    "kg_co2e": 0.126,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 1.57 kg CO2e/kg \u00d7 80 g. Includes land-use change where reported. Cross-check: 1.29 kg CO2e per 100 g protein, Poore & Nemecek via Our World in Data (https://ourworldindata.org/grapher/ghg-per-protein-poore).",
+    "fact": "Wheat and rye is scored for one bread or pasta serving, so answers stay comparable."
+  },
+  {
+    "id": "wine",
+    "label": "Wine",
+    "aliases": [
+      "wine",
+      "red wine",
+      "white wine"
+    ],
+    "category": "food",
+    "unit": "per one glass (175 g)",
+    "kg_co2e": 0.313,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "high",
+    "notes": "Poore & Nemecek (2018) via Our World in Data: 1.79 kg CO2e/kg \u00d7 175 g. Includes land-use change where reported.",
+    "fact": "Wine is scored for one glass, so answers stay comparable."
+  },
+  {
+    "id": "beef_burger",
+    "label": "Beef burger",
+    "aliases": [
+      "burger",
+      "hamburger",
+      "beefburger"
+    ],
+    "category": "food",
+    "unit": "one dinner plate",
+    "kg_co2e": 10.56,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 100 g beef_herd, 60 g wheat, 20 g cheese, 20 g tomatoes. Estimate, not a branded product LCA.",
+    "fact": "A beef burger stacks a ruminant patty with bread and often cheese."
+  },
+  {
+    "id": "chicken_sandwich",
+    "label": "Chicken sandwich",
+    "aliases": [
+      "chicken sandwich",
+      "chicken wrap"
+    ],
+    "category": "food",
+    "unit": "one dinner plate",
+    "kg_co2e": 0.9,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 80 g poultry, 60 g wheat, 30 g other_vegetables. Estimate, not a branded product LCA.",
+    "fact": "Swapping the filling from beef to chicken usually cuts the plate's footprint sharply."
+  },
+  {
+    "id": "veggie_bowl",
+    "label": "Vegetable and pulse bowl",
+    "aliases": [
+      "veggie bowl",
+      "buddha bowl",
+      "grain bowl",
+      "salad bowl"
+    ],
+    "category": "food",
+    "unit": "one dinner plate",
+    "kg_co2e": 0.47,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 80 g pulses, 60 g rice, 80 g other_vegetables, 40 g root_veg. Estimate, not a branded product LCA.",
+    "fact": "A bowl built on pulses and vegetables is one of the lowest-carbon dinners in this set."
+  },
+  {
+    "id": "cheese_toastie",
+    "label": "Cheese toastie",
+    "aliases": [
+      "toastie",
+      "grilled cheese",
+      "cheese sandwich"
+    ],
+    "category": "food",
+    "unit": "one dinner plate",
+    "kg_co2e": 1.07,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 70 g wheat, 40 g cheese. Estimate, not a branded product LCA.",
+    "fact": "Cheese is the climate-heavy part of an otherwise simple lunch."
+  },
+  {
+    "id": "fish_and_potatoes",
+    "label": "Fish with potatoes",
+    "aliases": [
+      "fish and chips style plate",
+      "salmon and potatoes",
+      "fish dinner"
+    ],
+    "category": "food",
+    "unit": "one dinner plate",
+    "kg_co2e": 2.2,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 150 g fish_farmed, 200 g potatoes, 60 g peas. Estimate, not a branded product LCA.",
+    "fact": "Farmed fish with potatoes is usually well below a beef dinner."
+  },
+  {
+    "id": "lentil_soup",
+    "label": "Lentil soup",
+    "aliases": [
+      "lentil soup",
+      "bean soup",
+      "dal",
+      "dhal"
+    ],
+    "category": "food",
+    "unit": "one bowl",
+    "kg_co2e": 0.242,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 70 g pulses, 40 g onions, 40 g tomatoes, 30 g root_veg. Estimate, not a branded product LCA.",
+    "fact": "Pulse soups are filling and among the lowest-carbon hot meals here."
+  },
+  {
+    "id": "pork_stir_fry",
+    "label": "Pork stir fry",
+    "aliases": [
+      "stir fry",
+      "pork stir fry"
+    ],
+    "category": "food",
+    "unit": "one dinner plate",
+    "kg_co2e": 1.85,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 120 g pig_meat, 75 g rice, 80 g other_vegetables. Estimate, not a branded product LCA.",
+    "fact": "A pork stir fry is typically lower-carbon than the same plate made with beef."
+  },
+  {
+    "id": "omelette_plate",
+    "label": "Vegetable omelette",
+    "aliases": [
+      "omelette",
+      "omelet",
+      "egg breakfast"
+    ],
+    "category": "food",
+    "unit": "one plate",
+    "kg_co2e": 0.924,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 100 g eggs, 40 g tomatoes, 30 g onions, 15 g cheese. Estimate, not a branded product LCA.",
+    "fact": "Eggs sit in the middle: higher than plants, lower than most meat."
+  },
+  {
+    "id": "yogurt_oats",
+    "label": "Oats with milk",
+    "aliases": [
+      "porridge with milk",
+      "oats and milk",
+      "overnight oats"
+    ],
+    "category": "food",
+    "unit": "one bowl",
+    "kg_co2e": 0.572,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 40 g oatmeal, 150 g milk. Estimate, not a branded product LCA.",
+    "fact": "The milk often outweighs the oats in a breakfast bowl."
+  },
+  {
+    "id": "plant_porridge",
+    "label": "Oats with soy milk",
+    "aliases": [
+      "porridge with soy",
+      "oats and plant milk"
+    ],
+    "category": "food",
+    "unit": "one bowl",
+    "kg_co2e": 0.246,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 40 g oatmeal, 150 g soy_milk. Estimate, not a branded product LCA.",
+    "fact": "Plant milk is an easy way to shrink a familiar breakfast."
+  },
+  {
+    "id": "prawn_pasta",
+    "label": "Prawn pasta",
+    "aliases": [
+      "prawn pasta",
+      "shrimp pasta"
+    ],
+    "category": "food",
+    "unit": "one dinner plate",
+    "kg_co2e": 3.48,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 120 g prawns, 80 g wheat, 60 g tomatoes. Estimate, not a branded product LCA.",
+    "fact": "Prawns can surprise people: farmed prawns are often closer to cheese than to vegetables."
+  },
+  {
+    "id": "lamb_dinner",
+    "label": "Lamb dinner",
+    "aliases": [
+      "roast lamb",
+      "lamb dinner"
+    ],
+    "category": "food",
+    "unit": "one dinner plate",
+    "kg_co2e": 6.09,
+    "source": "poore_nemecek_2018",
+    "source_url": "https://ourworldindata.org/grapher/ghg-per-kg-poore",
+    "confidence": "medium",
+    "notes": "Composed from Poore & Nemecek ingredient footprints: 150 g lamb, 200 g potatoes, 80 g brassicas. Estimate, not a branded product LCA.",
+    "fact": "The lamb, not the potatoes, dominates this plate."
+  },
+  {
+    "id": "bus",
+    "label": "Bus",
+    "aliases": [
+      "bus",
+      "local bus"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.965,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 96.50 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "An average bus spreads the vehicle's emissions across many passengers."
+  },
+  {
+    "id": "coach",
+    "label": "Coach",
+    "aliases": [
+      "coach",
+      "intercity bus"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.273,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 27.33 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "Coaches are among the lowest-carbon motorised ways to travel."
+  },
+  {
+    "id": "diesel_car",
+    "label": "Diesel car",
+    "aliases": [
+      "diesel",
+      "diesel car"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 1.71,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 170.82 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "A diesel car's 10 km trip is far above rail or coach for one person."
+  },
+  {
+    "id": "petrol_car",
+    "label": "Petrol car",
+    "aliases": [
+      "car",
+      "drive",
+      "driving",
+      "petrol car",
+      "gasoline car"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 1.7,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 170.48 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "Driving alone is usually the highest-carbon everyday option for a short trip."
+  },
+  {
+    "id": "electric_car",
+    "label": "Electric car",
+    "aliases": [
+      "ev",
+      "electric car",
+      "electric vehicle"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.471,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 47.09 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "Electric cars cut use-phase emissions, especially on a cleaner grid. Manufacturing is not included here."
+  },
+  {
+    "id": "hybrid_car",
+    "label": "Plug-in hybrid",
+    "aliases": [
+      "hybrid",
+      "plug-in hybrid",
+      "phev"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.684,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 68.40 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "A plug-in hybrid sits between a petrol car and a battery electric car."
+  },
+  {
+    "id": "motorbike",
+    "label": "Motorbike",
+    "aliases": [
+      "motorbike",
+      "motorcycle",
+      "scooter"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 1.14,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 113.55 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "A motorbike is usually lower than a car, but still well above a train."
+  },
+  {
+    "id": "national_rail",
+    "label": "National rail",
+    "aliases": [
+      "train",
+      "rail",
+      "national rail"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.355,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 35.49 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "Rail is typically about a fifth of the footprint of driving the same distance."
+  },
+  {
+    "id": "underground",
+    "label": "Metro or underground",
+    "aliases": [
+      "metro",
+      "subway",
+      "underground",
+      "tube"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.278,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 27.81 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "Urban rail is a low-carbon way to cover 10 km in a city."
+  },
+  {
+    "id": "tram",
+    "label": "Tram",
+    "aliases": [
+      "tram",
+      "light rail"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.286,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 28.61 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "Trams and light rail are close to metro for short urban trips."
+  },
+  {
+    "id": "eurostar",
+    "label": "International rail",
+    "aliases": [
+      "eurostar",
+      "international train",
+      "high speed rail"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.045,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 4.46 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "International electric rail can be dramatically lower-carbon than flying."
+  },
+  {
+    "id": "ferry_foot",
+    "label": "Ferry as foot passenger",
+    "aliases": [
+      "ferry",
+      "foot ferry"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.187,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 18.74 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "A foot passenger on a ferry is far lower-carbon than bringing a car."
+  },
+  {
+    "id": "domestic_flight",
+    "label": "Domestic flight",
+    "aliases": [
+      "domestic flight",
+      "short flight"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 2.46,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 245.87 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "Short flights have a high footprint per kilometre because take-off burns so much fuel."
+  },
+  {
+    "id": "short_haul_flight",
+    "label": "Short-haul flight",
+    "aliases": [
+      "flight",
+      "plane",
+      "flying",
+      "short haul"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 1.51,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 151.02 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "Flying is rarely the low-carbon choice for trips that a train can cover."
+  },
+  {
+    "id": "long_haul_flight",
+    "label": "Long-haul flight",
+    "aliases": [
+      "long haul",
+      "long-haul flight",
+      "international flight"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 1.48,
+    "source": "desnz_via_owid_travel",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "high",
+    "notes": "Our World in Data travel chart, based on UK DESNZ factors: 147.87 g CO2e per passenger-km \u00d7 10 km. Aviation figures include a radiative-forcing uplift.",
+    "fact": "Long-haul flying spreads take-off over more kilometres, but a 10 km flight is not a realistic trip; this figure is still scaled to 10 km for comparison."
+  },
+  {
+    "id": "car_share_2",
+    "label": "Petrol car with one passenger",
+    "aliases": [
+      "car share",
+      "carpool",
+      "lift",
+      "shared car"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.814,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 average petrol car 0.16272 kg CO2e/km, split across 2 people, \u00d7 10 km.",
+    "fact": "Sharing a car roughly halves each person's footprint versus driving alone."
+  },
+  {
+    "id": "car_share_4",
+    "label": "Petrol car with four people",
+    "aliases": [
+      "full car",
+      "car with four",
+      "shared ride"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.407,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 average petrol car 0.16272 kg CO2e/km, split across 4 people, \u00d7 10 km.",
+    "fact": "A full car can approach the per-person footprint of some public transport."
+  },
+  {
+    "id": "ev_share_2",
+    "label": "Electric car with one passenger",
+    "aliases": [
+      "shared ev",
+      "electric carpool"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.0,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 average battery-electric car 0.0 kg CO2e/km including UK electricity, split across 2 people. Grid mix is UK, not world average.",
+    "fact": "Sharing an electric car stacks two of the bigger travel cuts."
+  },
+  {
+    "id": "taxi",
+    "label": "Taxi",
+    "aliases": [
+      "taxi",
+      "cab",
+      "uber",
+      "ride hail"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 1.49,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 regular taxi 0.14861 kg CO2e per passenger-km \u00d7 10 km. Empty return running is included in the passenger-km factor.",
+    "fact": "A taxi can exceed a private car because the vehicle also travels to the pickup and after drop-off."
+  },
+  {
+    "id": "black_cab",
+    "label": "Black cab",
+    "aliases": [
+      "black cab",
+      "london taxi"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 2.04,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 black cab 0.20402 kg CO2e per passenger-km \u00d7 10 km.",
+    "fact": "Black cabs are higher-carbon than a regular taxi on the DESNZ passenger-km factors."
+  },
+  {
+    "id": "walk",
+    "label": "Walking",
+    "aliases": [
+      "walk",
+      "walking",
+      "on foot"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.0,
+    "source": "owid_travel_discussion",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "medium",
+    "notes": "Operational emissions treated as zero. Extra food calories are not counted, matching the usual travel comparison on Our World in Data.",
+    "fact": "For a 10 km trip that you can walk, walking is the lowest-carbon option in this game."
+  },
+  {
+    "id": "cycle",
+    "label": "Cycling",
+    "aliases": [
+      "cycle",
+      "cycling",
+      "bike",
+      "bicycle"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.16,
+    "source": "owid_travel_discussion",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "medium",
+    "notes": "Our World in Data cites about 16 g CO2e/km for cycling on an average European diet. Diet can move this figure. \u00d7 10 km.",
+    "fact": "Cycling stays low-carbon even after counting the extra food energy of an average diet."
+  },
+  {
+    "id": "ebike",
+    "label": "E-bike",
+    "aliases": [
+      "e-bike",
+      "ebike",
+      "electric bike"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.22,
+    "source": "owid_travel_discussion",
+    "source_url": "https://ourworldindata.org/grapher/carbon-footprint-travel-mode",
+    "confidence": "low",
+    "notes": "Estimate: cycling food energy plus a small electricity use of about 0.01 kWh/km on the world grid. Not a full lifecycle study.",
+    "fact": "An e-bike adds a little electricity to cycling and still stays far below a car."
+  },
+  {
+    "id": "helicopter",
+    "label": "Helicopter",
+    "aliases": [
+      "helicopter",
+      "heli"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 24.0,
+    "source": "estimate_low_confidence",
+    "source_url": "https://ourworldindata.org/travel-carbon-footprint",
+    "confidence": "low",
+    "notes": "No DESNZ passenger-helicopter factor is bundled. Estimate assumes a light helicopter burning far more fuel per passenger-km than a domestic flight. Treat as an order-of-magnitude figure.",
+    "fact": "A helicopter is a rare answer and a very high-carbon one, so it scores near zero."
+  },
+  {
+    "id": "heat_gas",
+    "label": "Gas boiler heating",
+    "aliases": [
+      "gas heating",
+      "gas boiler",
+      "central heating",
+      "gas"
+    ],
+    "category": "home",
+    "unit": "one hour of space heating",
+    "kg_co2e": 0.596,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "Assumes 2.5 kWh useful heat, 85% boiler efficiency, DESNZ natural gas 0.2027 kg CO2e/kWh net CV.",
+    "fact": "Gas heating is common, and an hour of it is a visible part of a home's footprint."
+  },
+  {
+    "id": "heat_oil",
+    "label": "Oil boiler heating",
+    "aliases": [
+      "oil heating",
+      "oil boiler"
+    ],
+    "category": "home",
+    "unit": "one hour of space heating",
+    "kg_co2e": 0.764,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "Assumes 2.5 kWh useful heat, 85% efficiency, DESNZ burning oil 0.25975 kg CO2e/kWh.",
+    "fact": "Heating oil is more carbon-intensive per kWh than natural gas."
+  },
+  {
+    "id": "heat_coal",
+    "label": "Coal heating",
+    "aliases": [
+      "coal fire",
+      "coal heating",
+      "coal"
+    ],
+    "category": "home",
+    "unit": "one hour of space heating",
+    "kg_co2e": 1.31,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "Assumes 2.5 kWh useful heat, 70% efficiency, DESNZ domestic coal 0.36549 kg CO2e/kWh.",
+    "fact": "Coal is the highest-carbon common heating fuel in this set."
+  },
+  {
+    "id": "heat_lpg",
+    "label": "LPG heating",
+    "aliases": [
+      "lpg",
+      "bottled gas",
+      "propane heater"
+    ],
+    "category": "home",
+    "unit": "one hour of space heating",
+    "kg_co2e": 0.677,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "Assumes 2.5 kWh useful heat, 85% efficiency, DESNZ LPG 0.23032 kg CO2e/kWh net CV.",
+    "fact": "Bottled gas sits close to mains gas for an hour of heat."
+  },
+  {
+    "id": "heat_electric",
+    "label": "Electric resistance heating",
+    "aliases": [
+      "electric heater",
+      "plug-in heater",
+      "electric heating"
+    ],
+    "category": "home",
+    "unit": "one hour of space heating",
+    "kg_co2e": 1.15,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "2.5 kWh electricity \u00d7 world grid intensity 0.45829 kg/kWh in 2025 (Ember via Our World in Data).",
+    "fact": "A plug-in electric heater turns every kWh of heat into a kWh of grid electricity."
+  },
+  {
+    "id": "heat_pump",
+    "label": "Heat pump",
+    "aliases": [
+      "heat pump",
+      "air source heat pump",
+      "ashp"
+    ],
+    "category": "home",
+    "unit": "one hour of space heating",
+    "kg_co2e": 0.382,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "Assumes COP 3, so 2.5/3 kWh electricity \u00d7 world grid 0.45829 kg/kWh (2025).",
+    "fact": "A heat pump moves more heat than the electricity it uses, so the same warm hour is smaller."
+  },
+  {
+    "id": "heat_wood",
+    "label": "Wood stove",
+    "aliases": [
+      "wood stove",
+      "log burner",
+      "wood fire"
+    ],
+    "category": "home",
+    "unit": "one hour of space heating",
+    "kg_co2e": 0.15,
+    "source": "estimate_low_confidence",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "low",
+    "notes": "Biogenic CO2 is accounted differently across inventories. This game uses a low estimate for non-CO2 gases and supply-chain emissions only, not a full wood-fuel LCA.",
+    "fact": "Wood heat is hard to score: the result depends on whether the wood is a waste stream and how completely it burns."
+  },
+  {
+    "id": "heat_off",
+    "label": "No heating, extra layer",
+    "aliases": [
+      "jumper",
+      "sweater",
+      "extra layer",
+      "no heating",
+      "blanket"
+    ],
+    "category": "home",
+    "unit": "one hour of space heating",
+    "kg_co2e": 0.0,
+    "source": "defined_zero",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "No fuel or electricity is used for heating in this hour.",
+    "fact": "Turning the heating down and putting on a layer is a zero-carbon answer for this prompt."
+  },
+  {
+    "id": "heat_homeworking_uk",
+    "label": "UK average home heating hour",
+    "aliases": [
+      "average heating",
+      "typical heating"
+    ],
+    "category": "home",
+    "unit": "one hour of space heating",
+    "kg_co2e": 0.302,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 homeworking heating factor 0.30234 kg CO2e per working hour, used as a UK average heated hour.",
+    "fact": "The UK homeworking heating factor is a useful cross-check on the fuel-by-fuel estimates."
+  },
+  {
+    "id": "led_bulb",
+    "label": "LED bulb",
+    "aliases": [
+      "led",
+      "led bulb",
+      "led light"
+    ],
+    "category": "home",
+    "unit": "one hour of lighting one room",
+    "kg_co2e": 0.0046,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "0.01 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "An LED bulb uses about 10 W, so an hour of light is a tiny footprint."
+  },
+  {
+    "id": "incandescent",
+    "label": "Incandescent bulb",
+    "aliases": [
+      "incandescent",
+      "old bulb",
+      "filament bulb"
+    ],
+    "category": "home",
+    "unit": "one hour of lighting one room",
+    "kg_co2e": 0.027,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "0.06 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "An old filament bulb can use about six times the electricity of an LED for the same hour."
+  },
+  {
+    "id": "laptop_home",
+    "label": "Laptop",
+    "aliases": [
+      "laptop"
+    ],
+    "category": "home",
+    "unit": "one hour of use",
+    "kg_co2e": 0.023,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "0.05 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "A laptop's hour of electricity is small next to heating or a tumble dryer."
+  },
+  {
+    "id": "desktop_home",
+    "label": "Desktop computer",
+    "aliases": [
+      "desktop",
+      "pc",
+      "desktop computer"
+    ],
+    "category": "home",
+    "unit": "one hour of use",
+    "kg_co2e": 0.092,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "0.2 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "A desktop draws more than a laptop for the same hour of use."
+  },
+  {
+    "id": "tv_home",
+    "label": "Television",
+    "aliases": [
+      "tv",
+      "television"
+    ],
+    "category": "home",
+    "unit": "one hour of use",
+    "kg_co2e": 0.046,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "0.1 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "An hour of television is modest unless the screen is very large."
+  },
+  {
+    "id": "games_console",
+    "label": "Games console",
+    "aliases": [
+      "console",
+      "playstation",
+      "xbox",
+      "gaming"
+    ],
+    "category": "home",
+    "unit": "one hour of play",
+    "kg_co2e": 0.069,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "0.15 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "A console hour is usually smaller than the heating or the trip that got you home."
+  },
+  {
+    "id": "dishwasher_eco",
+    "label": "Dishwasher eco cycle",
+    "aliases": [
+      "dishwasher",
+      "eco dishwasher"
+    ],
+    "category": "home",
+    "unit": "one cycle",
+    "kg_co2e": 0.367,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "0.8 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "A full dishwasher on eco is usually lower-carbon than washing the same dishes under a hot tap."
+  },
+  {
+    "id": "washing_30",
+    "label": "Washing machine at 30\u00b0C",
+    "aliases": [
+      "cold wash",
+      "30 degree wash",
+      "washing machine"
+    ],
+    "category": "home",
+    "unit": "one cycle",
+    "kg_co2e": 0.183,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "0.4 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "Dropping the wash temperature cuts the electricity used to heat water."
+  },
+  {
+    "id": "washing_60",
+    "label": "Washing machine at 60\u00b0C",
+    "aliases": [
+      "hot wash",
+      "60 degree wash"
+    ],
+    "category": "home",
+    "unit": "one cycle",
+    "kg_co2e": 0.458,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "1.0 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "A 60\u00b0C wash uses much more electricity than a 30\u00b0C wash."
+  },
+  {
+    "id": "tumble_dryer",
+    "label": "Tumble dryer",
+    "aliases": [
+      "tumble dryer",
+      "dryer"
+    ],
+    "category": "home",
+    "unit": "one cycle",
+    "kg_co2e": 1.15,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "2.5 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "A tumble dryer is one of the hungriest everyday appliances."
+  },
+  {
+    "id": "line_dry",
+    "label": "Washing line",
+    "aliases": [
+      "washing line",
+      "line dry",
+      "air dry",
+      "clothes horse"
+    ],
+    "category": "home",
+    "unit": "one load dried",
+    "kg_co2e": 0.0,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "0.0 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "Drying clothes on a line uses no electricity."
+  },
+  {
+    "id": "kettle_boil",
+    "label": "Kettle, one full boil",
+    "aliases": [
+      "kettle",
+      "boil the kettle"
+    ],
+    "category": "home",
+    "unit": "one full boil",
+    "kg_co2e": 0.05,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "0.11 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "Boiling a full kettle for one mug wastes most of that heat."
+  },
+  {
+    "id": "kettle_cup",
+    "label": "Kettle, one cup only",
+    "aliases": [
+      "one cup",
+      "just enough water"
+    ],
+    "category": "home",
+    "unit": "one cup boiled",
+    "kg_co2e": 0.0092,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "0.02 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "Boiling only the water you need is a small, repeatable saving."
+  },
+  {
+    "id": "shower_electric",
+    "label": "Electric shower, 8 minutes",
+    "aliases": [
+      "electric shower",
+      "shower"
+    ],
+    "category": "home",
+    "unit": "one 8-minute shower",
+    "kg_co2e": 0.55,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "1.2 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "An electric shower can use more than a kilowatt-hour in a few minutes."
+  },
+  {
+    "id": "shower_gas",
+    "label": "Gas-heated shower, 8 minutes",
+    "aliases": [
+      "gas shower",
+      "short shower"
+    ],
+    "category": "home",
+    "unit": "one 8-minute shower",
+    "kg_co2e": 0.085,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "low",
+    "notes": "Estimate: 0.35 kWh gas at DESNZ 0.2027 kg/kWh plus 40 litres of water supply and treatment.",
+    "fact": "Shower footprint depends on water heating and on how long the water runs."
+  },
+  {
+    "id": "bath",
+    "label": "Bath",
+    "aliases": [
+      "bath",
+      "bathtub"
+    ],
+    "category": "home",
+    "unit": "one bath",
+    "kg_co2e": 0.333,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "low",
+    "notes": "Estimate: 1.5 kWh gas to heat bath water plus 80 litres of water services.",
+    "fact": "A bath usually uses more heated water than a short shower."
+  },
+  {
+    "id": "oven_hour",
+    "label": "Oven",
+    "aliases": [
+      "oven",
+      "bake"
+    ],
+    "category": "home",
+    "unit": "one hour of cooking",
+    "kg_co2e": 0.917,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "2.0 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "An oven hour is a large home-energy answer compared with a hob or microwave."
+  },
+  {
+    "id": "microwave",
+    "label": "Microwave",
+    "aliases": [
+      "microwave"
+    ],
+    "category": "home",
+    "unit": "one 10-minute cook",
+    "kg_co2e": 0.069,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "0.15 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "A microwave puts heat into the food, so a short cook stays small."
+  },
+  {
+    "id": "hob_induction",
+    "label": "Induction hob",
+    "aliases": [
+      "induction",
+      "induction hob"
+    ],
+    "category": "home",
+    "unit": "20 minutes of cooking",
+    "kg_co2e": 0.137,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "0.3 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "Induction is efficient because the pan, not the air, takes the heat."
+  },
+  {
+    "id": "hob_gas",
+    "label": "Gas hob",
+    "aliases": [
+      "gas hob",
+      "gas cooker"
+    ],
+    "category": "home",
+    "unit": "20 minutes of cooking",
+    "kg_co2e": 0.081,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "Estimate 0.4 kWh gas \u00d7 DESNZ natural gas 0.2027 kg/kWh.",
+    "fact": "A gas hob burns fuel directly; the footprint depends on how long and how high the flame runs."
+  },
+  {
+    "id": "fridge_day",
+    "label": "Fridge-freezer",
+    "aliases": [
+      "fridge",
+      "fridge freezer"
+    ],
+    "category": "home",
+    "unit": "one day of running",
+    "kg_co2e": 0.458,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "1.0 kWh \u00d7 world grid intensity 0.45829 kg CO2e/kWh (2025, Ember via Our World in Data).",
+    "fact": "A fridge runs all day, so its daily electricity is larger than an hour of lighting."
+  },
+  {
+    "id": "uk_grid_note",
+    "label": "UK grid electricity, 1 kWh",
+    "aliases": [
+      "uk electricity",
+      "uk grid"
+    ],
+    "category": "home",
+    "unit": "one kWh",
+    "kg_co2e": 0.196,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 UK electricity 0.177 plus T&D 0.01853 kg CO2e/kWh. Not the default for play; the game uses the world average grid.",
+    "fact": "The UK grid is currently much lower-carbon than the world average used in this game."
+  },
+  {
+    "id": "standby",
+    "label": "Devices left on standby",
+    "aliases": [
+      "standby",
+      "chargers left in"
+    ],
+    "category": "home",
+    "unit": "one evening of standby",
+    "kg_co2e": 0.046,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Estimate: 20 W of standby for 5 hours on the world grid.",
+    "fact": "Standby is small per hour and easy to leave running."
+  },
+  {
+    "id": "office_hour_uk",
+    "label": "Home office equipment hour",
+    "aliases": [
+      "home office",
+      "working from home kit"
+    ],
+    "category": "home",
+    "unit": "one hour",
+    "kg_co2e": 0.031,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 homeworking office-equipment factor 0.03144 kg CO2e per hour.",
+    "fact": "Screens and routers add a little; heating the room usually adds more."
+  },
+  {
+    "id": "tshirt_new",
+    "label": "New cotton-blend t-shirt",
+    "aliases": [
+      "t-shirt",
+      "tshirt",
+      "new shirt",
+      "shirt"
+    ],
+    "category": "shopping",
+    "unit": "one t-shirt",
+    "kg_co2e": 4.46,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ clothing primary material 22310.0 kg/tonne \u00d7 0.20 kg. Fibre blend varies.",
+    "fact": "A new t-shirt's footprint is mostly in the fibre and manufacturing, before it is ever worn."
+  },
+  {
+    "id": "jeans_new",
+    "label": "New jeans",
+    "aliases": [
+      "jeans",
+      "new jeans",
+      "denim"
+    ],
+    "category": "shopping",
+    "unit": "one pair of jeans",
+    "kg_co2e": 13.39,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ clothing primary material 22310.0 kg/tonne \u00d7 0.60 kg.",
+    "fact": "Jeans weigh more than a t-shirt, so the same clothing factor produces a larger footprint."
+  },
+  {
+    "id": "jumper_new",
+    "label": "New jumper",
+    "aliases": [
+      "jumper",
+      "sweater",
+      "new jumper"
+    ],
+    "category": "shopping",
+    "unit": "one jumper",
+    "kg_co2e": 10.04,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ clothing primary material 22310.0 kg/tonne \u00d7 0.45 kg.",
+    "fact": "A jumper sits between a t-shirt and a coat if scored on the same clothing factor."
+  },
+  {
+    "id": "coat_new",
+    "label": "New coat",
+    "aliases": [
+      "coat",
+      "jacket",
+      "new coat"
+    ],
+    "category": "shopping",
+    "unit": "one coat",
+    "kg_co2e": 24.54,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ clothing primary material 22310.0 kg/tonne \u00d7 1.1 kg.",
+    "fact": "A coat is a large clothing item; wearing it for years spreads that footprint out."
+  },
+  {
+    "id": "shoes_new",
+    "label": "New shoes",
+    "aliases": [
+      "shoes",
+      "trainers",
+      "sneakers"
+    ],
+    "category": "shopping",
+    "unit": "one pair",
+    "kg_co2e": 17.85,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "low",
+    "notes": "Uses the DESNZ clothing factor as a proxy \u00d7 0.80 kg. Footwear LCAs vary widely.",
+    "fact": "Shoes are scored here with the clothing material factor as a proxy, so treat the figure as an estimate."
+  },
+  {
+    "id": "tshirt_secondhand",
+    "label": "Second-hand t-shirt",
+    "aliases": [
+      "second hand shirt",
+      "charity shop shirt",
+      "used t-shirt",
+      "thrift shirt"
+    ],
+    "category": "shopping",
+    "unit": "one t-shirt",
+    "kg_co2e": 0.03,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ reused clothing 152.25 kg/tonne \u00d7 0.20 kg. This factor is far below primary production.",
+    "fact": "Buying a shirt second-hand avoids most of the manufacturing footprint of a new one."
+  },
+  {
+    "id": "jeans_secondhand",
+    "label": "Second-hand jeans",
+    "aliases": [
+      "used jeans",
+      "second hand jeans",
+      "thrift jeans"
+    ],
+    "category": "shopping",
+    "unit": "one pair",
+    "kg_co2e": 0.091,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ reused clothing 152.25 kg/tonne \u00d7 0.60 kg.",
+    "fact": "Reuse is one of the largest shopping cuts available in this game."
+  },
+  {
+    "id": "coat_secondhand",
+    "label": "Second-hand coat",
+    "aliases": [
+      "used coat",
+      "second hand coat"
+    ],
+    "category": "shopping",
+    "unit": "one coat",
+    "kg_co2e": 0.167,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ reused clothing 152.25 kg/tonne \u00d7 1.1 kg.",
+    "fact": "A reused coat keeps a high-mass garment in use."
+  },
+  {
+    "id": "repair_clothes",
+    "label": "Repair what you already own",
+    "aliases": [
+      "repair",
+      "mend",
+      "sew",
+      "fix clothes"
+    ],
+    "category": "shopping",
+    "unit": "one repair",
+    "kg_co2e": 0.05,
+    "source": "estimate_low_confidence",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "low",
+    "notes": "Small allowance for thread, patch fabric and a short machine cycle. Not a DESNZ factor.",
+    "fact": "Repairing beats replacing when the garment still has life in it."
+  },
+  {
+    "id": "phone_new",
+    "label": "New smartphone",
+    "aliases": [
+      "phone",
+      "smartphone",
+      "new phone",
+      "iphone",
+      "android"
+    ],
+    "category": "shopping",
+    "unit": "one phone",
+    "kg_co2e": 4.23,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ IT electrical items 24865.47556 kg/tonne \u00d7 0.17 kg. A phone is more than its mass; this is a materials proxy.",
+    "fact": "Most of a phone's footprint is in manufacturing, which is why keeping it longer matters."
+  },
+  {
+    "id": "laptop_new",
+    "label": "New laptop",
+    "aliases": [
+      "new laptop",
+      "buy laptop"
+    ],
+    "category": "shopping",
+    "unit": "one laptop",
+    "kg_co2e": 44.76,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ IT electrical items 24865.47556 kg/tonne \u00d7 1.8 kg.",
+    "fact": "A laptop is a high-mass IT product, so a new one is a large shopping answer."
+  },
+  {
+    "id": "tablet_new",
+    "label": "New tablet",
+    "aliases": [
+      "tablet",
+      "ipad"
+    ],
+    "category": "shopping",
+    "unit": "one tablet",
+    "kg_co2e": 12.43,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ IT electrical items 24865.47556 kg/tonne \u00d7 0.50 kg.",
+    "fact": "Tablets sit between phones and laptops on a mass-based IT factor."
+  },
+  {
+    "id": "headphones",
+    "label": "New headphones",
+    "aliases": [
+      "headphones",
+      "earbuds"
+    ],
+    "category": "shopping",
+    "unit": "one pair",
+    "kg_co2e": 1.41,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ small electrical items 5647.94563 kg/tonne \u00d7 0.25 kg.",
+    "fact": "Small electronics still carry a manufacturing footprint out of proportion to their size."
+  },
+  {
+    "id": "tv_new",
+    "label": "New television",
+    "aliases": [
+      "new tv",
+      "buy tv"
+    ],
+    "category": "shopping",
+    "unit": "one television",
+    "kg_co2e": 45.18,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "low",
+    "notes": "DESNZ small electrical items factor used as a proxy \u00d7 8 kg. Screens vary.",
+    "fact": "A new television is a large purchase; the materials factor is only a proxy."
+  },
+  {
+    "id": "washing_machine_new",
+    "label": "New washing machine",
+    "aliases": [
+      "new washing machine",
+      "buy washer"
+    ],
+    "category": "shopping",
+    "unit": "one machine",
+    "kg_co2e": 228.69,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ large electrical items 3267.0 kg/tonne \u00d7 70 kg.",
+    "fact": "White goods are heavy, so manufacturing dominates the first years of ownership."
+  },
+  {
+    "id": "fridge_new",
+    "label": "New fridge-freezer",
+    "aliases": [
+      "new fridge",
+      "buy fridge"
+    ],
+    "category": "shopping",
+    "unit": "one fridge-freezer",
+    "kg_co2e": 305.43,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ fridges and freezers 4363.33333 kg/tonne \u00d7 70 kg.",
+    "fact": "A fridge-freezer has a large manufacturing footprint and then uses electricity for years."
+  },
+  {
+    "id": "phone_refurbished",
+    "label": "Refurbished phone",
+    "aliases": [
+      "refurbished phone",
+      "used phone",
+      "second hand phone"
+    ],
+    "category": "shopping",
+    "unit": "one phone",
+    "kg_co2e": 1.06,
+    "source": "estimate_low_confidence",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "low",
+    "notes": "Estimate: 25% of the new-phone materials proxy, allowing for testing, a battery, and shipping.",
+    "fact": "A refurbished phone avoids most of the manufacturing of a new device."
+  },
+  {
+    "id": "book_new",
+    "label": "New paperback",
+    "aliases": [
+      "book",
+      "paperback",
+      "new book"
+    ],
+    "category": "shopping",
+    "unit": "one book",
+    "kg_co2e": 0.336,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ paper primary 1345.0779 kg/tonne \u00d7 0.25 kg. Printing energy is not fully separated.",
+    "fact": "A paperback is mostly paper; the footprint is modest next to clothing or electronics."
+  },
+  {
+    "id": "book_library",
+    "label": "Borrow from a library",
+    "aliases": [
+      "library",
+      "library book",
+      "borrow book"
+    ],
+    "category": "shopping",
+    "unit": "one borrow",
+    "kg_co2e": 0.02,
+    "source": "estimate_low_confidence",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "low",
+    "notes": "Small allowance for shared logistics. The book's production is spread across many readers.",
+    "fact": "Borrowing spreads one book's footprint across many readers."
+  },
+  {
+    "id": "book_secondhand",
+    "label": "Second-hand book",
+    "aliases": [
+      "used book",
+      "second hand book"
+    ],
+    "category": "shopping",
+    "unit": "one book",
+    "kg_co2e": 0.053,
+    "source": "estimate_low_confidence",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "low",
+    "notes": "Small residual for handling; production already happened for the first reader.",
+    "fact": "A second-hand book mostly avoids a new print run."
+  },
+  {
+    "id": "plastic_bottle",
+    "label": "Single-use plastic bottle",
+    "aliases": [
+      "plastic bottle",
+      "bottled water",
+      "pet bottle"
+    ],
+    "category": "shopping",
+    "unit": "one 500 ml bottle",
+    "kg_co2e": 0.147,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ PET 3863.90131 kg/tonne \u00d7 25 g, plus a small fill-and-chill allowance.",
+    "fact": "The bottle is small, but single-use packaging adds up when it replaces tap water."
+  },
+  {
+    "id": "aluminium_can",
+    "label": "Aluminium drink can",
+    "aliases": [
+      "can",
+      "aluminium can",
+      "soda can"
+    ],
+    "category": "shopping",
+    "unit": "one can",
+    "kg_co2e": 0.137,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ primary aluminium cans 9115.90131 kg/tonne \u00d7 15 g.",
+    "fact": "Primary aluminium is energy-intensive; recycling changes the picture sharply."
+  },
+  {
+    "id": "aluminium_can_recycled",
+    "label": "Drink from a recycled aluminium can",
+    "aliases": [
+      "recycled can"
+    ],
+    "category": "shopping",
+    "unit": "one can",
+    "kg_co2e": 0.015,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ closed-loop aluminium 995.0779 kg/tonne \u00d7 15 g.",
+    "fact": "Closed-loop aluminium is much lower-carbon than primary aluminium."
+  },
+  {
+    "id": "glass_bottle",
+    "label": "Single-use glass bottle",
+    "aliases": [
+      "glass bottle"
+    ],
+    "category": "shopping",
+    "unit": "one bottle",
+    "kg_co2e": 0.421,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ primary glass 1402.76667 kg/tonne \u00d7 300 g.",
+    "fact": "Glass is heavy, so a single-use bottle carries a noticeable footprint."
+  },
+  {
+    "id": "steel_can_food",
+    "label": "Steel food can",
+    "aliases": [
+      "tin can",
+      "food can",
+      "steel can"
+    ],
+    "category": "shopping",
+    "unit": "one can",
+    "kg_co2e": 0.143,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ steel cans 2863.90131 kg/tonne \u00d7 50 g.",
+    "fact": "The can is only part of a meal; the food inside often matters more."
+  },
+  {
+    "id": "cardboard_box",
+    "label": "New cardboard delivery box",
+    "aliases": [
+      "cardboard box",
+      "delivery box",
+      "parcel box"
+    ],
+    "category": "shopping",
+    "unit": "one box",
+    "kg_co2e": 0.36,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ board primary 1199.72542 kg/tonne \u00d7 300 g.",
+    "fact": "A delivery box is modest next to the product inside, unless the order is mostly packaging."
+  },
+  {
+    "id": "plastic_bag",
+    "label": "Single-use plastic bag",
+    "aliases": [
+      "plastic bag",
+      "carrier bag"
+    ],
+    "category": "shopping",
+    "unit": "one bag",
+    "kg_co2e": 0.025,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ average plastics 3172.49932 kg/tonne \u00d7 8 g.",
+    "fact": "One bag is tiny; the habit is what the prompt is really about."
+  },
+  {
+    "id": "reusable_bag",
+    "label": "Reuse a bag you already own",
+    "aliases": [
+      "reusable bag",
+      "bag for life",
+      "tote"
+    ],
+    "category": "shopping",
+    "unit": "one use of an existing bag",
+    "kg_co2e": 0.0032,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "Negligible residual allocated to one reuse of a bag already owned.",
+    "fact": "Reusing a bag you already own is close to zero for this prompt."
+  },
+  {
+    "id": "battery_pack",
+    "label": "New lithium-ion power bank",
+    "aliases": [
+      "power bank",
+      "battery pack"
+    ],
+    "category": "shopping",
+    "unit": "one power bank",
+    "kg_co2e": 1.89,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ lithium-ion batteries 6308.0 kg/tonne \u00d7 0.30 kg.",
+    "fact": "Batteries are carbon-intensive to manufacture relative to their size."
+  },
+  {
+    "id": "nothing_new",
+    "label": "Buy nothing new",
+    "aliases": [
+      "buy nothing",
+      "nothing",
+      "no purchase",
+      "use what I have"
+    ],
+    "category": "shopping",
+    "unit": "one shopping decision",
+    "kg_co2e": 0.0,
+    "source": "defined_zero",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "Defined as zero new production for this prompt.",
+    "fact": "The lowest-carbon shopping answer is often not buying a replacement."
+  },
+  {
+    "id": "food_landfill",
+    "label": "Food waste to landfill",
+    "aliases": [
+      "bin food",
+      "food in bin",
+      "landfill food",
+      "throw away food"
+    ],
+    "category": "waste",
+    "unit": "400 g of food waste",
+    "kg_co2e": 0.28,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Food in landfill produces methane, which is why this answer is so much higher than composting."
+  },
+  {
+    "id": "food_compost",
+    "label": "Compost food scraps",
+    "aliases": [
+      "compost",
+      "compost food",
+      "food compost"
+    ],
+    "category": "waste",
+    "unit": "400 g of food waste",
+    "kg_co2e": 0.0036,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Composting food scraps avoids the methane that landfill would produce."
+  },
+  {
+    "id": "food_ad",
+    "label": "Food waste to anaerobic digestion",
+    "aliases": [
+      "food caddy",
+      "anaerobic digestion",
+      "council food waste"
+    ],
+    "category": "waste",
+    "unit": "400 g of food waste",
+    "kg_co2e": 0.0036,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "A food-waste collection that goes to anaerobic digestion stays close to composting on these factors."
+  },
+  {
+    "id": "food_burn",
+    "label": "Food waste to energy recovery",
+    "aliases": [
+      "incinerate food",
+      "energy from waste food"
+    ],
+    "category": "waste",
+    "unit": "400 g of food waste",
+    "kg_co2e": 0.0019,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "On DESNZ disposal factors, energy recovery is scored mainly on collection, not on avoided landfill methane."
+  },
+  {
+    "id": "food_eat",
+    "label": "Eat the leftovers",
+    "aliases": [
+      "eat leftovers",
+      "leftovers",
+      "save leftovers"
+    ],
+    "category": "waste",
+    "unit": "400 g of food",
+    "kg_co2e": 0.0,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "No disposal if the food is eaten. The original production footprint is outside this waste prompt.",
+    "fact": "The lowest-carbon fate for food is not wasting it."
+  },
+  {
+    "id": "bin_landfill",
+    "label": "Black bag to landfill",
+    "aliases": [
+      "landfill",
+      "black bag",
+      "general waste landfill"
+    ],
+    "category": "waste",
+    "unit": "1 kg household residual waste",
+    "kg_co2e": 0.497,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "A kilogram of mixed rubbish to landfill is dominated by methane in the DESNZ factor."
+  },
+  {
+    "id": "bin_burn",
+    "label": "Black bag to energy recovery",
+    "aliases": [
+      "incinerator",
+      "energy from waste",
+      "black bag incineration"
+    ],
+    "category": "waste",
+    "unit": "1 kg household residual waste",
+    "kg_co2e": 0.0047,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "DESNZ incineration factors for residual waste are much lower than landfill because they focus on the disposal process used for reporting."
+  },
+  {
+    "id": "paper_recycle",
+    "label": "Recycle paper",
+    "aliases": [
+      "recycle paper",
+      "paper recycling",
+      "paper bin"
+    ],
+    "category": "waste",
+    "unit": "200 g paper",
+    "kg_co2e": 0.0009,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Paper recycling's DESNZ disposal factor is mostly collection. Landfilling paper is much higher because paper can emit methane."
+  },
+  {
+    "id": "paper_landfill",
+    "label": "Paper in the landfill bin",
+    "aliases": [
+      "bin paper",
+      "landfill paper"
+    ],
+    "category": "waste",
+    "unit": "200 g paper",
+    "kg_co2e": 0.233,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Paper in landfill has one of the highest disposal factors in the DESNZ set."
+  },
+  {
+    "id": "plastic_recycle",
+    "label": "Recycle plastic",
+    "aliases": [
+      "recycle plastic",
+      "plastic recycling"
+    ],
+    "category": "waste",
+    "unit": "50 g plastic",
+    "kg_co2e": 0.0002,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Plastic recycling is scored here on the DESNZ disposal factor, which is mainly collection."
+  },
+  {
+    "id": "plastic_landfill",
+    "label": "Plastic in the landfill bin",
+    "aliases": [
+      "bin plastic",
+      "landfill plastic"
+    ],
+    "category": "waste",
+    "unit": "50 g plastic",
+    "kg_co2e": 0.0004,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Landfilling plastic is higher than recycling on these disposal factors, though plastic's bigger footprint is usually in production."
+  },
+  {
+    "id": "glass_recycle",
+    "label": "Recycle glass",
+    "aliases": [
+      "recycle glass",
+      "bottle bank"
+    ],
+    "category": "waste",
+    "unit": "one glass bottle",
+    "kg_co2e": 0.0019,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Glass recycling keeps a heavy material in circulation."
+  },
+  {
+    "id": "glass_landfill",
+    "label": "Glass in the landfill bin",
+    "aliases": [
+      "bin glass",
+      "landfill glass"
+    ],
+    "category": "waste",
+    "unit": "one glass bottle",
+    "kg_co2e": 0.0036,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Glass does not rot into methane, so its landfill disposal factor is lower than paper or food."
+  },
+  {
+    "id": "can_recycle",
+    "label": "Recycle a drink can",
+    "aliases": [
+      "recycle can",
+      "can recycling"
+    ],
+    "category": "waste",
+    "unit": "one aluminium can",
+    "kg_co2e": 0.0001,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Recycling the can matters most because primary aluminium is so energy-intensive; that saving sits mostly outside this disposal factor."
+  },
+  {
+    "id": "can_landfill",
+    "label": "Drink can in the landfill bin",
+    "aliases": [
+      "bin can",
+      "landfill can"
+    ],
+    "category": "waste",
+    "unit": "one aluminium can",
+    "kg_co2e": 0.0001,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Throwing the can away misses the chance to avoid new aluminium production."
+  },
+  {
+    "id": "clothes_reuse",
+    "label": "Pass clothes on",
+    "aliases": [
+      "donate clothes",
+      "charity shop",
+      "pass on clothes",
+      "reuse clothes"
+    ],
+    "category": "waste",
+    "unit": "400 g clothing",
+    "kg_co2e": 0.0019,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Reuse is scored with the closed-loop clothing disposal factor. The avoided new garment is a shopping benefit, not counted twice here."
+  },
+  {
+    "id": "clothes_landfill",
+    "label": "Clothes in the landfill bin",
+    "aliases": [
+      "bin clothes",
+      "throw away clothes"
+    ],
+    "category": "waste",
+    "unit": "400 g clothing",
+    "kg_co2e": 0.199,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Clothing in landfill has a high DESNZ factor, and the garment's production is wasted too."
+  },
+  {
+    "id": "weee_recycle",
+    "label": "Recycle a small electrical",
+    "aliases": [
+      "recycle electronics",
+      "weee",
+      "recycle phone",
+      "e-waste recycling"
+    ],
+    "category": "waste",
+    "unit": "300 g small electrical",
+    "kg_co2e": 0.0014,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Small electricals should go to a WEEE route, not the residual bin."
+  },
+  {
+    "id": "weee_landfill",
+    "label": "Small electrical in the bin",
+    "aliases": [
+      "bin electronics",
+      "throw away phone"
+    ],
+    "category": "waste",
+    "unit": "300 g small electrical",
+    "kg_co2e": 0.0027,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Landfilling electronics loses metals and can leak hazardous materials; the DESNZ factor here is the disposal factor only."
+  },
+  {
+    "id": "garden_compost",
+    "label": "Compost garden waste",
+    "aliases": [
+      "compost leaves",
+      "garden compost"
+    ],
+    "category": "waste",
+    "unit": "1 kg garden waste",
+    "kg_co2e": 0.009,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Garden waste composts at a much lower disposal factor than landfill."
+  },
+  {
+    "id": "garden_landfill",
+    "label": "Garden waste to landfill",
+    "aliases": [
+      "bin garden waste",
+      "landfill leaves"
+    ],
+    "category": "waste",
+    "unit": "1 kg garden waste",
+    "kg_co2e": 0.647,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount.",
+    "fact": "Garden waste in landfill can produce methane, similar to food waste."
+  },
+  {
+    "id": "litter",
+    "label": "Drop litter",
+    "aliases": [
+      "litter",
+      "drop rubbish"
+    ],
+    "category": "waste",
+    "unit": "one small item",
+    "kg_co2e": 0.035,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "low",
+    "notes": "DESNZ 2025 waste-disposal factors. Recycling figures mainly cover collection and transport; landfill figures include methane. Values are per tonne, scaled to a household amount. Adds a small cleanup allowance.",
+    "fact": "Litter is a small mass, but it is still residual waste plus a cleanup burden."
+  },
+  {
+    "id": "phone_scroll",
+    "label": "Scrolling on a phone",
+    "aliases": [
+      "phone",
+      "scroll",
+      "social media",
+      "tiktok",
+      "instagram"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.013,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "Device electricity 0.006 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Adds 0.01 kg as a low-confidence network and data-centre allowance.",
+    "fact": "An hour on a phone is one of the smallest digital footprints, unless it replaces nothing and the charger stays warm all day."
+  },
+  {
+    "id": "video_call_phone",
+    "label": "Video call on a phone",
+    "aliases": [
+      "video call phone",
+      "facetime"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.024,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "Device electricity 0.008 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Adds 0.02 kg for network and servers, low-confidence.",
+    "fact": "A phone video call stays small because the screen and radio are modest."
+  },
+  {
+    "id": "laptop_browse",
+    "label": "Browsing on a laptop",
+    "aliases": [
+      "laptop browse",
+      "web",
+      "email",
+      "laptop"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.033,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "Device electricity 0.05 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Adds 0.01 kg network allowance.",
+    "fact": "Email and browsing on a laptop are low-carbon hours compared with heating or travel."
+  },
+  {
+    "id": "video_call_laptop",
+    "label": "Video call on a laptop",
+    "aliases": [
+      "video call",
+      "zoom",
+      "teams",
+      "meet"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.057,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "Device electricity 0.06 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Adds 0.03 kg network and server allowance.",
+    "fact": "The call itself is usually small; the bigger question is whether it replaced a trip."
+  },
+  {
+    "id": "stream_hd_tv",
+    "label": "HD streaming on a TV",
+    "aliases": [
+      "netflix",
+      "streaming",
+      "tv stream",
+      "youtube tv"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.095,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Device electricity 0.12 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Adds 0.04 kg for network and servers. Streaming studies disagree, so this is an estimate.",
+    "fact": "The television is usually a bigger share of a streaming hour than the data centre."
+  },
+  {
+    "id": "stream_4k",
+    "label": "4K streaming on a large TV",
+    "aliases": [
+      "4k",
+      "4k stream",
+      "ultra hd"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.162,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Device electricity 0.2 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Adds 0.07 kg network and server allowance.",
+    "fact": "A large bright TV and a 4K stream raise both device power and data."
+  },
+  {
+    "id": "stream_phone",
+    "label": "Streaming on a phone",
+    "aliases": [
+      "phone stream",
+      "youtube phone"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.033,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Device electricity 0.007 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Adds 0.03 kg network allowance.",
+    "fact": "Watching on a phone uses less device electricity than a large TV."
+  },
+  {
+    "id": "desktop_work",
+    "label": "Desktop computer work",
+    "aliases": [
+      "desktop",
+      "office pc"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.102,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "Device electricity 0.2 kWh \u00d7 world grid 0.45829 kg/kWh (2025).",
+    "fact": "A desktop hour is larger than a laptop hour because the machine draws more power."
+  },
+  {
+    "id": "gaming_pc",
+    "label": "Gaming PC",
+    "aliases": [
+      "gaming pc",
+      "pc gaming"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.203,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "Device electricity 0.4 kWh \u00d7 world grid 0.45829 kg/kWh (2025).",
+    "fact": "A gaming PC can draw several times a laptop, so an evening of play becomes visible."
+  },
+  {
+    "id": "console_tv",
+    "label": "Console on a TV",
+    "aliases": [
+      "console gaming",
+      "xbox",
+      "playstation"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.121,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "Device electricity 0.22 kWh \u00d7 world grid 0.45829 kg/kWh (2025).",
+    "fact": "Console plus TV is higher than the console alone."
+  },
+  {
+    "id": "download_game",
+    "label": "Download a large game",
+    "aliases": [
+      "download game",
+      "game download"
+    ],
+    "category": "digital",
+    "unit": "one 50 GB download",
+    "kg_co2e": 0.103,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Device electricity 0.05 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Network allowance dominates this estimate.",
+    "fact": "A large download uses network energy; installing once is smaller than buying a disc plus shipping in many comparisons, but figures vary."
+  },
+  {
+    "id": "cloud_backup",
+    "label": "Cloud photo backup",
+    "aliases": [
+      "cloud backup",
+      "photo backup",
+      "icloud"
+    ],
+    "category": "digital",
+    "unit": "one evening backup",
+    "kg_co2e": 0.025,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Device electricity 0.01 kWh \u00d7 world grid 0.45829 kg/kWh (2025).",
+    "fact": "A backup uses a little device and server energy; the footprint is small next to buying new hardware."
+  },
+  {
+    "id": "crypto_browse",
+    "label": "Leave a crypto miner running",
+    "aliases": [
+      "crypto",
+      "mining"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.687,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Device electricity 1.5 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Assumes a 1.5 kW consumer mining load. Hardware varies widely.",
+    "fact": "Proof-of-work mining is an outlier digital load: hundreds of watts, sometimes more, for an hour."
+  },
+  {
+    "id": "ai_query",
+    "label": "A batch of AI image or chat queries",
+    "aliases": [
+      "chatgpt",
+      "ai",
+      "ai images",
+      "chatbot"
+    ],
+    "category": "digital",
+    "unit": "one short session",
+    "kg_co2e": 0.025,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Device electricity 0.01 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Device plus a small server allowance.",
+    "fact": "A short AI session is still being measured; treat this as a low-confidence estimate, not a product claim."
+  },
+  {
+    "id": "ebook",
+    "label": "Read an e-book",
+    "aliases": [
+      "ebook",
+      "kindle",
+      "e-reader"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.0009,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "Device electricity 0.002 kWh \u00d7 world grid 0.45829 kg/kWh (2025).",
+    "fact": "An e-reader sips power. The climate question is usually how many paper books it replaces."
+  },
+  {
+    "id": "print_pages",
+    "label": "Print 20 pages",
+    "aliases": [
+      "print",
+      "printing"
+    ],
+    "category": "digital",
+    "unit": "20 pages",
+    "kg_co2e": 0.063,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Device electricity 0.05 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Paper allowance uses a small share of a DESNZ paper factor.",
+    "fact": "Printing adds paper and a short burst of printer energy."
+  },
+  {
+    "id": "smart_speaker",
+    "label": "Smart speaker idle and queries",
+    "aliases": [
+      "smart speaker",
+      "alexa",
+      "google home"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.0034,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Device electricity 0.003 kWh \u00d7 world grid 0.45829 kg/kWh (2025).",
+    "fact": "A speaker's query is tiny; leaving it powered all day is the larger habit."
+  },
+  {
+    "id": "router_day",
+    "label": "Home router left on",
+    "aliases": [
+      "router",
+      "wifi"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.0046,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "Device electricity 0.01 kWh \u00d7 world grid 0.45829 kg/kWh (2025).",
+    "fact": "A router is small per hour and large only because it never sleeps."
+  },
+  {
+    "id": "offline_evening",
+    "label": "Offline evening, devices down",
+    "aliases": [
+      "offline",
+      "no screens",
+      "devices off"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.0,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "high",
+    "notes": "Device electricity 0.0 kWh \u00d7 world grid 0.45829 kg/kWh (2025). Defined zero for this prompt.",
+    "fact": "An hour with the devices off is the zero-carbon digital answer."
+  },
+  {
+    "id": "home_office_desnz",
+    "label": "UK home-office equipment hour",
+    "aliases": [
+      "home office hour",
+      "wfh computer"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.031,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 homeworking office equipment 0.03144 kg CO2e per hour. UK-specific.",
+    "fact": "The DESNZ homeworking equipment factor is a useful check on the device-by-device estimates."
+  },
+  {
+    "id": "two_screens",
+    "label": "Laptop plus second monitor",
+    "aliases": [
+      "second screen",
+      "dual monitor"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.051,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "medium",
+    "notes": "Device electricity 0.09 kWh \u00d7 world grid 0.45829 kg/kWh (2025).",
+    "fact": "A second screen adds a steady load on top of the laptop."
+  },
+  {
+    "id": "hotspot",
+    "label": "Phone hotspot and laptop",
+    "aliases": [
+      "hotspot",
+      "tether"
+    ],
+    "category": "digital",
+    "unit": "one hour",
+    "kg_co2e": 0.047,
+    "source": "ember_via_owid",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Device electricity 0.06 kWh \u00d7 world grid 0.45829 kg/kWh (2025).",
+    "fact": "Tethering adds radio power on top of the laptop."
+  },
+  {
+    "id": "hotel_uk",
+    "label": "UK hotel night",
+    "aliases": [
+      "hotel",
+      "hotel night",
+      "uk hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 10.4,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 UK hotel stay 10.4 kg CO2e per room night.",
+    "fact": "A hotel night bundles heating, laundry and building energy into one room."
+  },
+  {
+    "id": "hotel_france",
+    "label": "Hotel night in France",
+    "aliases": [
+      "france hotel",
+      "paris hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 6.7,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "high",
+    "notes": "DESNZ 2025 France hotel stay 6.7 kg CO2e per room night.",
+    "fact": "Hotel footprints vary a lot by country because grids and heating differ."
+  },
+  {
+    "id": "hotel_us",
+    "label": "Hotel night in the United States",
+    "aliases": [
+      "us hotel",
+      "american hotel"
+    ],
+    "category": "wildcard",
+    "unit": "one room night",
+    "kg_co2e": 16.1,
+    "source": "desnz_2025",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "medium",
+    "notes": "DESNZ 2025 hotel factor where the country row exists.",
+    "fact": "A US hotel night is often higher than a French one on these reporting factors."
+  },
+  {
+    "id": "camp",
+    "label": "Camping in a tent",
+    "aliases": [
+      "camp",
+      "camping",
+      "tent"
+    ],
+    "category": "wildcard",
+    "unit": "one night",
+    "kg_co2e": 0.4,
+    "source": "estimate_low_confidence",
+    "source_url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+    "confidence": "low",
+    "notes": "Estimate covering travel excluded; tent night only, with a small allowance for cooking fuel.",
+    "fact": "A tent night is usually far below a hotel night if you do not count the journey."
+  },
+  {
+    "id": "stay_home",
+    "label": "Stay at home",
+    "aliases": [
+      "stay home",
+      "home night",
+      "sleep at home"
+    ],
+    "category": "wildcard",
+    "unit": "one night",
+    "kg_co2e": 1.5,
+    "source": "estimate_low_confidence",
+    "source_url": "https://ourworldindata.org/grapher/carbon-intensity-electricity",
+    "confidence": "low",
+    "notes": "Rough household overnight energy for one person, not a full home inventory.",
+    "fact": "Staying home avoids a hotel, but the house still uses energy overnight."
+  },
+  {
+    "id": "us_passenger_car",
+    "label": "US passenger car",
+    "aliases": [
+      "us car",
+      "american car",
+      "sedan"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 1.86,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "high",
+    "notes": "US EPA GHG Emission Factors Hub 2025, Table 10, Passenger Car: 0.297 kg CO2 plus CH4 and N2O converted with AR5 GWPs, per vehicle-mile. Scaled from miles to a 10 km trip. CO2 is kg per vehicle-mile. CH4 and N2O are grams.",
+    "fact": "The EPA passenger-car factor is a US average, and it differs from the UK petrol-car figure used elsewhere in the game."
+  },
+  {
+    "id": "us_light_truck",
+    "label": "SUV or pickup truck",
+    "aliases": [
+      "suv",
+      "pickup",
+      "pickup truck",
+      "light truck",
+      "4x4"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 2.46,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "high",
+    "notes": "US EPA GHG Emission Factors Hub 2025, Table 10, Light-Duty Truck: 0.394 kg CO2 plus CH4 and N2O converted with AR5 GWPs, per vehicle-mile. Scaled from miles to a 10 km trip. Includes SUVs minivans and pickup trucks.",
+    "fact": "SUVs and pickups are scored with the EPA light-duty truck factor, which is higher than a passenger car."
+  },
+  {
+    "id": "us_motorcycle",
+    "label": "US motorcycle",
+    "aliases": [
+      "us motorcycle",
+      "harley"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 2.33,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "high",
+    "notes": "US EPA GHG Emission Factors Hub 2025, Table 10, Motorcycle: 0.368 kg CO2 plus CH4 and N2O converted with AR5 GWPs, per vehicle-mile. Scaled from miles to a 10 km trip. EPA motorcycle factor is higher than the UK DESNZ motorbike factor.",
+    "fact": "The EPA motorcycle factor is a US fleet average and is not the same as the UK motorbike figure."
+  },
+  {
+    "id": "us_bus",
+    "label": "US bus",
+    "aliases": [
+      "us bus",
+      "city bus",
+      "transit bus"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.414,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "high",
+    "notes": "US EPA GHG Emission Factors Hub 2025, Table 10, Bus: 0.066 kg CO2 plus CH4 and N2O converted with AR5 GWPs, per passenger-mile. Scaled from miles to a 10 km trip. Passenger-mile factor.",
+    "fact": "The EPA bus factor is per passenger-mile, so a fuller bus is already reflected in the average."
+  },
+  {
+    "id": "us_transit_rail",
+    "label": "US subway or tram",
+    "aliases": [
+      "us subway",
+      "us metro",
+      "transit rail"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.581,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "high",
+    "notes": "US EPA GHG Emission Factors Hub 2025, Table 10, Transit Rail: 0.093 kg CO2 plus CH4 and N2O converted with AR5 GWPs, per passenger-mile. Scaled from miles to a 10 km trip. Subway and tram.",
+    "fact": "US transit rail is a separate EPA factor from the London Underground figure."
+  },
+  {
+    "id": "us_intercity_rail",
+    "label": "US intercity rail",
+    "aliases": [
+      "amtrak",
+      "us train"
+    ],
+    "category": "transport",
+    "unit": "one 10 km trip",
+    "kg_co2e": 0.601,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "high",
+    "notes": "US EPA GHG Emission Factors Hub 2025, Table 10, Intercity Rail National Average: 0.096 kg CO2 plus CH4 and N2O converted with AR5 GWPs, per passenger-mile. Scaled from miles to a 10 km trip. US intercity rail national average.",
+    "fact": "US intercity rail is higher-carbon per kilometre than UK national rail on these published factors."
+  },
+  {
+    "id": "us_grid_hour_heat",
+    "label": "US grid electric heating",
+    "aliases": [
+      "us electric heat",
+      "american electric heating"
+    ],
+    "category": "home",
+    "unit": "one hour of space heating",
+    "kg_co2e": 0.879,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "medium",
+    "notes": "2.5 kWh of resistance heat \u00d7 EPA eGRID US average 0.35163 kg CO2e/kWh, converted from Table 6 with AR5 GWPs. The rest of the game uses the world grid.",
+    "fact": "The US average grid is lower-carbon than the world average used for most electricity answers, and higher than the UK grid."
+  },
+  {
+    "id": "epa_food_landfill",
+    "label": "US food waste to landfill",
+    "aliases": [
+      "us food landfill"
+    ],
+    "category": "waste",
+    "unit": "400 g of food waste",
+    "kg_co2e": 0.3,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "medium",
+    "notes": "US EPA Emission Factors Hub 2025, Table 9, Food Waste landfill: 0.68 metric tons CO2e per short ton, scaled to 0.4 kg. EPA waste factors are already CO2e. Landfill column. Avoided emissions are not included.",
+    "fact": "EPA's US food-waste landfill factor is a second published estimate beside the UK DESNZ figure."
+  },
+  {
+    "id": "epa_food_compost",
+    "label": "US compost food scraps",
+    "aliases": [
+      "us compost"
+    ],
+    "category": "waste",
+    "unit": "400 g of food waste",
+    "kg_co2e": 0.049,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "medium",
+    "notes": "US EPA Emission Factors Hub 2025, Table 9, Food Waste compost: 0.11 metric tons CO2e per short ton, scaled to 0.4 kg. Composted column. Avoided emissions are not included.",
+    "fact": "On the EPA factors, composting food waste is lower than sending it to landfill."
+  },
+  {
+    "id": "epa_msw_landfill",
+    "label": "US mixed rubbish to landfill",
+    "aliases": [
+      "us landfill",
+      "american landfill"
+    ],
+    "category": "waste",
+    "unit": "1 kg household residual waste",
+    "kg_co2e": 0.639,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "medium",
+    "notes": "US EPA Emission Factors Hub 2025, Table 9, Mixed MSW landfill: 0.58 metric tons CO2e per short ton, scaled to 1.0 kg. Landfill column. Avoided emissions are not included.",
+    "fact": "EPA mixed municipal waste to landfill is a US disposal factor, separate from the UK residual-waste factor."
+  },
+  {
+    "id": "epa_msw_burn",
+    "label": "US mixed rubbish to combustion",
+    "aliases": [
+      "us incinerator",
+      "waste to energy us"
+    ],
+    "category": "waste",
+    "unit": "1 kg household residual waste",
+    "kg_co2e": 0.474,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "medium",
+    "notes": "US EPA Emission Factors Hub 2025, Table 9, Mixed MSW combusted: 0.43 metric tons CO2e per short ton, scaled to 1.0 kg. Combusted column. Avoided emissions are not included.",
+    "fact": "EPA combustion factors exclude avoided electricity, so they are not a full credit for energy recovery."
+  },
+  {
+    "id": "epa_paper_recycle",
+    "label": "US recycle paper",
+    "aliases": [
+      "us paper recycling"
+    ],
+    "category": "waste",
+    "unit": "200 g paper",
+    "kg_co2e": 0.015,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "medium",
+    "notes": "US EPA Emission Factors Hub 2025, Table 9, Mixed Paper recycled: 0.07 metric tons CO2e per short ton, scaled to 0.2 kg. Recycled column. Avoided emissions are not included.",
+    "fact": "EPA recycling factors cover transport and sorting, not the avoided production of new paper."
+  },
+  {
+    "id": "epa_paper_landfill",
+    "label": "US paper to landfill",
+    "aliases": [
+      "us paper landfill"
+    ],
+    "category": "waste",
+    "unit": "200 g paper",
+    "kg_co2e": 0.196,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "medium",
+    "notes": "US EPA Emission Factors Hub 2025, Table 9, Mixed Paper landfill: 0.89 metric tons CO2e per short ton, scaled to 0.2 kg. Landfill column. Avoided emissions are not included.",
+    "fact": "Paper in a US landfill has a much higher EPA factor than paper sent for recycling."
+  },
+  {
+    "id": "epa_glass_recycle",
+    "label": "US recycle glass",
+    "aliases": [
+      "us glass recycling"
+    ],
+    "category": "waste",
+    "unit": "one glass bottle",
+    "kg_co2e": 0.022,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "medium",
+    "notes": "US EPA Emission Factors Hub 2025, Table 9, Glass recycled: 0.05 metric tons CO2e per short ton, scaled to 0.4 kg. Recycled column. Avoided emissions are not included.",
+    "fact": "EPA glass recycling is scored on collection and sorting."
+  },
+  {
+    "id": "epa_can_recycle",
+    "label": "US recycle a drink can",
+    "aliases": [
+      "us can recycling"
+    ],
+    "category": "waste",
+    "unit": "one aluminium can",
+    "kg_co2e": 0.001,
+    "source": "epa_2025",
+    "source_url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
+    "confidence": "medium",
+    "notes": "US EPA Emission Factors Hub 2025, Table 9, Aluminum Cans recycled: 0.06 metric tons CO2e per short ton, scaled to 0.015 kg. Recycled column. Avoided production is not included. Avoided emissions are not included.",
+    "fact": "EPA aluminium recycling here does not include the large saving from avoiding new aluminium."
+  }
+]

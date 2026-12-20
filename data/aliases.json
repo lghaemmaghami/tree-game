@@ -1,0 +1,1084 @@
+{
+  "apple": [
+    "apple",
+    "apples"
+  ],
+  "banana": [
+    "banana",
+    "bananas"
+  ],
+  "barley": [
+    "barley",
+    "pearl barley"
+  ],
+  "beef_herd": [
+    "beef",
+    "beef (beef herd)",
+    "beef burger patty",
+    "roast beef",
+    "steak"
+  ],
+  "beef_dairy": [
+    "beef (dairy herd)",
+    "beef mince",
+    "dairy beef"
+  ],
+  "beet_sugar": [
+    "beet sugar",
+    "sugar"
+  ],
+  "berries": [
+    "berries",
+    "berries and grapes",
+    "blueberries",
+    "grapes",
+    "strawberries"
+  ],
+  "brassicas": [
+    "brassicas",
+    "broccoli",
+    "cabbage",
+    "cabbage and broccoli",
+    "cauliflower",
+    "kale"
+  ],
+  "cane_sugar": [
+    "cane sugar"
+  ],
+  "cassava": [
+    "cassava",
+    "yuca"
+  ],
+  "cheese": [
+    "cheddar",
+    "cheese",
+    "mozzarella"
+  ],
+  "citrus": [
+    "citrus",
+    "citrus fruit",
+    "grapefruit",
+    "lemon",
+    "orange"
+  ],
+  "coffee": [
+    "coffee",
+    "espresso",
+    "latte coffee"
+  ],
+  "dark_chocolate": [
+    "chocolate",
+    "cocoa",
+    "dark chocolate"
+  ],
+  "eggs": [
+    "egg",
+    "eggs",
+    "omelette"
+  ],
+  "fish_farmed": [
+    "farmed fish",
+    "fish",
+    "salmon",
+    "trout"
+  ],
+  "groundnuts": [
+    "groundnuts",
+    "peanut butter",
+    "peanuts"
+  ],
+  "lamb": [
+    "lamb",
+    "lamb and mutton",
+    "lamb chop",
+    "mutton"
+  ],
+  "maize": [
+    "corn",
+    "maize",
+    "sweetcorn"
+  ],
+  "milk": [
+    "cow milk",
+    "cow's milk",
+    "dairy milk",
+    "milk",
+    "whole milk"
+  ],
+  "nuts": [
+    "almonds",
+    "cashews",
+    "nuts",
+    "walnuts"
+  ],
+  "oatmeal": [
+    "oatmeal",
+    "oats",
+    "porridge"
+  ],
+  "onions": [
+    "leek",
+    "leeks",
+    "onion",
+    "onions",
+    "onions and leeks"
+  ],
+  "other_fruit": [
+    "fruit",
+    "mango",
+    "other fruit",
+    "peach",
+    "pear"
+  ],
+  "pulses": [
+    "beans",
+    "chickpeas",
+    "lentils",
+    "pulses"
+  ],
+  "other_vegetables": [
+    "courgette",
+    "other vegetables",
+    "peppers",
+    "salad",
+    "vegetables",
+    "zucchini"
+  ],
+  "peas": [
+    "pea",
+    "peas"
+  ],
+  "pig_meat": [
+    "bacon",
+    "ham",
+    "pig",
+    "pig meat",
+    "pork",
+    "sausage"
+  ],
+  "potatoes": [
+    "chips",
+    "fries",
+    "potato",
+    "potatoes"
+  ],
+  "poultry": [
+    "chicken",
+    "chicken breast",
+    "poultry",
+    "turkey"
+  ],
+  "prawns": [
+    "farmed prawns",
+    "prawn",
+    "prawns",
+    "shrimp"
+  ],
+  "rice": [
+    "brown rice",
+    "rice",
+    "white rice"
+  ],
+  "root_veg": [
+    "beetroot",
+    "carrot",
+    "carrots",
+    "parsnip",
+    "root vegetables",
+    "roots"
+  ],
+  "soy_milk": [
+    "plant milk",
+    "soy milk",
+    "soya milk"
+  ],
+  "tofu": [
+    "bean curd",
+    "tofu"
+  ],
+  "tomatoes": [
+    "tomato",
+    "tomatoes"
+  ],
+  "wheat": [
+    "bread",
+    "pasta",
+    "rye",
+    "toast",
+    "wheat",
+    "wheat and rye"
+  ],
+  "wine": [
+    "red wine",
+    "white wine",
+    "wine"
+  ],
+  "beef_burger": [
+    "beef burger",
+    "beefburger",
+    "burger",
+    "hamburger"
+  ],
+  "chicken_sandwich": [
+    "chicken sandwich",
+    "chicken wrap"
+  ],
+  "veggie_bowl": [
+    "buddha bowl",
+    "grain bowl",
+    "salad bowl",
+    "vegetable and pulse bowl",
+    "veggie bowl"
+  ],
+  "cheese_toastie": [
+    "cheese sandwich",
+    "cheese toastie",
+    "grilled cheese",
+    "toastie"
+  ],
+  "fish_and_potatoes": [
+    "fish and chips style plate",
+    "fish dinner",
+    "fish with potatoes",
+    "salmon and potatoes"
+  ],
+  "lentil_soup": [
+    "bean soup",
+    "dal",
+    "dhal",
+    "lentil soup"
+  ],
+  "pork_stir_fry": [
+    "pork stir fry",
+    "stir fry"
+  ],
+  "omelette_plate": [
+    "egg breakfast",
+    "omelet",
+    "omelette",
+    "vegetable omelette"
+  ],
+  "yogurt_oats": [
+    "oats and milk",
+    "oats with milk",
+    "overnight oats",
+    "porridge with milk"
+  ],
+  "plant_porridge": [
+    "oats and plant milk",
+    "oats with soy milk",
+    "porridge with soy"
+  ],
+  "prawn_pasta": [
+    "prawn pasta",
+    "shrimp pasta"
+  ],
+  "lamb_dinner": [
+    "lamb dinner",
+    "roast lamb"
+  ],
+  "bus": [
+    "bus",
+    "local bus"
+  ],
+  "coach": [
+    "coach",
+    "intercity bus"
+  ],
+  "diesel_car": [
+    "diesel",
+    "diesel car"
+  ],
+  "petrol_car": [
+    "car",
+    "drive",
+    "driving",
+    "gasoline car",
+    "petrol car"
+  ],
+  "electric_car": [
+    "electric car",
+    "electric vehicle",
+    "ev"
+  ],
+  "hybrid_car": [
+    "hybrid",
+    "phev",
+    "plug-in hybrid"
+  ],
+  "motorbike": [
+    "motorbike",
+    "motorcycle",
+    "scooter"
+  ],
+  "national_rail": [
+    "national rail",
+    "rail",
+    "train"
+  ],
+  "underground": [
+    "metro",
+    "metro or underground",
+    "subway",
+    "tube",
+    "underground"
+  ],
+  "tram": [
+    "light rail",
+    "tram"
+  ],
+  "eurostar": [
+    "eurostar",
+    "high speed rail",
+    "international rail",
+    "international train"
+  ],
+  "ferry_foot": [
+    "ferry",
+    "ferry as foot passenger",
+    "foot ferry"
+  ],
+  "domestic_flight": [
+    "domestic flight",
+    "short flight"
+  ],
+  "short_haul_flight": [
+    "flight",
+    "flying",
+    "plane",
+    "short haul",
+    "short-haul flight"
+  ],
+  "long_haul_flight": [
+    "international flight",
+    "long haul",
+    "long-haul flight"
+  ],
+  "car_share_2": [
+    "car share",
+    "carpool",
+    "lift",
+    "petrol car with one passenger",
+    "shared car"
+  ],
+  "car_share_4": [
+    "car with four",
+    "full car",
+    "petrol car with four people",
+    "shared ride"
+  ],
+  "ev_share_2": [
+    "electric car with one passenger",
+    "electric carpool",
+    "shared ev"
+  ],
+  "taxi": [
+    "cab",
+    "ride hail",
+    "taxi",
+    "uber"
+  ],
+  "black_cab": [
+    "black cab",
+    "london taxi"
+  ],
+  "walk": [
+    "on foot",
+    "walk",
+    "walking"
+  ],
+  "cycle": [
+    "bicycle",
+    "bike",
+    "cycle",
+    "cycling"
+  ],
+  "ebike": [
+    "e-bike",
+    "ebike",
+    "electric bike"
+  ],
+  "helicopter": [
+    "heli",
+    "helicopter"
+  ],
+  "heat_gas": [
+    "central heating",
+    "gas",
+    "gas boiler",
+    "gas boiler heating",
+    "gas heating"
+  ],
+  "heat_oil": [
+    "oil boiler",
+    "oil boiler heating",
+    "oil heating"
+  ],
+  "heat_coal": [
+    "coal",
+    "coal fire",
+    "coal heating"
+  ],
+  "heat_lpg": [
+    "bottled gas",
+    "lpg",
+    "lpg heating",
+    "propane heater"
+  ],
+  "heat_electric": [
+    "electric heater",
+    "electric heating",
+    "electric resistance heating",
+    "plug-in heater"
+  ],
+  "heat_pump": [
+    "air source heat pump",
+    "ashp",
+    "heat pump"
+  ],
+  "heat_wood": [
+    "log burner",
+    "wood fire",
+    "wood stove"
+  ],
+  "heat_off": [
+    "blanket",
+    "extra layer",
+    "jumper",
+    "no heating",
+    "no heating, extra layer",
+    "sweater"
+  ],
+  "heat_homeworking_uk": [
+    "average heating",
+    "typical heating",
+    "uk average home heating hour"
+  ],
+  "led_bulb": [
+    "led",
+    "led bulb",
+    "led light"
+  ],
+  "incandescent": [
+    "filament bulb",
+    "incandescent",
+    "incandescent bulb",
+    "old bulb"
+  ],
+  "laptop_home": [
+    "laptop"
+  ],
+  "desktop_home": [
+    "desktop",
+    "desktop computer",
+    "pc"
+  ],
+  "tv_home": [
+    "television",
+    "tv"
+  ],
+  "games_console": [
+    "console",
+    "games console",
+    "gaming",
+    "playstation",
+    "xbox"
+  ],
+  "dishwasher_eco": [
+    "dishwasher",
+    "dishwasher eco cycle",
+    "eco dishwasher"
+  ],
+  "washing_30": [
+    "30 degree wash",
+    "cold wash",
+    "washing machine",
+    "washing machine at 30\u00b0c"
+  ],
+  "washing_60": [
+    "60 degree wash",
+    "hot wash",
+    "washing machine at 60\u00b0c"
+  ],
+  "tumble_dryer": [
+    "dryer",
+    "tumble dryer"
+  ],
+  "line_dry": [
+    "air dry",
+    "clothes horse",
+    "line dry",
+    "washing line"
+  ],
+  "kettle_boil": [
+    "boil the kettle",
+    "kettle",
+    "kettle, one full boil"
+  ],
+  "kettle_cup": [
+    "just enough water",
+    "kettle, one cup only",
+    "one cup"
+  ],
+  "shower_electric": [
+    "electric shower",
+    "electric shower, 8 minutes",
+    "shower"
+  ],
+  "shower_gas": [
+    "gas shower",
+    "gas-heated shower, 8 minutes",
+    "short shower"
+  ],
+  "bath": [
+    "bath",
+    "bathtub"
+  ],
+  "oven_hour": [
+    "bake",
+    "oven"
+  ],
+  "microwave": [
+    "microwave"
+  ],
+  "hob_induction": [
+    "induction",
+    "induction hob"
+  ],
+  "hob_gas": [
+    "gas cooker",
+    "gas hob"
+  ],
+  "fridge_day": [
+    "fridge",
+    "fridge freezer",
+    "fridge-freezer"
+  ],
+  "uk_grid_note": [
+    "uk electricity",
+    "uk grid",
+    "uk grid electricity, 1 kwh"
+  ],
+  "standby": [
+    "chargers left in",
+    "devices left on standby",
+    "standby"
+  ],
+  "office_hour_uk": [
+    "home office",
+    "home office equipment hour",
+    "working from home kit"
+  ],
+  "tshirt_new": [
+    "new cotton-blend t-shirt",
+    "new shirt",
+    "shirt",
+    "t-shirt",
+    "tshirt"
+  ],
+  "jeans_new": [
+    "denim",
+    "jeans",
+    "new jeans"
+  ],
+  "jumper_new": [
+    "jumper",
+    "new jumper",
+    "sweater"
+  ],
+  "coat_new": [
+    "coat",
+    "jacket",
+    "new coat"
+  ],
+  "shoes_new": [
+    "new shoes",
+    "shoes",
+    "sneakers",
+    "trainers"
+  ],
+  "tshirt_secondhand": [
+    "charity shop shirt",
+    "second hand shirt",
+    "second-hand t-shirt",
+    "thrift shirt",
+    "used t-shirt"
+  ],
+  "jeans_secondhand": [
+    "second hand jeans",
+    "second-hand jeans",
+    "thrift jeans",
+    "used jeans"
+  ],
+  "coat_secondhand": [
+    "second hand coat",
+    "second-hand coat",
+    "used coat"
+  ],
+  "repair_clothes": [
+    "fix clothes",
+    "mend",
+    "repair",
+    "repair what you already own",
+    "sew"
+  ],
+  "phone_new": [
+    "android",
+    "iphone",
+    "new phone",
+    "new smartphone",
+    "phone",
+    "smartphone"
+  ],
+  "laptop_new": [
+    "buy laptop",
+    "new laptop"
+  ],
+  "tablet_new": [
+    "ipad",
+    "new tablet",
+    "tablet"
+  ],
+  "headphones": [
+    "earbuds",
+    "headphones",
+    "new headphones"
+  ],
+  "tv_new": [
+    "buy tv",
+    "new television",
+    "new tv"
+  ],
+  "washing_machine_new": [
+    "buy washer",
+    "new washing machine"
+  ],
+  "fridge_new": [
+    "buy fridge",
+    "new fridge",
+    "new fridge-freezer"
+  ],
+  "phone_refurbished": [
+    "refurbished phone",
+    "second hand phone",
+    "used phone"
+  ],
+  "book_new": [
+    "book",
+    "new book",
+    "new paperback",
+    "paperback"
+  ],
+  "book_library": [
+    "borrow book",
+    "borrow from a library",
+    "library",
+    "library book"
+  ],
+  "book_secondhand": [
+    "second hand book",
+    "second-hand book",
+    "used book"
+  ],
+  "plastic_bottle": [
+    "bottled water",
+    "pet bottle",
+    "plastic bottle",
+    "single-use plastic bottle"
+  ],
+  "aluminium_can": [
+    "aluminium can",
+    "aluminium drink can",
+    "can",
+    "soda can"
+  ],
+  "aluminium_can_recycled": [
+    "drink from a recycled aluminium can",
+    "recycled can"
+  ],
+  "glass_bottle": [
+    "glass bottle",
+    "single-use glass bottle"
+  ],
+  "steel_can_food": [
+    "food can",
+    "steel can",
+    "steel food can",
+    "tin can"
+  ],
+  "cardboard_box": [
+    "cardboard box",
+    "delivery box",
+    "new cardboard delivery box",
+    "parcel box"
+  ],
+  "plastic_bag": [
+    "carrier bag",
+    "plastic bag",
+    "single-use plastic bag"
+  ],
+  "reusable_bag": [
+    "bag for life",
+    "reusable bag",
+    "reuse a bag you already own",
+    "tote"
+  ],
+  "battery_pack": [
+    "battery pack",
+    "new lithium-ion power bank",
+    "power bank"
+  ],
+  "nothing_new": [
+    "buy nothing",
+    "buy nothing new",
+    "no purchase",
+    "nothing",
+    "use what I have"
+  ],
+  "food_landfill": [
+    "bin food",
+    "food in bin",
+    "food waste to landfill",
+    "landfill food",
+    "throw away food"
+  ],
+  "food_compost": [
+    "compost",
+    "compost food",
+    "compost food scraps",
+    "food compost"
+  ],
+  "food_ad": [
+    "anaerobic digestion",
+    "council food waste",
+    "food caddy",
+    "food waste to anaerobic digestion"
+  ],
+  "food_burn": [
+    "energy from waste food",
+    "food waste to energy recovery",
+    "incinerate food"
+  ],
+  "food_eat": [
+    "eat leftovers",
+    "eat the leftovers",
+    "leftovers",
+    "save leftovers"
+  ],
+  "bin_landfill": [
+    "black bag",
+    "black bag to landfill",
+    "general waste landfill",
+    "landfill"
+  ],
+  "bin_burn": [
+    "black bag incineration",
+    "black bag to energy recovery",
+    "energy from waste",
+    "incinerator"
+  ],
+  "paper_recycle": [
+    "paper bin",
+    "paper recycling",
+    "recycle paper"
+  ],
+  "paper_landfill": [
+    "bin paper",
+    "landfill paper",
+    "paper in the landfill bin"
+  ],
+  "plastic_recycle": [
+    "plastic recycling",
+    "recycle plastic"
+  ],
+  "plastic_landfill": [
+    "bin plastic",
+    "landfill plastic",
+    "plastic in the landfill bin"
+  ],
+  "glass_recycle": [
+    "bottle bank",
+    "recycle glass"
+  ],
+  "glass_landfill": [
+    "bin glass",
+    "glass in the landfill bin",
+    "landfill glass"
+  ],
+  "can_recycle": [
+    "can recycling",
+    "recycle a drink can",
+    "recycle can"
+  ],
+  "can_landfill": [
+    "bin can",
+    "drink can in the landfill bin",
+    "landfill can"
+  ],
+  "clothes_reuse": [
+    "charity shop",
+    "donate clothes",
+    "pass clothes on",
+    "pass on clothes",
+    "reuse clothes"
+  ],
+  "clothes_landfill": [
+    "bin clothes",
+    "clothes in the landfill bin",
+    "throw away clothes"
+  ],
+  "weee_recycle": [
+    "e-waste recycling",
+    "recycle a small electrical",
+    "recycle electronics",
+    "recycle phone",
+    "weee"
+  ],
+  "weee_landfill": [
+    "bin electronics",
+    "small electrical in the bin",
+    "throw away phone"
+  ],
+  "garden_compost": [
+    "compost garden waste",
+    "compost leaves",
+    "garden compost"
+  ],
+  "garden_landfill": [
+    "bin garden waste",
+    "garden waste to landfill",
+    "landfill leaves"
+  ],
+  "litter": [
+    "drop litter",
+    "drop rubbish",
+    "litter"
+  ],
+  "phone_scroll": [
+    "instagram",
+    "phone",
+    "scroll",
+    "scrolling on a phone",
+    "social media",
+    "tiktok"
+  ],
+  "video_call_phone": [
+    "facetime",
+    "video call on a phone",
+    "video call phone"
+  ],
+  "laptop_browse": [
+    "browsing on a laptop",
+    "email",
+    "laptop",
+    "laptop browse",
+    "web"
+  ],
+  "video_call_laptop": [
+    "meet",
+    "teams",
+    "video call",
+    "video call on a laptop",
+    "zoom"
+  ],
+  "stream_hd_tv": [
+    "hd streaming on a tv",
+    "netflix",
+    "streaming",
+    "tv stream",
+    "youtube tv"
+  ],
+  "stream_4k": [
+    "4k",
+    "4k stream",
+    "4k streaming on a large tv",
+    "ultra hd"
+  ],
+  "stream_phone": [
+    "phone stream",
+    "streaming on a phone",
+    "youtube phone"
+  ],
+  "desktop_work": [
+    "desktop",
+    "desktop computer work",
+    "office pc"
+  ],
+  "gaming_pc": [
+    "gaming pc",
+    "pc gaming"
+  ],
+  "console_tv": [
+    "console gaming",
+    "console on a tv",
+    "playstation",
+    "xbox"
+  ],
+  "download_game": [
+    "download a large game",
+    "download game",
+    "game download"
+  ],
+  "cloud_backup": [
+    "cloud backup",
+    "cloud photo backup",
+    "icloud",
+    "photo backup"
+  ],
+  "crypto_browse": [
+    "crypto",
+    "leave a crypto miner running",
+    "mining"
+  ],
+  "ai_query": [
+    "a batch of ai image or chat queries",
+    "ai",
+    "ai images",
+    "chatbot",
+    "chatgpt"
+  ],
+  "ebook": [
+    "e-reader",
+    "ebook",
+    "kindle",
+    "read an e-book"
+  ],
+  "print_pages": [
+    "print",
+    "print 20 pages",
+    "printing"
+  ],
+  "smart_speaker": [
+    "alexa",
+    "google home",
+    "smart speaker",
+    "smart speaker idle and queries"
+  ],
+  "router_day": [
+    "home router left on",
+    "router",
+    "wifi"
+  ],
+  "offline_evening": [
+    "devices off",
+    "no screens",
+    "offline",
+    "offline evening, devices down"
+  ],
+  "home_office_desnz": [
+    "home office hour",
+    "uk home-office equipment hour",
+    "wfh computer"
+  ],
+  "two_screens": [
+    "dual monitor",
+    "laptop plus second monitor",
+    "second screen"
+  ],
+  "hotspot": [
+    "hotspot",
+    "phone hotspot and laptop",
+    "tether"
+  ],
+  "hotel_uk": [
+    "hotel",
+    "hotel night",
+    "uk hotel",
+    "uk hotel night"
+  ],
+  "hotel_france": [
+    "france hotel",
+    "hotel night in france",
+    "paris hotel"
+  ],
+  "hotel_us": [
+    "american hotel",
+    "hotel night in the united states",
+    "us hotel"
+  ],
+  "camp": [
+    "camp",
+    "camping",
+    "camping in a tent",
+    "tent"
+  ],
+  "stay_home": [
+    "home night",
+    "sleep at home",
+    "stay at home",
+    "stay home"
+  ],
+  "us_passenger_car": [
+    "american car",
+    "sedan",
+    "us car",
+    "us passenger car"
+  ],
+  "us_light_truck": [
+    "4x4",
+    "light truck",
+    "pickup",
+    "pickup truck",
+    "suv",
+    "suv or pickup truck"
+  ],
+  "us_motorcycle": [
+    "harley",
+    "us motorcycle"
+  ],
+  "us_bus": [
+    "city bus",
+    "transit bus",
+    "us bus"
+  ],
+  "us_transit_rail": [
+    "transit rail",
+    "us metro",
+    "us subway",
+    "us subway or tram"
+  ],
+  "us_intercity_rail": [
+    "amtrak",
+    "us intercity rail",
+    "us train"
+  ],
+  "us_grid_hour_heat": [
+    "american electric heating",
+    "us electric heat",
+    "us grid electric heating"
+  ],
+  "epa_food_landfill": [
+    "us food landfill",
+    "us food waste to landfill"
+  ],
+  "epa_food_compost": [
+    "us compost",
+    "us compost food scraps"
+  ],
+  "epa_msw_landfill": [
+    "american landfill",
+    "us landfill",
+    "us mixed rubbish to landfill"
+  ],
+  "epa_msw_burn": [
+    "us incinerator",
+    "us mixed rubbish to combustion",
+    "waste to energy us"
+  ],
+  "epa_paper_recycle": [
+    "us paper recycling",
+    "us recycle paper"
+  ],
+  "epa_paper_landfill": [
+    "us paper landfill",
+    "us paper to landfill"
+  ],
+  "epa_glass_recycle": [
+    "us glass recycling",
+    "us recycle glass"
+  ],
+  "epa_can_recycle": [
+    "us can recycling",
+    "us recycle a drink can"
+  ]
+}

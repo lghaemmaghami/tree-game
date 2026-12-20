@@ -1,0 +1,24 @@
+name: Nightly rarity check
+
+on:
+  schedule:
+    - cron: "15 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-priors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate static rarity priors
+        run: python3 scripts/validate.py
+      - name: Note on live counts
+        run: |
+          echo "v1 rarity comes from data/rarity_priors.json."
+          echo "A live counter is planned for v1.1 and is not enabled, so this job only checks the static priors."
