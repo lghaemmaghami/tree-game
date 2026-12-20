@@ -1,0 +1,423 @@
+{
+  "food_dinner_protein": {
+    "beef_herd": 0.16,
+    "beef_dairy": 0.02,
+    "lamb": 0.04,
+    "pig_meat": 0.12,
+    "poultry": 0.28,
+    "fish_farmed": 0.1,
+    "prawns": 0.03,
+    "tofu": 0.04,
+    "pulses": 0.06,
+    "eggs": 0.08,
+    "cheese": 0.07
+  },
+  "food_comfort": {
+    "beef_burger": 0.111111,
+    "cheese_toastie": 0.111111,
+    "chicken_sandwich": 0.111111,
+    "fish_and_potatoes": 0.111111,
+    "lentil_soup": 0.111111,
+    "pork_stir_fry": 0.111111,
+    "veggie_bowl": 0.111111,
+    "prawn_pasta": 0.111111,
+    "lamb_dinner": 0.111111
+  },
+  "food_breakfast": {
+    "oatmeal": 0.12,
+    "yogurt_oats": 0.16,
+    "plant_porridge": 0.07,
+    "eggs": 0.18,
+    "omelette_plate": 0.1,
+    "wheat": 0.24,
+    "banana": 0.08,
+    "berries": 0.05
+  },
+  "food_side": {
+    "potatoes": 0.22,
+    "rice": 0.2,
+    "wheat": 0.14,
+    "other_vegetables": 0.12,
+    "brassicas": 0.1,
+    "root_veg": 0.08,
+    "peas": 0.06,
+    "pulses": 0.04,
+    "maize": 0.04
+  },
+  "food_drink": {
+    "milk": 0.34,
+    "soy_milk": 0.14,
+    "wine": 0.22,
+    "coffee": 0.3
+  },
+  "food_snack": {
+    "dark_chocolate": 0.16,
+    "nuts": 0.12,
+    "groundnuts": 0.12,
+    "apple": 0.18,
+    "banana": 0.16,
+    "cheese": 0.12,
+    "wheat": 0.14
+  },
+  "food_lunch": {
+    "chicken_sandwich": 0.24,
+    "cheese_toastie": 0.16,
+    "veggie_bowl": 0.12,
+    "lentil_soup": 0.1,
+    "beef_burger": 0.14,
+    "prawn_pasta": 0.06,
+    "pork_stir_fry": 0.1,
+    "eggs": 0.08
+  },
+  "food_roast": {
+    "poultry": 0.36,
+    "beef_herd": 0.24,
+    "lamb": 0.1,
+    "pig_meat": 0.12,
+    "tofu": 0.04,
+    "pulses": 0.06,
+    "fish_farmed": 0.08
+  },
+  "transport_cross_town": {
+    "walk": 0.078431,
+    "cycle": 0.098039,
+    "ebike": 0.009804,
+    "bus": 0.137255,
+    "underground": 0.078431,
+    "tram": 0.009804,
+    "national_rail": 0.029412,
+    "petrol_car": 0.27451,
+    "diesel_car": 0.068627,
+    "electric_car": 0.058824,
+    "hybrid_car": 0.029412,
+    "motorbike": 0.019608,
+    "taxi": 0.039216,
+    "car_share_2": 0.04902,
+    "car_share_4": 0.019608
+  },
+  "transport_commute": {
+    "petrol_car": 0.32,
+    "bus": 0.16,
+    "national_rail": 0.12,
+    "cycle": 0.1,
+    "underground": 0.08,
+    "electric_car": 0.07,
+    "walk": 0.04,
+    "car_share_2": 0.05,
+    "motorbike": 0.02,
+    "ebike": 0.01,
+    "hybrid_car": 0.03
+  },
+  "transport_station": {
+    "bus": 0.28,
+    "cycle": 0.12,
+    "walk": 0.08,
+    "taxi": 0.14,
+    "petrol_car": 0.22,
+    "underground": 0.05,
+    "car_share_2": 0.08,
+    "ebike": 0.03
+  },
+  "transport_errand": {
+    "petrol_car": 0.34,
+    "cycle": 0.14,
+    "bus": 0.14,
+    "walk": 0.1,
+    "electric_car": 0.07,
+    "car_share_2": 0.08,
+    "taxi": 0.06,
+    "ebike": 0.03,
+    "diesel_car": 0.04
+  },
+  "transport_night": {
+    "taxi": 0.26,
+    "bus": 0.16,
+    "petrol_car": 0.24,
+    "underground": 0.12,
+    "walk": 0.05,
+    "cycle": 0.04,
+    "car_share_2": 0.1,
+    "black_cab": 0.03
+  },
+  "transport_intercity": {
+    "national_rail": 0.24,
+    "coach": 0.14,
+    "petrol_car": 0.3,
+    "domestic_flight": 0.04,
+    "short_haul_flight": 0.06,
+    "electric_car": 0.08,
+    "car_share_4": 0.1,
+    "eurostar": 0.03,
+    "helicopter": 0.01
+  },
+  "transport_school": {
+    "bus": 0.28,
+    "petrol_car": 0.26,
+    "walk": 0.16,
+    "cycle": 0.12,
+    "car_share_2": 0.08,
+    "car_share_4": 0.06,
+    "underground": 0.04
+  },
+  "transport_airport": {
+    "national_rail": 0.2,
+    "underground": 0.14,
+    "coach": 0.08,
+    "bus": 0.1,
+    "taxi": 0.24,
+    "petrol_car": 0.16,
+    "car_share_2": 0.08
+  },
+  "home_heat_hour": {
+    "heat_gas": 0.42,
+    "heat_oil": 0.08,
+    "heat_coal": 0.02,
+    "heat_lpg": 0.03,
+    "heat_electric": 0.14,
+    "heat_pump": 0.1,
+    "heat_wood": 0.05,
+    "heat_off": 0.1,
+    "heat_homeworking_uk": 0.06
+  },
+  "home_light": {
+    "led_bulb": 0.78,
+    "incandescent": 0.22
+  },
+  "home_laundry_wash": {
+    "washing_30": 0.55,
+    "washing_60": 0.45
+  },
+  "home_laundry_dry": {
+    "tumble_dryer": 0.52,
+    "line_dry": 0.48
+  },
+  "home_hot_drink": {
+    "kettle_boil": 0.62,
+    "kettle_cup": 0.28,
+    "microwave": 0.1
+  },
+  "home_wash_body": {
+    "shower_electric": 0.32,
+    "shower_gas": 0.48,
+    "bath": 0.2
+  },
+  "home_cook": {
+    "oven_hour": 0.28,
+    "microwave": 0.2,
+    "hob_induction": 0.22,
+    "hob_gas": 0.3
+  },
+  "home_evening_screen": {
+    "tv_home": 0.4,
+    "laptop_home": 0.24,
+    "desktop_home": 0.12,
+    "games_console": 0.14,
+    "standby": 0.1
+  },
+  "shop_top": {
+    "tshirt_new": 0.34,
+    "tshirt_secondhand": 0.16,
+    "jumper_new": 0.16,
+    "repair_clothes": 0.12,
+    "nothing_new": 0.22
+  },
+  "shop_trousers": {
+    "jeans_new": 0.4,
+    "jeans_secondhand": 0.22,
+    "repair_clothes": 0.14,
+    "nothing_new": 0.24
+  },
+  "shop_coat": {
+    "coat_new": 0.38,
+    "coat_secondhand": 0.22,
+    "repair_clothes": 0.12,
+    "nothing_new": 0.28
+  },
+  "shop_phone": {
+    "phone_new": 0.3,
+    "phone_refurbished": 0.2,
+    "repair_clothes": 0.16,
+    "nothing_new": 0.34
+  },
+  "shop_read": {
+    "book_new": 0.24,
+    "book_library": 0.22,
+    "book_secondhand": 0.18,
+    "ebook": 0.2,
+    "nothing_new": 0.16
+  },
+  "shop_drink_pack": {
+    "plastic_bottle": 0.34,
+    "aluminium_can": 0.28,
+    "aluminium_can_recycled": 0.12,
+    "glass_bottle": 0.16,
+    "reusable_bag": 0.1
+  },
+  "shop_bag": {
+    "plastic_bag": 0.34,
+    "reusable_bag": 0.52,
+    "cardboard_box": 0.14
+  },
+  "shop_upgrade": {
+    "headphones": 0.18,
+    "laptop_new": 0.12,
+    "tablet_new": 0.12,
+    "tv_new": 0.1,
+    "nothing_new": 0.36,
+    "battery_pack": 0.12
+  },
+  "waste_food": {
+    "food_landfill": 0.34,
+    "food_compost": 0.18,
+    "food_ad": 0.22,
+    "food_burn": 0.1,
+    "food_eat": 0.16
+  },
+  "waste_bag": {
+    "bin_landfill": 0.46,
+    "bin_burn": 0.54
+  },
+  "waste_paper": {
+    "paper_recycle": 0.72,
+    "paper_landfill": 0.28
+  },
+  "waste_plastic": {
+    "plastic_recycle": 0.64,
+    "plastic_landfill": 0.36
+  },
+  "waste_bottle": {
+    "glass_recycle": 0.74,
+    "glass_landfill": 0.26
+  },
+  "waste_can": {
+    "can_recycle": 0.76,
+    "can_landfill": 0.24
+  },
+  "waste_clothes": {
+    "clothes_reuse": 0.48,
+    "clothes_landfill": 0.3,
+    "repair_clothes": 0.22
+  },
+  "waste_gadget": {
+    "weee_recycle": 0.58,
+    "weee_landfill": 0.42
+  },
+  "digital_evening": {
+    "phone_scroll": 0.26,
+    "stream_hd_tv": 0.22,
+    "stream_phone": 0.1,
+    "laptop_browse": 0.14,
+    "gaming_pc": 0.05,
+    "console_tv": 0.08,
+    "offline_evening": 0.07,
+    "video_call_laptop": 0.08
+  },
+  "digital_watch": {
+    "stream_hd_tv": 0.4,
+    "stream_4k": 0.16,
+    "stream_phone": 0.22,
+    "laptop_browse": 0.14,
+    "offline_evening": 0.08
+  },
+  "digital_call": {
+    "video_call_laptop": 0.34,
+    "video_call_phone": 0.36,
+    "phone_scroll": 0.22,
+    "offline_evening": 0.08
+  },
+  "digital_work": {
+    "laptop_browse": 0.4,
+    "desktop_work": 0.18,
+    "two_screens": 0.2,
+    "home_office_desnz": 0.14,
+    "hotspot": 0.08
+  },
+  "digital_play": {
+    "gaming_pc": 0.18,
+    "console_tv": 0.28,
+    "phone_scroll": 0.26,
+    "offline_evening": 0.12,
+    "laptop_browse": 0.16
+  },
+  "digital_read": {
+    "ebook": 0.2,
+    "phone_scroll": 0.28,
+    "laptop_browse": 0.18,
+    "print_pages": 0.1,
+    "offline_evening": 0.24
+  },
+  "digital_background": {
+    "router_day": 0.46,
+    "smart_speaker": 0.22,
+    "cloud_backup": 0.16,
+    "crypto_browse": 0.04,
+    "offline_evening": 0.12
+  },
+  "digital_download": {
+    "download_game": 0.14,
+    "cloud_backup": 0.16,
+    "ai_query": 0.16,
+    "stream_hd_tv": 0.3,
+    "laptop_browse": 0.24
+  },
+  "wild_night": {
+    "stay_home": 0.62,
+    "hotel_uk": 0.16,
+    "hotel_france": 0.08,
+    "hotel_us": 0.06,
+    "camp": 0.08
+  },
+  "wild_treat": {
+    "dark_chocolate": 0.24,
+    "wine": 0.16,
+    "cheese": 0.14,
+    "berries": 0.12,
+    "apple": 0.16,
+    "coffee": 0.18
+  },
+  "wild_extra_trip": {
+    "cycle": 0.16,
+    "bus": 0.22,
+    "petrol_car": 0.3,
+    "walk": 0.12,
+    "taxi": 0.1,
+    "electric_car": 0.08,
+    "helicopter": 0.02
+  },
+  "wild_heat_or_layer": {
+    "heat_gas": 0.4,
+    "heat_pump": 0.12,
+    "heat_electric": 0.14,
+    "heat_off": 0.24,
+    "jumper_new": 0.1
+  },
+  "wild_parcel": {
+    "cardboard_box": 0.28,
+    "tshirt_new": 0.22,
+    "book_new": 0.2,
+    "phone_new": 0.14,
+    "shoes_new": 0.16
+  },
+  "wild_leftover": {
+    "food_eat": 0.4,
+    "food_compost": 0.16,
+    "food_landfill": 0.24,
+    "food_ad": 0.2
+  },
+  "wild_screen_off": {
+    "tv_home": 0.16,
+    "router_day": 0.24,
+    "standby": 0.18,
+    "games_console": 0.08,
+    "offline_evening": 0.12,
+    "fridge_day": 0.22
+  },
+  "wild_gift": {
+    "book_new": 0.2,
+    "dark_chocolate": 0.24,
+    "headphones": 0.14,
+    "tshirt_new": 0.16,
+    "book_secondhand": 0.14,
+    "nothing_new": 0.12
+  }
+}

@@ -1,0 +1,44 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createMatcher } from "../src/match.js";
+import { isRejectedInput } from "../src/profanity.js";
+import { buildShareText } from "../src/share.js";
+
+const items = JSON.parse(readFileSync(new URL("../data/items.json", import.meta.url)));
+const aliases = JSON.parse(readFileSync(new URL("../data/aliases.json", import.meta.url)));
+const prompts = JSON.parse(readFileSync(new URL("../data/prompts.json", import.meta.url)));
+const matcher = createMatcher(items, aliases);
+
+test("aliases resolve to the intended item inside a prompt", () => {
+  const prompt = prompts.find((entry) => entry.id === "food_dinner_protein");
+  assert.equal(matcher.search("steak", prompt.accepted_items)?.id, "beef_herd");
+  assert.equal(matcher.search("chicken", prompt.accepted_items)?.id, "poultry");
+  assert.equal(matcher.search("lentils", prompt.accepted_items)?.id, "pulses");
+});
+
+test("unknown answers do not match", () => {
+  const prompt = prompts.find((entry) => entry.id === "transport_cross_town");
+  assert.equal(matcher.search("teleporter", prompt.accepted_items), null);
+});
+
+test("profanity and gibberish are rejected before scoring", () => {
+  assert.equal(isRejectedInput("shit"), true);
+  assert.equal(isRejectedInput("aaaa"), true);
+  assert.equal(isRejectedInput("chicken"), false);
+});
+
+test("share text hides the player's answers", () => {
+  const text = buildShareText({
+    diveNumber: 1,
+    tierName: "Sapling",
+    score: 220,
+    kg: 7.8,
+    answers: Array.from({ length: 7 }, (_, index) => ({ points: index * 15, matched: true, label: "secret steak" })),
+    siteUrl: "https://example.test/dive",
+  });
+  assert.match(text, /Footprint Dive #1/);
+  assert.match(text, /Budget: 7.8 \/ 10 kg/);
+  assert.doesNotMatch(text, /secret steak/);
+  assert.match(text, /Food/);
+});

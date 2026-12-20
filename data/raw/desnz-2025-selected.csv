@@ -1,0 +1,172 @@
+scope,level1,level2,level3,level4,column_text,uom,kg_co2e,factor_id
+Scope 1,Fuels,Gaseous fuels,LPG,,,kWh (Net CV),0.23032,1_100_1003_7_1
+Scope 1,Fuels,Gaseous fuels,Natural gas,,,kWh (Net CV),0.2027,1_100_1004_7_1
+Scope 1,Fuels,Liquid fuels,Burning oil,,,kWh (Net CV),0.25975,1_101_1010_7_1
+Scope 1,Fuels,Solid fuels,Coal (domestic),,,kWh (Net CV),0.36549,1_102_1027_7_1
+Scope 1,Passenger vehicles,Cars (by size),Average car,,Diesel,km,0.17304,4_301_3069_4_1
+Scope 1,Passenger vehicles,Cars (by size),Average car,,Petrol,km,0.16272,4_301_3070_4_1
+Scope 1,Passenger vehicles,Cars (by size),Average car,,Hybrid,km,0.12825,4_301_3071_4_1
+Scope 1,Passenger vehicles,Cars (by size),Average car,,Unknown,km,0.16725,4_301_3074_4_1
+Scope 1,Passenger vehicles,Cars (by size),Average car,,Plug-in Hybrid Electric Vehicle,km,0.09167,4_301_3075_4_1
+Scope 1,Passenger vehicles,Cars (by size),Average car,,Battery Electric Vehicle,km,0,4_301_3076_4_1
+Scope 2,UK electricity,Electricity generated,Electricity: UK,kWh,,kWh,0.177,7_400_4000_5_1
+Scope 3,Transmission and distribution,T&D- UK electricity,Electricity: UK,kWh,,kWh,0.01853,13_402_4000_5_1
+Scope 3,Transmission and distribution,Distribution - district heat & steam,5% loss,kWh,,kWh,0.00945,13_403_4004_5_1
+Scope 3,WTT- UK electricity,WTT- UK electricity (generation),Electricity: UK,kWh,,kWh,0.0459,15_917_4000_5_1
+Scope 3,WTT- UK electricity,WTT- UK electricity (T&D),Electricity: UK,kWh,,kWh,0.00397,15_918_4000_5_1
+Scope 3,Water supply,Water supply,Water supply,,,cubic metres,0.1913,17_404_4005_1_1
+Scope 3,Water supply,Water supply,Water supply,,,million litres,191.30156,17_404_4005_10_1
+Scope 3,Water treatment,Water treatment,Water treatment,,,cubic metres,0.17088,18_405_4006_1_1
+Scope 3,Water treatment,Water treatment,Water treatment,,,million litres,170.87549,18_405_4006_10_1
+Scope 3,Material use,Other,Glass,,Primary material production,tonnes,1402.76667,19_501_5056_15_1
+Scope 3,Material use,Other,Glass,,Closed-loop source,tonnes,823.18954,19_501_5059_15_1
+Scope 3,Material use,Other,Clothing,,Primary material production,tonnes,22310,19_501_5060_15_1
+Scope 3,Material use,Other,Clothing,,Re-used,tonnes,152.25,19_501_5061_15_1
+Scope 3,Material use,Other,Food and drink,,Primary material production,tonnes,3701.40359,19_501_5064_15_1
+Scope 3,Material use,Electrical items,Electrical items - fridges and freezers,,Primary material production,tonnes,4363.33333,19_503_5076_15_1
+Scope 3,Material use,Electrical items,Electrical items - large,,Primary material production,tonnes,3267,19_503_5080_15_1
+Scope 3,Material use,Electrical items,Electrical items - IT,,Primary material production,tonnes,24865.47556,19_503_5084_15_1
+Scope 3,Material use,Electrical items,Electrical items - small,,Primary material production,tonnes,5647.94563,19_503_5088_15_1
+Scope 3,Material use,Electrical items,Batteries - Alkaline,,Primary material production,tonnes,4633.47826,19_503_5092_15_1
+Scope 3,Material use,Electrical items,Batteries - Li ion,,Primary material production,tonnes,6308,19_503_5096_15_1
+Scope 3,Material use,Electrical items,Batteries - NiMh,,Primary material production,tonnes,28380,19_503_5100_15_1
+Scope 3,Material use,Metal,Metal: aluminium cans and foil (excl. forming),,Primary material production,tonnes,9115.90131,19_504_5104_15_1
+Scope 3,Material use,Metal,Metal: aluminium cans and foil (excl. forming),,Closed-loop source,tonnes,995.0779,19_504_5107_15_1
+Scope 3,Material use,Metal,Metal: mixed cans,,Primary material production,tonnes,5114.62131,19_504_5108_15_1
+Scope 3,Material use,Metal,Metal: mixed cans,,Closed-loop source,tonnes,1525.52488,19_504_5111_15_1
+Scope 3,Material use,Metal,Metal: scrap metal,,Primary material production,tonnes,3473.11953,19_504_5112_15_1
+Scope 3,Material use,Metal,Metal: scrap metal,,Closed-loop source,tonnes,1706.42359,19_504_5115_15_1
+Scope 3,Material use,Metal,Metal: steel cans,,Primary material production,tonnes,2863.90131,19_504_5116_15_1
+Scope 3,Material use,Metal,Metal: steel cans,,Closed-loop source,tonnes,1823.90131,19_504_5119_15_1
+Scope 3,Material use,Plastic,Plastics: average plastics,,Primary material production,tonnes,3172.49932,19_505_5120_15_1
+Scope 3,Material use,Plastic,Plastics: average plastics,,Closed-loop source,tonnes,1575.39106,19_505_5123_15_1
+Scope 3,Material use,Plastic,Plastics: average plastic film,,Primary material production,tonnes,2916.50513,19_505_5124_15_1
+Scope 3,Material use,Plastic,Plastics: average plastic film,,Closed-loop source,tonnes,1103.56537,19_505_5127_15_1
+Scope 3,Material use,Plastic,Plastics: average plastic rigid,,Primary material production,tonnes,3354.28062,19_505_5128_15_1
+Scope 3,Material use,Plastic,Plastics: average plastic rigid,,Closed-loop source,tonnes,1915.72549,19_505_5131_15_1
+Scope 3,Material use,Plastic,Plastics: HDPE (incl. forming),,Primary material production,tonnes,3095.15524,19_505_5132_15_1
+Scope 3,Material use,Plastic,Plastics: HDPE (incl. forming),,Closed-loop source,tonnes,1770.79099,19_505_5135_15_1
+Scope 3,Material use,Plastic,Plastics: LDPE and LLDPE (incl. forming),,Primary material production,tonnes,2965.0779,19_505_5136_15_1
+Scope 3,Material use,Plastic,Plastics: LDPE and LLDPE (incl. forming),,Closed-loop source,tonnes,1097.90131,19_505_5139_15_1
+Scope 3,Material use,Plastic,Plastics: PET (incl. forming),,Primary material production,tonnes,3863.90131,19_505_5140_15_1
+Scope 3,Material use,Plastic,Plastics: PET (incl. forming),,Closed-loop source,tonnes,2213.90131,19_505_5143_15_1
+Scope 3,Material use,Plastic,Plastics: PP (incl. forming),,Primary material production,tonnes,2577.57172,19_505_5144_15_1
+Scope 3,Material use,Plastic,Plastics: PP (incl. forming),,Closed-loop source,tonnes,1312.57172,19_505_5147_15_1
+Scope 3,Material use,Plastic,Plastics: PS (incl. forming),,Primary material production,tonnes,4376.80391,19_505_5148_15_1
+Scope 3,Material use,Plastic,Plastics: PS (incl. forming),,Closed-loop source,tonnes,2669.76255,19_505_5151_15_1
+Scope 3,Material use,Plastic,Plastics: PVC (incl. forming),,Primary material production,tonnes,2944.75615,19_505_5152_15_1
+Scope 3,Material use,Plastic,Plastics: PVC (incl. forming),,Closed-loop source,tonnes,1847.82267,19_505_5155_15_1
+Scope 3,Material use,Paper,Paper and board: board,,Primary material production,tonnes,1199.72542,19_506_5156_15_1
+Scope 3,Material use,Paper,Paper and board: board,,Closed-loop source,tonnes,1098.11442,19_506_5159_15_1
+Scope 3,Material use,Paper,Paper and board: mixed,,Primary material production,tonnes,1288.50358,19_506_5160_15_1
+Scope 3,Material use,Paper,Paper and board: mixed,,Closed-loop source,tonnes,1068.77475,19_506_5163_15_1
+Scope 3,Material use,Paper,Paper and board: paper,,Primary material production,tonnes,1345.0779,19_506_5164_15_1
+Scope 3,Material use,Paper,Paper and board: paper,,Closed-loop source,tonnes,1050.0779,19_506_5167_15_1
+Scope 3,Waste disposal,Other,Books,,Closed-loop,tonnes,4.68568,20_501_5261_15_1
+Scope 3,Waste disposal,Other,Books,,Incineration with Energy Recovery,tonnes,4.68568,20_501_5262_15_1
+Scope 3,Waste disposal,Other,Books,,Composting,tonnes,8.98311,20_501_5263_15_1
+Scope 3,Waste disposal,Other,Books,,Landfill,tonnes,1164.4894,20_501_5264_15_1
+Scope 3,Waste disposal,Other,Glass,,Open-loop,tonnes,4.68568,20_501_5267_15_1
+Scope 3,Waste disposal,Other,Glass,,Closed-loop,tonnes,4.68568,20_501_5268_15_1
+Scope 3,Waste disposal,Other,Glass,,Incineration with Energy Recovery,tonnes,4.68568,20_501_5269_15_1
+Scope 3,Waste disposal,Other,Glass,,Landfill,tonnes,8.98311,20_501_5271_15_1
+Scope 3,Waste disposal,Other,Clothing,,Closed-loop,tonnes,4.68568,20_501_5275_15_1
+Scope 3,Waste disposal,Other,Clothing,,Incineration with Energy Recovery,tonnes,4.68568,20_501_5276_15_1
+Scope 3,Waste disposal,Other,Clothing,,Landfill,tonnes,496.78228,20_501_5278_15_1
+Scope 3,Waste disposal,Refuse,Household residual waste,,Incineration with Energy Recovery,tonnes,4.68568,20_507_5283_15_1
+Scope 3,Waste disposal,Refuse,Household residual waste,,Landfill,tonnes,497.24244,20_507_5285_15_1
+Scope 3,Waste disposal,Refuse,Organic: food and drink waste,,Incineration with Energy Recovery,tonnes,4.68568,20_507_5290_15_1
+Scope 3,Waste disposal,Refuse,Organic: food and drink waste,,Composting,tonnes,8.98311,20_507_5291_15_1
+Scope 3,Waste disposal,Refuse,Organic: food and drink waste,,Landfill,tonnes,700.30886,20_507_5292_15_1
+Scope 3,Waste disposal,Refuse,Organic: food and drink waste,,Anaerobic digestion,tonnes,8.98311,20_507_5293_15_1
+Scope 3,Waste disposal,Refuse,Organic: garden waste,,Incineration with Energy Recovery,tonnes,4.68568,20_507_5297_15_1
+Scope 3,Waste disposal,Refuse,Organic: garden waste,,Composting,tonnes,8.98311,20_507_5298_15_1
+Scope 3,Waste disposal,Refuse,Organic: garden waste,,Landfill,tonnes,646.70557,20_507_5299_15_1
+Scope 3,Waste disposal,Refuse,Organic: garden waste,,Anaerobic digestion,tonnes,8.98311,20_507_5300_15_1
+Scope 3,Waste disposal,Electrical items,WEEE - mixed,,Open-loop,tonnes,4.68568,20_503_5330_15_1
+Scope 3,Waste disposal,Electrical items,WEEE - mixed,,Incineration with Energy Recovery,tonnes,4.68568,20_503_5332_15_1
+Scope 3,Waste disposal,Electrical items,WEEE - mixed,,Landfill,tonnes,8.98311,20_503_5334_15_1
+Scope 3,Waste disposal,Electrical items,WEEE - small,,Open-loop,tonnes,4.68568,20_503_5337_15_1
+Scope 3,Waste disposal,Electrical items,WEEE - small,,Incineration with Energy Recovery,tonnes,4.68568,20_503_5339_15_1
+Scope 3,Waste disposal,Electrical items,WEEE - small,,Landfill,tonnes,8.98311,20_503_5341_15_1
+Scope 3,Waste disposal,Metal,Metal: aluminium cans and foil (excl. forming),,Open-loop,tonnes,4.68568,20_504_5351_15_1
+Scope 3,Waste disposal,Metal,Metal: aluminium cans and foil (excl. forming),,Closed-loop,tonnes,4.68568,20_504_5352_15_1
+Scope 3,Waste disposal,Metal,Metal: aluminium cans and foil (excl. forming),,Incineration with Energy Recovery,tonnes,4.68568,20_504_5353_15_1
+Scope 3,Waste disposal,Metal,Metal: aluminium cans and foil (excl. forming),,Landfill,tonnes,8.98311,20_504_5355_15_1
+Scope 3,Waste disposal,Metal,Metal: steel cans,,Open-loop,tonnes,4.68568,20_504_5372_15_1
+Scope 3,Waste disposal,Metal,Metal: steel cans,,Closed-loop,tonnes,4.68568,20_504_5373_15_1
+Scope 3,Waste disposal,Metal,Metal: steel cans,,Incineration with Energy Recovery,tonnes,4.68568,20_504_5374_15_1
+Scope 3,Waste disposal,Metal,Metal: steel cans,,Landfill,tonnes,8.98311,20_504_5376_15_1
+Scope 3,Waste disposal,Plastic,Plastics: average plastics,,Open-loop,tonnes,4.68568,20_505_5379_15_1
+Scope 3,Waste disposal,Plastic,Plastics: average plastics,,Closed-loop,tonnes,4.68568,20_505_5380_15_1
+Scope 3,Waste disposal,Plastic,Plastics: average plastics,,Incineration with Energy Recovery,tonnes,4.68568,20_505_5381_15_1
+Scope 3,Waste disposal,Plastic,Plastics: average plastics,,Landfill,tonnes,8.98311,20_505_5383_15_1
+Scope 3,Waste disposal,Paper,Paper and board: board,,Closed-loop,tonnes,4.68568,20_506_5443_15_1
+Scope 3,Waste disposal,Paper,Paper and board: board,,Incineration with Energy Recovery,tonnes,4.68568,20_506_5444_15_1
+Scope 3,Waste disposal,Paper,Paper and board: board,,Composting,tonnes,8.98311,20_506_5445_15_1
+Scope 3,Waste disposal,Paper,Paper and board: board,,Landfill,tonnes,1164.4894,20_506_5446_15_1
+Scope 3,Waste disposal,Paper,Paper and board: paper,,Closed-loop,tonnes,4.68568,20_506_5457_15_1
+Scope 3,Waste disposal,Paper,Paper and board: paper,,Incineration with Energy Recovery,tonnes,4.68568,20_506_5458_15_1
+Scope 3,Waste disposal,Paper,Paper and board: paper,,Composting,tonnes,8.98311,20_506_5459_15_1
+Scope 3,Waste disposal,Paper,Paper and board: paper,,Landfill,tonnes,1164.4894,20_506_5460_15_1
+Scope 3,Business travel- sea,Ferry,Foot passenger,,,passenger.km,0.01871,23_318_3188_11_1
+Scope 3,Business travel- sea,Ferry,Car passenger,,,passenger.km,0.12933,23_318_3189_11_1
+Scope 3,Business travel- sea,Ferry,Average (all passenger),,,passenger.km,0.1127,23_318_3190_11_1
+Scope 3,Business travel- land,Motorbike,Small,,,km,0.08319,25_302_3077_4_1
+Scope 3,Business travel- land,Motorbike,Medium,,,km,0.10108,25_302_3078_4_1
+Scope 3,Business travel- land,Motorbike,Large,,,km,0.13252,25_302_3079_4_1
+Scope 3,Business travel- land,Motorbike,Average,,,km,0.11367,25_302_3080_4_1
+Scope 3,Business travel- land,Taxis,Regular taxi,,,passenger.km,0.14861,25_313_3141_11_1
+Scope 3,Business travel- land,Taxis,Regular taxi,,,km,0.20806,25_313_3141_4_1
+Scope 3,Business travel- land,Taxis,Black cab,,,passenger.km,0.20402,25_313_3142_11_1
+Scope 3,Business travel- land,Taxis,Black cab,,,km,0.30604,25_313_3142_4_1
+Scope 3,Business travel- land,Bus,Local bus (not London),,,passenger.km,0.12525,25_314_3143_11_1
+Scope 3,Business travel- land,Bus,Local London bus,,,passenger.km,0.06875,25_314_3144_11_1
+Scope 3,Business travel- land,Bus,Average local bus,,,passenger.km,0.10385,25_314_3145_11_1
+Scope 3,Business travel- land,Bus,Coach,,,passenger.km,0.02776,25_314_3146_11_1
+Scope 3,Business travel- land,Rail,National rail,,,passenger.km,0.03546,25_315_3147_11_1
+Scope 3,Business travel- land,Rail,International rail,,,passenger.km,0.00446,25_315_3148_11_1
+Scope 3,Business travel- land,Rail,Light rail and tram,,,passenger.km,0.0286,25_315_3149_11_1
+Scope 3,Business travel- land,Rail,London Underground,,,passenger.km,0.0278,25_315_3150_11_1
+Scope 3,Hotel stay,Hotel stay,UK,,,Room per night,10.4,29_600_4000_13_1
+Scope 3,Hotel stay,Hotel stay,UK (London),,,Room per night,11.5,29_600_4001_13_1
+Scope 3,Hotel stay,Hotel stay,Australia,,,Room per night,35,29_600_4003_13_1
+Scope 3,Hotel stay,Hotel stay,Belgium,,,Room per night,12.2,29_600_4005_13_1
+Scope 3,Hotel stay,Hotel stay,Brazil,,,Room per night,8.7,29_600_4006_13_1
+Scope 3,Hotel stay,Hotel stay,Canada,,,Room per night,7.4,29_600_4007_13_1
+Scope 3,Hotel stay,Hotel stay,Chile,,,Room per night,27.6,29_600_4008_13_1
+Scope 3,Hotel stay,Hotel stay,China,,,Room per night,53.5,29_600_4009_13_1
+Scope 3,Hotel stay,Hotel stay,Colombia,,,Room per night,14.7,29_600_4010_13_1
+Scope 3,Hotel stay,Hotel stay,Costa Rica,,,Room per night,4.7,29_600_4011_13_1
+Scope 3,Hotel stay,Hotel stay,Egypt,,,Room per night,44.2,29_600_4013_13_1
+Scope 3,Hotel stay,Hotel stay,France,,,Room per night,6.7,29_600_4016_13_1
+Scope 3,Hotel stay,Hotel stay,Germany,,,Room per night,13.2,29_600_4017_13_1
+Scope 3,Hotel stay,Hotel stay,"Hong Kong, China",,,Room per night,51.5,29_600_4019_13_1
+Scope 3,Hotel stay,Hotel stay,India,,,Room per night,58.9,29_600_4020_13_1
+Scope 3,Hotel stay,Hotel stay,Indonesia,,,Room per night,62.7,29_600_4021_13_1
+Scope 3,Hotel stay,Hotel stay,Italy,,,Room per night,14.3,29_600_4024_13_1
+Scope 3,Hotel stay,Hotel stay,Japan,,,Room per night,39,29_600_4025_13_1
+Scope 3,Hotel stay,Hotel stay,Jordan,,,Room per night,68.9,29_600_4026_13_1
+Scope 3,Hotel stay,Hotel stay,Korea,,,Room per night,55.8,29_600_4028_13_1
+Scope 3,Hotel stay,Hotel stay,Malaysia,,,Room per night,61.5,29_600_4030_13_1
+Scope 3,Hotel stay,Hotel stay,Maldives,,,Room per night,152.2,29_600_4031_13_1
+Scope 3,Hotel stay,Hotel stay,Mexico,,,Room per night,19.3,29_600_4032_13_1
+Scope 3,Hotel stay,Hotel stay,Netherlands,,,Room per night,14.8,29_600_4033_13_1
+Scope 3,Hotel stay,Hotel stay,Oman,,,Room per night,90.3,29_600_4035_13_1
+Scope 3,Hotel stay,Hotel stay,Philippines,,,Room per night,54.3,29_600_4038_13_1
+Scope 3,Hotel stay,Hotel stay,Portugal,,,Room per night,19,29_600_4040_13_1
+Scope 3,Hotel stay,Hotel stay,Qatar,,,Room per night,86.2,29_600_4041_13_1
+Scope 3,Hotel stay,Hotel stay,Russian Federation,,,Room per night,24.2,29_600_4043_13_1
+Scope 3,Hotel stay,Hotel stay,Saudi Arabia,,,Room per night,106.4,29_600_4044_13_1
+Scope 3,Hotel stay,Hotel stay,Singapore,,,Room per night,24.5,29_600_4045_13_1
+Scope 3,Hotel stay,Hotel stay,South Africa,,,Room per night,51.4,29_600_4046_13_1
+Scope 3,Hotel stay,Hotel stay,Spain,,,Room per night,7,29_600_4047_13_1
+Scope 3,Hotel stay,Hotel stay,Switzerland,,,Room per night,6.6,29_600_4048_13_1
+Scope 3,Hotel stay,Hotel stay,Thailand,,,Room per night,43.4,29_600_4050_13_1
+Scope 3,Hotel stay,Hotel stay,Turkey,,,Room per night,32.1,29_600_4051_13_1
+Scope 3,Hotel stay,Hotel stay,United Arab Emirates,,,Room per night,63.8,29_600_4052_13_1
+Scope 3,Hotel stay,Hotel stay,United States,,,Room per night,16.1,29_600_4053_13_1
+Scope 3,Hotel stay,Hotel stay,Vietnam,,,Room per night,38.5,29_600_4054_13_1
+Scope 3,Homeworking,Office Equipment,,,,per FTE Working Hour,0.03144,32_601_9999_12_1
+Scope 3,Homeworking,Heating,,,,per FTE Working Hour,0.30234,32_602_9999_12_1
+Scope 3,Homeworking,Homeworking (office equipment + heating),,,,per FTE Working Hour,0.33378,32_603_9999_12_1

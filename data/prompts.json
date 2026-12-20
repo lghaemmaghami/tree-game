@@ -1,0 +1,815 @@
+[
+  {
+    "id": "food_dinner_protein",
+    "category": "food",
+    "text": "What is the main protein on your dinner plate?",
+    "unit": "one dinner portion",
+    "kg_cap": 15.666,
+    "accepted_items": [
+      "beef_herd",
+      "beef_dairy",
+      "lamb",
+      "pig_meat",
+      "poultry",
+      "fish_farmed",
+      "prawns",
+      "tofu",
+      "pulses",
+      "eggs",
+      "cheese"
+    ]
+  },
+  {
+    "id": "food_comfort",
+    "category": "food",
+    "text": "What comfort food are you eating tonight?",
+    "unit": "one dinner plate",
+    "kg_cap": 11.088,
+    "accepted_items": [
+      "beef_burger",
+      "cheese_toastie",
+      "chicken_sandwich",
+      "fish_and_potatoes",
+      "lentil_soup",
+      "pork_stir_fry",
+      "veggie_bowl",
+      "prawn_pasta",
+      "lamb_dinner"
+    ]
+  },
+  {
+    "id": "food_breakfast",
+    "category": "food",
+    "text": "What did breakfast look like?",
+    "unit": "one breakfast",
+    "kg_cap": 0.9702,
+    "accepted_items": [
+      "oatmeal",
+      "yogurt_oats",
+      "plant_porridge",
+      "eggs",
+      "omelette_plate",
+      "wheat",
+      "banana",
+      "berries"
+    ]
+  },
+  {
+    "id": "food_side",
+    "category": "food",
+    "text": "Which side fills the rest of the plate?",
+    "unit": "one side serving",
+    "kg_cap": 0.3507,
+    "accepted_items": [
+      "potatoes",
+      "rice",
+      "wheat",
+      "other_vegetables",
+      "brassicas",
+      "root_veg",
+      "peas",
+      "pulses",
+      "maize"
+    ]
+  },
+  {
+    "id": "food_drink",
+    "category": "food",
+    "text": "What are you drinking with the meal?",
+    "unit": "one glass or cup",
+    "kg_cap": 0.6615,
+    "accepted_items": [
+      "milk",
+      "soy_milk",
+      "wine",
+      "coffee"
+    ]
+  },
+  {
+    "id": "food_snack",
+    "category": "food",
+    "text": "What snack do you reach for?",
+    "unit": "one snack serving",
+    "kg_cap": 1.9635,
+    "accepted_items": [
+      "dark_chocolate",
+      "nuts",
+      "groundnuts",
+      "apple",
+      "banana",
+      "cheese",
+      "wheat"
+    ]
+  },
+  {
+    "id": "food_lunch",
+    "category": "food",
+    "text": "What is in your lunch today?",
+    "unit": "one lunch",
+    "kg_cap": 11.088,
+    "accepted_items": [
+      "chicken_sandwich",
+      "cheese_toastie",
+      "veggie_bowl",
+      "lentil_soup",
+      "beef_burger",
+      "prawn_pasta",
+      "pork_stir_fry",
+      "eggs"
+    ]
+  },
+  {
+    "id": "food_roast",
+    "category": "food",
+    "text": "If this were a Sunday roast, what is the centre of the plate?",
+    "unit": "one dinner portion",
+    "kg_cap": 15.666,
+    "accepted_items": [
+      "poultry",
+      "beef_herd",
+      "lamb",
+      "pig_meat",
+      "tofu",
+      "pulses",
+      "fish_farmed"
+    ]
+  },
+  {
+    "id": "transport_cross_town",
+    "category": "transport",
+    "text": "How do you make a 10 km trip across town?",
+    "unit": "one 10 km trip",
+    "kg_cap": 1.7955,
+    "accepted_items": [
+      "walk",
+      "cycle",
+      "ebike",
+      "bus",
+      "underground",
+      "tram",
+      "national_rail",
+      "petrol_car",
+      "diesel_car",
+      "electric_car",
+      "hybrid_car",
+      "motorbike",
+      "taxi",
+      "car_share_2",
+      "car_share_4"
+    ]
+  },
+  {
+    "id": "transport_commute",
+    "category": "transport",
+    "text": "How did you cover a 10 km commute?",
+    "unit": "one 10 km trip",
+    "kg_cap": 1.785,
+    "accepted_items": [
+      "petrol_car",
+      "bus",
+      "national_rail",
+      "cycle",
+      "underground",
+      "electric_car",
+      "walk",
+      "car_share_2",
+      "motorbike",
+      "ebike",
+      "hybrid_car"
+    ]
+  },
+  {
+    "id": "transport_station",
+    "category": "transport",
+    "text": "How do you get to a station 10 km away?",
+    "unit": "one 10 km trip",
+    "kg_cap": 1.785,
+    "accepted_items": [
+      "bus",
+      "cycle",
+      "walk",
+      "taxi",
+      "petrol_car",
+      "underground",
+      "car_share_2",
+      "ebike"
+    ]
+  },
+  {
+    "id": "transport_errand",
+    "category": "transport",
+    "text": "A 10 km errand needs doing. How do you go?",
+    "unit": "one 10 km trip",
+    "kg_cap": 1.7955,
+    "accepted_items": [
+      "petrol_car",
+      "cycle",
+      "bus",
+      "walk",
+      "electric_car",
+      "car_share_2",
+      "taxi",
+      "ebike",
+      "diesel_car"
+    ]
+  },
+  {
+    "id": "transport_night",
+    "category": "transport",
+    "text": "It is late, and home is 10 km away. How do you travel?",
+    "unit": "one 10 km trip",
+    "kg_cap": 2.142,
+    "accepted_items": [
+      "taxi",
+      "bus",
+      "petrol_car",
+      "underground",
+      "walk",
+      "cycle",
+      "car_share_2",
+      "black_cab"
+    ]
+  },
+  {
+    "id": "transport_intercity",
+    "category": "transport",
+    "text": "For a longer hop, which 10 km slice of the journey is this?",
+    "unit": "one 10 km trip",
+    "kg_cap": 25.2,
+    "accepted_items": [
+      "national_rail",
+      "coach",
+      "petrol_car",
+      "domestic_flight",
+      "short_haul_flight",
+      "electric_car",
+      "car_share_4",
+      "eurostar",
+      "helicopter"
+    ]
+  },
+  {
+    "id": "transport_school",
+    "category": "transport",
+    "text": "How does a 10 km school or college run happen?",
+    "unit": "one 10 km trip",
+    "kg_cap": 1.785,
+    "accepted_items": [
+      "bus",
+      "petrol_car",
+      "walk",
+      "cycle",
+      "car_share_2",
+      "car_share_4",
+      "underground"
+    ]
+  },
+  {
+    "id": "transport_airport",
+    "category": "transport",
+    "text": "The airport is 10 km from the city centre. How do you cover that leg?",
+    "unit": "one 10 km trip",
+    "kg_cap": 1.785,
+    "accepted_items": [
+      "national_rail",
+      "underground",
+      "coach",
+      "bus",
+      "taxi",
+      "petrol_car",
+      "car_share_2"
+    ]
+  },
+  {
+    "id": "home_heat_hour",
+    "category": "home",
+    "text": "What heats your home for one evening hour?",
+    "unit": "one hour of space heating",
+    "kg_cap": 1.3755,
+    "accepted_items": [
+      "heat_gas",
+      "heat_oil",
+      "heat_coal",
+      "heat_lpg",
+      "heat_electric",
+      "heat_pump",
+      "heat_wood",
+      "heat_off",
+      "heat_homeworking_uk"
+    ]
+  },
+  {
+    "id": "home_light",
+    "category": "home",
+    "text": "What lights one room for an evening hour?",
+    "unit": "one hour of lighting one room",
+    "kg_cap": 0.02835,
+    "accepted_items": [
+      "led_bulb",
+      "incandescent"
+    ]
+  },
+  {
+    "id": "home_laundry_wash",
+    "category": "home",
+    "text": "How do you wash today's clothes?",
+    "unit": "one wash cycle",
+    "kg_cap": 0.4809,
+    "accepted_items": [
+      "washing_30",
+      "washing_60"
+    ]
+  },
+  {
+    "id": "home_laundry_dry",
+    "category": "home",
+    "text": "How do the clothes dry?",
+    "unit": "one load dried",
+    "kg_cap": 1.2075,
+    "accepted_items": [
+      "tumble_dryer",
+      "line_dry"
+    ]
+  },
+  {
+    "id": "home_hot_drink",
+    "category": "home",
+    "text": "How do you boil water for a hot drink?",
+    "unit": "one drink of boiled water",
+    "kg_cap": 0.07245,
+    "accepted_items": [
+      "kettle_boil",
+      "kettle_cup",
+      "microwave"
+    ]
+  },
+  {
+    "id": "home_wash_body",
+    "category": "home",
+    "text": "How do you wash this evening?",
+    "unit": "one wash",
+    "kg_cap": 0.5775,
+    "accepted_items": [
+      "shower_electric",
+      "shower_gas",
+      "bath"
+    ]
+  },
+  {
+    "id": "home_cook",
+    "category": "home",
+    "text": "How do you cook dinner?",
+    "unit": "one cooking session",
+    "kg_cap": 0.96285,
+    "accepted_items": [
+      "oven_hour",
+      "microwave",
+      "hob_induction",
+      "hob_gas"
+    ]
+  },
+  {
+    "id": "home_evening_screen",
+    "category": "home",
+    "text": "Which home device is on for an evening hour?",
+    "unit": "one hour of use",
+    "kg_cap": 0.0966,
+    "accepted_items": [
+      "tv_home",
+      "laptop_home",
+      "desktop_home",
+      "games_console",
+      "standby"
+    ]
+  },
+  {
+    "id": "shop_top",
+    "category": "shopping",
+    "text": "You need a top to wear. What do you get?",
+    "unit": "one garment",
+    "kg_cap": 10.542,
+    "accepted_items": [
+      "tshirt_new",
+      "tshirt_secondhand",
+      "jumper_new",
+      "repair_clothes",
+      "nothing_new"
+    ]
+  },
+  {
+    "id": "shop_trousers",
+    "category": "shopping",
+    "text": "You need trousers. What do you choose?",
+    "unit": "one pair",
+    "kg_cap": 14.0595,
+    "accepted_items": [
+      "jeans_new",
+      "jeans_secondhand",
+      "repair_clothes",
+      "nothing_new"
+    ]
+  },
+  {
+    "id": "shop_coat",
+    "category": "shopping",
+    "text": "Winter is coming. How do you get a coat?",
+    "unit": "one coat",
+    "kg_cap": 25.767,
+    "accepted_items": [
+      "coat_new",
+      "coat_secondhand",
+      "repair_clothes",
+      "nothing_new"
+    ]
+  },
+  {
+    "id": "shop_phone",
+    "category": "shopping",
+    "text": "Your phone is struggling. What do you do?",
+    "unit": "one phone decision",
+    "kg_cap": 4.4415,
+    "accepted_items": [
+      "phone_new",
+      "phone_refurbished",
+      "repair_clothes",
+      "nothing_new"
+    ]
+  },
+  {
+    "id": "shop_read",
+    "category": "shopping",
+    "text": "You want something new to read. How do you get it?",
+    "unit": "one book",
+    "kg_cap": 0.3528,
+    "accepted_items": [
+      "book_new",
+      "book_library",
+      "book_secondhand",
+      "ebook",
+      "nothing_new"
+    ]
+  },
+  {
+    "id": "shop_drink_pack",
+    "category": "shopping",
+    "text": "How is today's cold drink packaged?",
+    "unit": "one drink container",
+    "kg_cap": 0.44205,
+    "accepted_items": [
+      "plastic_bottle",
+      "aluminium_can",
+      "aluminium_can_recycled",
+      "glass_bottle",
+      "reusable_bag"
+    ]
+  },
+  {
+    "id": "shop_bag",
+    "category": "shopping",
+    "text": "How do you carry the shopping home?",
+    "unit": "one shopping trip",
+    "kg_cap": 0.378,
+    "accepted_items": [
+      "plastic_bag",
+      "reusable_bag",
+      "cardboard_box"
+    ]
+  },
+  {
+    "id": "shop_upgrade",
+    "category": "shopping",
+    "text": "A gadget at home has caught your eye. What happens?",
+    "unit": "one purchase decision",
+    "kg_cap": 47.439,
+    "accepted_items": [
+      "headphones",
+      "laptop_new",
+      "tablet_new",
+      "tv_new",
+      "nothing_new",
+      "battery_pack"
+    ]
+  },
+  {
+    "id": "waste_food",
+    "category": "waste",
+    "text": "Dinner left 400 g of scraps. Where do they go?",
+    "unit": "400 g of food waste",
+    "kg_cap": 0.294,
+    "accepted_items": [
+      "food_landfill",
+      "food_compost",
+      "food_ad",
+      "food_burn",
+      "food_eat"
+    ]
+  },
+  {
+    "id": "waste_bag",
+    "category": "waste",
+    "text": "The kitchen bag is full. How is 1 kg of mixed rubbish handled?",
+    "unit": "1 kg household residual waste",
+    "kg_cap": 0.52185,
+    "accepted_items": [
+      "bin_landfill",
+      "bin_burn"
+    ]
+  },
+  {
+    "id": "waste_paper",
+    "category": "waste",
+    "text": "You have 200 g of paper to get rid of. What do you do?",
+    "unit": "200 g paper",
+    "kg_cap": 0.24465,
+    "accepted_items": [
+      "paper_recycle",
+      "paper_landfill"
+    ]
+  },
+  {
+    "id": "waste_plastic",
+    "category": "waste",
+    "text": "A handful of plastic packaging is left. Where does it go?",
+    "unit": "50 g plastic",
+    "kg_cap": 0.00042,
+    "accepted_items": [
+      "plastic_recycle",
+      "plastic_landfill"
+    ]
+  },
+  {
+    "id": "waste_bottle",
+    "category": "waste",
+    "text": "The glass bottle is empty. What next?",
+    "unit": "one glass bottle",
+    "kg_cap": 0.00378,
+    "accepted_items": [
+      "glass_recycle",
+      "glass_landfill"
+    ]
+  },
+  {
+    "id": "waste_can",
+    "category": "waste",
+    "text": "You finish a drink from a can. Where does the can go?",
+    "unit": "one aluminium can",
+    "kg_cap": 0.000105,
+    "accepted_items": [
+      "can_recycle",
+      "can_landfill"
+    ]
+  },
+  {
+    "id": "waste_clothes",
+    "category": "waste",
+    "text": "A worn garment is leaving your wardrobe. What happens to it?",
+    "unit": "400 g clothing",
+    "kg_cap": 0.20895,
+    "accepted_items": [
+      "clothes_reuse",
+      "clothes_landfill",
+      "repair_clothes"
+    ]
+  },
+  {
+    "id": "waste_gadget",
+    "category": "waste",
+    "text": "A small dead gadget is in the drawer. How do you dispose of it?",
+    "unit": "300 g small electrical",
+    "kg_cap": 0.002835,
+    "accepted_items": [
+      "weee_recycle",
+      "weee_landfill"
+    ]
+  },
+  {
+    "id": "digital_evening",
+    "category": "digital",
+    "text": "How do you spend a digital hour this evening?",
+    "unit": "one hour",
+    "kg_cap": 0.21315,
+    "accepted_items": [
+      "phone_scroll",
+      "stream_hd_tv",
+      "stream_phone",
+      "laptop_browse",
+      "gaming_pc",
+      "console_tv",
+      "offline_evening",
+      "video_call_laptop"
+    ]
+  },
+  {
+    "id": "digital_watch",
+    "category": "digital",
+    "text": "You want to watch something for an hour. On what?",
+    "unit": "one hour",
+    "kg_cap": 0.1701,
+    "accepted_items": [
+      "stream_hd_tv",
+      "stream_4k",
+      "stream_phone",
+      "laptop_browse",
+      "offline_evening"
+    ]
+  },
+  {
+    "id": "digital_call",
+    "category": "digital",
+    "text": "You need to talk with someone for an hour. How?",
+    "unit": "one hour",
+    "kg_cap": 0.05985,
+    "accepted_items": [
+      "video_call_laptop",
+      "video_call_phone",
+      "phone_scroll",
+      "offline_evening"
+    ]
+  },
+  {
+    "id": "digital_work",
+    "category": "digital",
+    "text": "Which setup handles an hour of desk work?",
+    "unit": "one hour",
+    "kg_cap": 0.1071,
+    "accepted_items": [
+      "laptop_browse",
+      "desktop_work",
+      "two_screens",
+      "home_office_desnz",
+      "hotspot"
+    ]
+  },
+  {
+    "id": "digital_play",
+    "category": "digital",
+    "text": "An hour of play. Which machine is on?",
+    "unit": "one hour",
+    "kg_cap": 0.21315,
+    "accepted_items": [
+      "gaming_pc",
+      "console_tv",
+      "phone_scroll",
+      "offline_evening",
+      "laptop_browse"
+    ]
+  },
+  {
+    "id": "digital_read",
+    "category": "digital",
+    "text": "How do you read for an hour?",
+    "unit": "one hour",
+    "kg_cap": 0.06615,
+    "accepted_items": [
+      "ebook",
+      "phone_scroll",
+      "laptop_browse",
+      "print_pages",
+      "offline_evening"
+    ]
+  },
+  {
+    "id": "digital_background",
+    "category": "digital",
+    "text": "What is quietly running in the background for an hour?",
+    "unit": "one hour",
+    "kg_cap": 0.72135,
+    "accepted_items": [
+      "router_day",
+      "smart_speaker",
+      "cloud_backup",
+      "crypto_browse",
+      "offline_evening"
+    ]
+  },
+  {
+    "id": "digital_download",
+    "category": "digital",
+    "text": "Something large needs to arrive on a device. What is it?",
+    "unit": "one download or session",
+    "kg_cap": 0.10815,
+    "accepted_items": [
+      "download_game",
+      "cloud_backup",
+      "ai_query",
+      "stream_hd_tv",
+      "laptop_browse"
+    ]
+  },
+  {
+    "id": "wild_night",
+    "category": "wildcard",
+    "text": "Where do you spend the night?",
+    "unit": "one night",
+    "kg_cap": 16.905,
+    "accepted_items": [
+      "stay_home",
+      "hotel_uk",
+      "hotel_france",
+      "hotel_us",
+      "camp"
+    ]
+  },
+  {
+    "id": "wild_treat",
+    "category": "wildcard",
+    "text": "What small treat ends the day?",
+    "unit": "one treat",
+    "kg_cap": 1.9635,
+    "accepted_items": [
+      "dark_chocolate",
+      "wine",
+      "cheese",
+      "berries",
+      "apple",
+      "coffee"
+    ]
+  },
+  {
+    "id": "wild_extra_trip",
+    "category": "wildcard",
+    "text": "One more 10 km trip comes up. How do you do it?",
+    "unit": "one 10 km trip",
+    "kg_cap": 25.2,
+    "accepted_items": [
+      "cycle",
+      "bus",
+      "petrol_car",
+      "walk",
+      "taxi",
+      "electric_car",
+      "helicopter"
+    ]
+  },
+  {
+    "id": "wild_heat_or_layer",
+    "category": "wildcard",
+    "text": "The room feels cool. What do you do for the next hour?",
+    "unit": "one hour",
+    "kg_cap": 10.542,
+    "accepted_items": [
+      "heat_gas",
+      "heat_pump",
+      "heat_electric",
+      "heat_off",
+      "jumper_new"
+    ]
+  },
+  {
+    "id": "wild_parcel",
+    "category": "wildcard",
+    "text": "A parcel arrives. What is the most climate-relevant thing in your hands?",
+    "unit": "one item",
+    "kg_cap": 18.7425,
+    "accepted_items": [
+      "cardboard_box",
+      "tshirt_new",
+      "book_new",
+      "phone_new",
+      "shoes_new"
+    ]
+  },
+  {
+    "id": "wild_leftover",
+    "category": "wildcard",
+    "text": "There is food left after the meal. What do you do?",
+    "unit": "one leftover decision",
+    "kg_cap": 0.294,
+    "accepted_items": [
+      "food_eat",
+      "food_compost",
+      "food_landfill",
+      "food_ad"
+    ]
+  },
+  {
+    "id": "wild_screen_off",
+    "category": "wildcard",
+    "text": "The day is done. What is still drawing power?",
+    "unit": "one hour",
+    "kg_cap": 0.4809,
+    "accepted_items": [
+      "tv_home",
+      "router_day",
+      "standby",
+      "games_console",
+      "offline_evening",
+      "fridge_day"
+    ]
+  },
+  {
+    "id": "wild_gift",
+    "category": "wildcard",
+    "text": "You are choosing a small gift. What is it?",
+    "unit": "one gift",
+    "kg_cap": 4.683,
+    "accepted_items": [
+      "book_new",
+      "dark_chocolate",
+      "headphones",
+      "tshirt_new",
+      "book_secondhand",
+      "nothing_new"
+    ]
+  }
+]
