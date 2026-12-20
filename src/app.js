@@ -4,6 +4,7 @@ import { isRejectedInput } from "./profanity.js";
 import { diveNumber, formatCountdown, msUntilNextUtcMidnight, promptsForDate, utcDateString } from "./schedule.js";
 import { answerPoints, formatKg, tierFor, tileFor, typicalKg } from "./scoring.js";
 import { buildShareText, shareResult } from "./share.js";
+import { loadGameData } from "./db.js";
 import { loadState, saveState, streakLength } from "./storage.js";
 import { renderTree } from "./tree.js";
 
@@ -447,7 +448,7 @@ function renderAbout() {
       <p>Treevia compares everyday answers with published average footprints. It is educational, not a personal carbon audit. Figures vary by region, season, and how something was made.</p>
       <h3>Sources</h3>
       <ul>
-        <li>Food: Poore &amp; Nemecek (2018), via Our World in Data, CC BY. Protein footprints from the same study are stored as a cross-check.</li>
+        <li>Food: Poore &amp; Nemecek (2018), via Our World in Data, CC BY. Protein footprints from the same study are stored as a cross-check. More foods use Agribalyse 3.1 from ADEME, scaled to a stated serving.</li>
         <li>Travel: Our World in Data travel chart, based on UK DESNZ factors, CC BY. Walking and cycling notes come from the same article.</li>
         <li>US travel, waste, and grid: EPA GHG Emission Factors Hub 2025, including eGRID electricity and WARM-based waste factors. US government work.</li>
         <li>Electricity: Ember world grid intensity, via Our World in Data, CC BY. Most electricity answers use the latest world average, not a local grid.</li>
@@ -468,6 +469,7 @@ function renderAbout() {
 function sourceLabel(source) {
   const labels = {
     poore_nemecek_2018: "Poore & Nemecek 2018",
+    agribalyse_31: "Agribalyse 3.1",
     desnz_2025: "UK DESNZ 2025",
     ember_via_owid: "Ember via Our World in Data",
     desnz_via_owid_travel: "UK DESNZ via Our World in Data",
@@ -539,23 +541,8 @@ function onChange(event) {
 }
 
 async function loadData() {
-  const base = new URL("./data/", location.href);
-  const names = ["items", "aliases", "prompts", "schedule", "rarity_priors"];
-  const entries = await Promise.all(
-    names.map(async (name) => {
-      const response = await fetch(new URL(`${name}.json`, base));
-      if (!response.ok) throw new Error(`Could not load ${name}.json`);
-      return [name, await response.json()];
-    }),
-  );
-  const data = Object.fromEntries(entries);
-  state.data = {
-    items: data.items,
-    aliases: data.aliases,
-    prompts: data.prompts,
-    schedule: data.schedule,
-    priors: data.rarity_priors,
-  };
+  const data = await loadGameData();
+  state.data = data;
   state.matcher = createMatcher(state.data.items, state.data.aliases);
 }
 

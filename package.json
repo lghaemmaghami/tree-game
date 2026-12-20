@@ -13,7 +13,8 @@
     "validate": "python3 scripts/validate.py"
   },
   "dependencies": {
-    "fuse.js": "^7.1.0"
+    "fuse.js": "^7.1.0",
+    "sql.js": "^1.13.0"
   },
   "devDependencies": {
     "vite": "^7.0.0"

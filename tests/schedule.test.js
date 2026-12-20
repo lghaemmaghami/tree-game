@@ -1,10 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { diveNumber, promptsForDate, seededShuffle, utcDateString } from "../src/schedule.js";
+import { loadTestData } from "./load-data.js";
 
-const prompts = JSON.parse(readFileSync(new URL("../data/prompts.json", import.meta.url)));
-const schedule = JSON.parse(readFileSync(new URL("../data/schedule.json", import.meta.url)));
+const { prompts, schedule } = loadTestData();
 
 test("UTC date ignores the local timezone offset in the ISO string", () => {
   assert.equal(utcDateString(new Date("2026-12-20T00:30:00Z")), "2026-12-20");

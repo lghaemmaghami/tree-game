@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Validate Treevia datasets."""
+"""Validate the Treevia SQLite answer database."""
 
 from __future__ import annotations
 
-import json
+import sqlite3
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+DB = ROOT / "data" / "treevia.sqlite"
 CATEGORIES = ["food", "transport", "home", "shopping", "waste", "digital", "wildcard"]
 SOURCES = {
     "poore_nemecek_2018",
+    "agribalyse_31",
     "desnz_via_owid_travel",
     "desnz_2025",
     "ember_via_owid",
@@ -22,68 +23,89 @@ SOURCES = {
 }
 
 
-def load(name: str):
-    return json.loads((DATA / name).read_text(encoding="utf-8"))
-
-
 def main() -> int:
     errors: list[str] = []
-    items = load("items.json")
-    aliases = load("aliases.json")
-    prompts = load("prompts.json")
-    schedule = load("schedule.json")
-    priors = load("rarity_priors.json")
+    if not DB.exists():
+        print(f"Missing database {DB}")
+        return 1
+    connection = sqlite3.connect(DB)
+    connection.row_factory = sqlite3.Row
 
-    if len(items) < 150:
-        errors.append(f"Expected at least 150 items, found {len(items)}")
+    items = list(connection.execute("SELECT * FROM items"))
+    factors = list(connection.execute("SELECT * FROM factors"))
+    prompts = list(connection.execute("SELECT * FROM prompts"))
+    aliases = {}
+    for row in connection.execute("SELECT item_id, alias FROM aliases"):
+        aliases.setdefault(row["item_id"], []).append(row["alias"])
+    accepted = {}
+    for row in connection.execute("SELECT prompt_id, item_id FROM prompt_items ORDER BY position"):
+        accepted.setdefault(row["prompt_id"], []).append(row["item_id"])
+    priors = {}
+    for row in connection.execute("SELECT prompt_id, item_id, weight FROM rarity_priors"):
+        priors.setdefault(row["prompt_id"], {})[row["item_id"]] = row["weight"]
+    schedule = {}
+    for row in connection.execute("SELECT day, prompt_id FROM schedule ORDER BY day, slot"):
+        schedule.setdefault(row["day"], []).append(row["prompt_id"])
+
+    if len(items) < 1000:
+        errors.append(f"Expected at least 1000 items, found {len(items)}")
+    if len(factors) < 4000:
+        errors.append(f"Expected at least 4000 researched factors, found {len(factors)}")
 
     ids = []
+    item_map = {}
     for entry in items:
         ids.append(entry["id"])
-        for field in ("id", "label", "aliases", "category", "unit", "kg_co2e", "source", "source_url", "confidence"):
-            if field not in entry or entry[field] in ("", None):
-                errors.append(f"Item {entry.get('id')} missing {field}")
-        if entry.get("source") not in SOURCES:
-            errors.append(f"Item {entry['id']} has unknown source {entry.get('source')}")
-        if entry.get("confidence") not in {"high", "medium", "low"}:
+        item_map[entry["id"]] = entry
+        for field in ("id", "label", "category", "unit", "kg_co2e", "source", "source_url", "confidence"):
+            if entry[field] in ("", None):
+                errors.append(f"Item {entry['id']} missing {field}")
+        if entry["source"] not in SOURCES:
+            errors.append(f"Item {entry['id']} has unknown source {entry['source']}")
+        if entry["confidence"] not in {"high", "medium", "low"}:
             errors.append(f"Item {entry['id']} has bad confidence")
-        if not isinstance(entry.get("kg_co2e"), (int, float)) or entry["kg_co2e"] < 0:
+        if not isinstance(entry["kg_co2e"], (int, float)) or entry["kg_co2e"] < 0:
             errors.append(f"Item {entry['id']} has invalid kg_co2e")
         if entry["id"] not in aliases:
             errors.append(f"No aliases for {entry['id']}")
+        if not entry["source_url"]:
+            errors.append(f"Item {entry['id']} has no source URL")
     if len(ids) != len(set(ids)):
         errors.append("Duplicate item ids")
+
+    factor_ids = [row["id"] for row in factors]
+    if len(factor_ids) != len(set(factor_ids)):
+        errors.append("Duplicate factor ids")
+    for row in factors:
+        if row["kg_co2e"] is None or not row["source_id"] or not row["unit"]:
+            errors.append(f"Factor {row['id']} is incomplete")
 
     prompt_ids = []
     by_category = {category: 0 for category in CATEGORIES}
     item_ids = set(ids)
     for prompt in prompts:
         prompt_ids.append(prompt["id"])
-        for field in ("id", "category", "text", "unit", "kg_cap", "accepted_items"):
-            if field not in prompt:
-                errors.append(f"Prompt {prompt.get('id')} missing {field}")
-        if prompt.get("category") not in CATEGORIES:
+        prompt_accepted = accepted.get(prompt["id"]) or []
+        if prompt["category"] not in CATEGORIES:
             errors.append(f"Prompt {prompt['id']} has bad category")
         else:
             by_category[prompt["category"]] += 1
-        if prompt.get("kg_cap", 0) <= 0:
+        if prompt["kg_cap"] <= 0:
             errors.append(f"Prompt {prompt['id']} kg_cap must be positive")
-        else:
-            item_map = {entry["id"]: entry for entry in items}
-            heaviest = max(item_map[item_id]["kg_co2e"] for item_id in prompt.get("accepted_items") or [None] if item_id in item_map) if prompt.get("accepted_items") else 0
+        elif prompt_accepted:
+            heaviest = max(item_map[item_id]["kg_co2e"] for item_id in prompt_accepted if item_id in item_map)
             if prompt["kg_cap"] <= heaviest:
                 errors.append(f"Prompt {prompt['id']} kg_cap {prompt['kg_cap']} is not above its heaviest answer {heaviest}")
-        accepted = prompt.get("accepted_items") or []
-        if len(accepted) < 2:
+        if len(prompt_accepted) < 2:
             errors.append(f"Prompt {prompt['id']} needs at least two accepted items")
-        for item_id in accepted:
+        for item_id in prompt_accepted:
             if item_id not in item_ids:
                 errors.append(f"Prompt {prompt['id']} references missing item {item_id}")
         weights = priors.get(prompt["id"])
         if not weights:
             errors.append(f"Missing rarity priors for {prompt['id']}")
         else:
-            if set(weights) != set(accepted):
+            if set(weights) != set(prompt_accepted):
                 errors.append(f"Priors for {prompt['id']} do not match accepted items")
             total = sum(weights.values())
             if abs(total - 1) > 0.02:
@@ -111,12 +133,15 @@ def main() -> int:
         if categories != CATEGORIES:
             errors.append(f"{day} category slots are {categories}")
 
+    connection.close()
     if errors:
         print("Validation failed:")
-        for error in errors:
+        for error in errors[:40]:
             print(f" - {error}")
+        if len(errors) > 40:
+            print(f" - ... {len(errors) - 40} more")
         return 1
-    print(f"OK: {len(items)} items, {len(prompts)} prompts, {len(schedule)} days")
+    print(f"OK: {len(items)} items, {len(factors)} factors, {len(prompts)} prompts, {len(schedule)} days")
     return 0
 
 

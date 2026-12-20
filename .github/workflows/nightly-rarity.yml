@@ -20,5 +20,5 @@ jobs:
         run: python3 scripts/validate.py
       - name: Note on live counts
         run: |
-          echo "v1 rarity comes from data/rarity_priors.json."
+          echo "v1 rarity comes from the rarity_priors table in data/treevia.sqlite."
           echo "A live counter is planned for v1.1 and is not enabled, so this job only checks the static priors."
