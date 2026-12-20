@@ -84,7 +84,7 @@
   {
     "id": "food_comfort",
     "category": "food",
-    "text": "What are you having for dinner tonight?",
+    "text": "What do you usually eat for dinner?",
     "unit": "one dinner plate",
     "kg_cap": 15.666,
     "accepted_items": [
@@ -195,7 +195,7 @@
   {
     "id": "food_side",
     "category": "food",
-    "text": "What side are you having?",
+    "text": "What side dish do you usually eat?",
     "unit": "one side serving",
     "kg_cap": 0.3507,
     "accepted_items": [
@@ -515,7 +515,7 @@
   {
     "id": "transport_station",
     "category": "transport",
-    "text": "How are you getting to the train?",
+    "text": "How do you get to the train station?",
     "unit": "one 10 km trip",
     "kg_cap": 25.2,
     "accepted_items": [
@@ -888,7 +888,7 @@
   {
     "id": "home_evening_screen",
     "category": "home",
-    "text": "What are you watching on?",
+    "text": "What screen do you watch at home?",
     "unit": "one hour of use",
     "kg_cap": 0.4809,
     "accepted_items": [
@@ -985,7 +985,7 @@
   {
     "id": "shop_drink_pack",
     "category": "shopping",
-    "text": "What do you drink from?",
+    "text": "What do you drink soda from?",
     "unit": "one drink container",
     "kg_cap": 0.44205,
     "accepted_items": [
@@ -1200,7 +1200,7 @@
   {
     "id": "digital_call",
     "category": "digital",
-    "text": "How are you calling them?",
+    "text": "How do you keep in touch with someone far away?",
     "unit": "one hour",
     "kg_cap": 0.05985,
     "accepted_items": [
@@ -1261,7 +1261,7 @@
   {
     "id": "digital_background",
     "category": "digital",
-    "text": "What's still running?",
+    "text": "Which device stays on at home?",
     "unit": "one hour",
     "kg_cap": 0.72135,
     "accepted_items": [
@@ -1278,7 +1278,7 @@
   {
     "id": "digital_download",
     "category": "digital",
-    "text": "What are you streaming?",
+    "text": "What do you usually do online?",
     "unit": "one download or session",
     "kg_cap": 0.10815,
     "accepted_items": [
@@ -1294,7 +1294,7 @@
   {
     "id": "wild_night",
     "category": "wildcard",
-    "text": "Where are you staying?",
+    "text": "Where do you usually sleep?",
     "unit": "one night",
     "kg_cap": 159.81,
     "accepted_items": [
@@ -1367,7 +1367,7 @@
   {
     "id": "wild_extra_trip",
     "category": "wildcard",
-    "text": "How are you getting there?",
+    "text": "How do you travel a short distance?",
     "unit": "one 10 km trip",
     "kg_cap": 25.2,
     "accepted_items": [
@@ -1435,7 +1435,7 @@
   {
     "id": "wild_parcel",
     "category": "wildcard",
-    "text": "What did you buy?",
+    "text": "What do you usually buy?",
     "unit": "one item",
     "kg_cap": 320.7015,
     "accepted_items": [
@@ -1510,7 +1510,7 @@
   {
     "id": "wild_screen_off",
     "category": "wildcard",
-    "text": "What's on overnight?",
+    "text": "Which appliance stays on overnight?",
     "unit": "one hour",
     "kg_cap": 0.4809,
     "accepted_items": [
@@ -1531,7 +1531,7 @@
   {
     "id": "wild_gift",
     "category": "wildcard",
-    "text": "What are you giving them?",
+    "text": "What do you buy as a present?",
     "unit": "one gift",
     "kg_cap": 320.7015,
     "accepted_items": [

@@ -3129,7 +3129,9 @@
     "aliases": [
       "stay home",
       "home night",
-      "sleep at home"
+      "sleep at home",
+      "home",
+      "at home"
     ],
     "category": "wildcard",
     "unit": "one night",
