@@ -2,7 +2,7 @@
   {
     "id": "food_dinner_protein",
     "category": "food",
-    "text": "What is the main food in a dinner?",
+    "text": "What do you have for dinner?",
     "unit": "one dinner portion",
     "kg_cap": 15.666,
     "accepted_items": [
@@ -84,7 +84,7 @@
   {
     "id": "food_comfort",
     "category": "food",
-    "text": "What hot meal do you have for dinner?",
+    "text": "What are you having for dinner tonight?",
     "unit": "one dinner plate",
     "kg_cap": 15.666,
     "accepted_items": [
@@ -195,7 +195,7 @@
   {
     "id": "food_side",
     "category": "food",
-    "text": "What side dish do you eat with a meal?",
+    "text": "What do you have on the side?",
     "unit": "one side serving",
     "kg_cap": 0.3507,
     "accepted_items": [
@@ -234,7 +234,7 @@
   {
     "id": "food_snack",
     "category": "food",
-    "text": "What snack do you eat?",
+    "text": "What do you have for a snack?",
     "unit": "one snack serving",
     "kg_cap": 1.9635,
     "accepted_items": [
@@ -339,7 +339,7 @@
   {
     "id": "food_roast",
     "category": "food",
-    "text": "What is the main food in a roast dinner?",
+    "text": "What do you have for a roast dinner?",
     "unit": "one dinner portion",
     "kg_cap": 15.666,
     "accepted_items": [
@@ -421,7 +421,7 @@
   {
     "id": "transport_cross_town",
     "category": "transport",
-    "text": "How do you travel 10 km across town?",
+    "text": "How do you get across town?",
     "unit": "one 10 km trip",
     "kg_cap": 25.2,
     "accepted_items": [
@@ -468,7 +468,7 @@
   {
     "id": "transport_commute",
     "category": "transport",
-    "text": "How do you travel 10 km to work?",
+    "text": "How do you get to work?",
     "unit": "one 10 km trip",
     "kg_cap": 25.2,
     "accepted_items": [
@@ -515,7 +515,7 @@
   {
     "id": "transport_station",
     "category": "transport",
-    "text": "How do you travel 10 km to a station?",
+    "text": "How do you get to the station?",
     "unit": "one 10 km trip",
     "kg_cap": 25.2,
     "accepted_items": [
@@ -562,7 +562,7 @@
   {
     "id": "transport_errand",
     "category": "transport",
-    "text": "How do you travel 10 km to run an errand?",
+    "text": "How do you get to the shops?",
     "unit": "one 10 km trip",
     "kg_cap": 25.2,
     "accepted_items": [
@@ -609,7 +609,7 @@
   {
     "id": "transport_night",
     "category": "transport",
-    "text": "How do you travel 10 km home at night?",
+    "text": "How do you get home at night?",
     "unit": "one 10 km trip",
     "kg_cap": 25.2,
     "accepted_items": [
@@ -656,7 +656,7 @@
   {
     "id": "transport_intercity",
     "category": "transport",
-    "text": "How do you travel a 10 km part of a longer journey?",
+    "text": "How do you travel between cities?",
     "unit": "one 10 km trip",
     "kg_cap": 25.2,
     "accepted_items": [
@@ -703,7 +703,7 @@
   {
     "id": "transport_school",
     "category": "transport",
-    "text": "How do you travel 10 km to school or college?",
+    "text": "How do you get to school?",
     "unit": "one 10 km trip",
     "kg_cap": 25.2,
     "accepted_items": [
@@ -750,7 +750,7 @@
   {
     "id": "transport_airport",
     "category": "transport",
-    "text": "How do you travel 10 km to the airport?",
+    "text": "How do you get to the airport?",
     "unit": "one 10 km trip",
     "kg_cap": 25.2,
     "accepted_items": [
@@ -797,7 +797,7 @@
   {
     "id": "home_heat_hour",
     "category": "home",
-    "text": "How do you heat a room for one hour?",
+    "text": "How do you heat your home?",
     "unit": "one hour of space heating",
     "kg_cap": 10.542,
     "accepted_items": [
@@ -818,7 +818,7 @@
   {
     "id": "home_light",
     "category": "home",
-    "text": "What kind of bulb lights a room for one hour?",
+    "text": "What light bulbs do you use?",
     "unit": "one hour of lighting one room",
     "kg_cap": 0.02835,
     "accepted_items": [
@@ -829,7 +829,7 @@
   {
     "id": "home_laundry_wash",
     "category": "home",
-    "text": "How do you wash a load of clothes?",
+    "text": "How do you wash your clothes?",
     "unit": "one wash cycle",
     "kg_cap": 0.4809,
     "accepted_items": [
@@ -840,7 +840,7 @@
   {
     "id": "home_laundry_dry",
     "category": "home",
-    "text": "How do you dry a load of clothes?",
+    "text": "How do you dry your clothes?",
     "unit": "one load dried",
     "kg_cap": 1.2075,
     "accepted_items": [
@@ -851,7 +851,7 @@
   {
     "id": "home_hot_drink",
     "category": "home",
-    "text": "How do you boil water for one hot drink?",
+    "text": "How do you boil water for tea or coffee?",
     "unit": "one drink of boiled water",
     "kg_cap": 0.07245,
     "accepted_items": [
@@ -863,7 +863,7 @@
   {
     "id": "home_wash_body",
     "category": "home",
-    "text": "How do you wash yourself?",
+    "text": "Do you take a shower or a bath?",
     "unit": "one wash",
     "kg_cap": 0.5775,
     "accepted_items": [
@@ -888,7 +888,7 @@
   {
     "id": "home_evening_screen",
     "category": "home",
-    "text": "Which device is switched on at home for one hour?",
+    "text": "What do you leave on at home in the evening?",
     "unit": "one hour of use",
     "kg_cap": 0.4809,
     "accepted_items": [
@@ -908,7 +908,7 @@
   {
     "id": "shop_top",
     "category": "shopping",
-    "text": "How do you get a shirt or top to wear?",
+    "text": "Where do you get a shirt?",
     "unit": "one garment",
     "kg_cap": 10.542,
     "accepted_items": [
@@ -925,7 +925,7 @@
   {
     "id": "shop_trousers",
     "category": "shopping",
-    "text": "How do you get a pair of trousers?",
+    "text": "Where do you get trousers?",
     "unit": "one pair",
     "kg_cap": 14.0595,
     "accepted_items": [
@@ -939,7 +939,7 @@
   {
     "id": "shop_coat",
     "category": "shopping",
-    "text": "How do you get a coat?",
+    "text": "Where do you get a coat?",
     "unit": "one coat",
     "kg_cap": 25.767,
     "accepted_items": [
@@ -967,7 +967,7 @@
   {
     "id": "shop_read",
     "category": "shopping",
-    "text": "How do you get a book to read?",
+    "text": "Where do you get a book?",
     "unit": "one book",
     "kg_cap": 0.68355,
     "accepted_items": [
@@ -985,7 +985,7 @@
   {
     "id": "shop_drink_pack",
     "category": "shopping",
-    "text": "What container is your cold drink in?",
+    "text": "What do you drink from?",
     "unit": "one drink container",
     "kg_cap": 0.44205,
     "accepted_items": [
@@ -1001,7 +1001,7 @@
   {
     "id": "shop_bag",
     "category": "shopping",
-    "text": "What do you use to carry shopping home?",
+    "text": "What bag do you take shopping?",
     "unit": "one shopping trip",
     "kg_cap": 0.378,
     "accepted_items": [
@@ -1033,7 +1033,7 @@
   {
     "id": "waste_food",
     "category": "waste",
-    "text": "Where do 400 g of leftover food scraps go?",
+    "text": "What do you do with leftover food?",
     "unit": "400 g of food waste",
     "kg_cap": 0.315,
     "accepted_items": [
@@ -1050,7 +1050,7 @@
   {
     "id": "waste_bag",
     "category": "waste",
-    "text": "Where does 1 kg of mixed household rubbish go?",
+    "text": "Where does your household rubbish go?",
     "unit": "1 kg household residual waste",
     "kg_cap": 0.67095,
     "accepted_items": [
@@ -1063,7 +1063,7 @@
   {
     "id": "waste_paper",
     "category": "waste",
-    "text": "Where does 200 g of waste paper go?",
+    "text": "What do you do with waste paper?",
     "unit": "200 g paper",
     "kg_cap": 0.36645,
     "accepted_items": [
@@ -1081,7 +1081,7 @@
   {
     "id": "waste_plastic",
     "category": "waste",
-    "text": "Where does plastic packaging go?",
+    "text": "What do you do with plastic packaging?",
     "unit": "50 g plastic",
     "kg_cap": 0.00042,
     "accepted_items": [
@@ -1093,7 +1093,7 @@
   {
     "id": "waste_bottle",
     "category": "waste",
-    "text": "Where does an empty glass bottle go?",
+    "text": "What do you do with an empty glass bottle?",
     "unit": "one glass bottle",
     "kg_cap": 0.0231,
     "accepted_items": [
@@ -1106,7 +1106,7 @@
   {
     "id": "waste_can",
     "category": "waste",
-    "text": "Where does an empty drink can go?",
+    "text": "What do you do with an empty drink can?",
     "unit": "one aluminium can",
     "kg_cap": 0.00105,
     "accepted_items": [
@@ -1134,7 +1134,7 @@
   {
     "id": "waste_gadget",
     "category": "waste",
-    "text": "Where does a broken small electrical item go?",
+    "text": "What do you do with a broken gadget?",
     "unit": "300 g small electrical",
     "kg_cap": 0.002835,
     "accepted_items": [
@@ -1145,7 +1145,7 @@
   {
     "id": "digital_evening",
     "category": "digital",
-    "text": "How do you spend one hour online or on a screen?",
+    "text": "What do you do on a screen in the evening?",
     "unit": "one hour",
     "kg_cap": 0.72135,
     "accepted_items": [
@@ -1184,7 +1184,7 @@
   {
     "id": "digital_watch",
     "category": "digital",
-    "text": "How do you watch a video for one hour?",
+    "text": "How do you watch videos?",
     "unit": "one hour",
     "kg_cap": 0.1701,
     "accepted_items": [
@@ -1200,7 +1200,7 @@
   {
     "id": "digital_call",
     "category": "digital",
-    "text": "How do you talk to someone for one hour?",
+    "text": "How do you call someone?",
     "unit": "one hour",
     "kg_cap": 0.05985,
     "accepted_items": [
@@ -1214,7 +1214,7 @@
   {
     "id": "digital_work",
     "category": "digital",
-    "text": "What do you use for one hour of computer work?",
+    "text": "What computer do you work on?",
     "unit": "one hour",
     "kg_cap": 0.1071,
     "accepted_items": [
@@ -1230,7 +1230,7 @@
   {
     "id": "digital_play",
     "category": "digital",
-    "text": "How do you play a video game for one hour?",
+    "text": "How do you play video games?",
     "unit": "one hour",
     "kg_cap": 0.21315,
     "accepted_items": [
@@ -1245,7 +1245,7 @@
   {
     "id": "digital_read",
     "category": "digital",
-    "text": "How do you read for one hour?",
+    "text": "How do you usually read?",
     "unit": "one hour",
     "kg_cap": 0.06615,
     "accepted_items": [
@@ -1261,7 +1261,7 @@
   {
     "id": "digital_background",
     "category": "digital",
-    "text": "What stays switched on for one hour while you do something else?",
+    "text": "What do you leave switched on?",
     "unit": "one hour",
     "kg_cap": 0.72135,
     "accepted_items": [
@@ -1278,7 +1278,7 @@
   {
     "id": "digital_download",
     "category": "digital",
-    "text": "What are you downloading or streaming onto a device?",
+    "text": "What do you download or stream?",
     "unit": "one download or session",
     "kg_cap": 0.10815,
     "accepted_items": [
@@ -1344,7 +1344,7 @@
   {
     "id": "wild_treat",
     "category": "wildcard",
-    "text": "What do you eat or drink as an evening treat?",
+    "text": "What do you have as an evening treat?",
     "unit": "one treat",
     "kg_cap": 1.9635,
     "accepted_items": [
@@ -1367,7 +1367,7 @@
   {
     "id": "wild_extra_trip",
     "category": "wildcard",
-    "text": "How do you make one extra 10 km trip?",
+    "text": "How do you make an extra trip?",
     "unit": "one 10 km trip",
     "kg_cap": 25.2,
     "accepted_items": [
@@ -1414,7 +1414,7 @@
   {
     "id": "wild_heat_or_layer",
     "category": "wildcard",
-    "text": "The room is cold. How do you warm up for the next hour?",
+    "text": "The room is cold. What do you do?",
     "unit": "one hour",
     "kg_cap": 10.542,
     "accepted_items": [
@@ -1435,7 +1435,7 @@
   {
     "id": "wild_parcel",
     "category": "wildcard",
-    "text": "What item is in a parcel you receive?",
+    "text": "What did you order?",
     "unit": "one item",
     "kg_cap": 320.7015,
     "accepted_items": [
@@ -1510,7 +1510,7 @@
   {
     "id": "wild_screen_off",
     "category": "wildcard",
-    "text": "What is still using electricity after you finish for the day?",
+    "text": "What do you leave on overnight?",
     "unit": "one hour",
     "kg_cap": 0.4809,
     "accepted_items": [
@@ -1531,7 +1531,7 @@
   {
     "id": "wild_gift",
     "category": "wildcard",
-    "text": "What small gift do you give?",
+    "text": "What do you give as a gift?",
     "unit": "one gift",
     "kg_cap": 320.7015,
     "accepted_items": [
