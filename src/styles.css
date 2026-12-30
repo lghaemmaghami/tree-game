@@ -88,6 +88,7 @@ p { margin: 0 0 10px; }
 }
 
 .lede, .fine, .unit, .growth-note, .form-message { color: var(--muted); }
+.form-message:not(:empty) { color: var(--amber); }
 .fine { font-size: 0.92rem; }
 a { color: var(--accent); }
 
@@ -233,8 +234,68 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   white-space: pre;
   overflow-x: auto;
 }
-.answer-list { padding-left: 18px; }
-.answer-list li { margin: 8px 0; }
+.answer-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  gap: 12px;
+}
+.answer-row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.answer-row-top {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+.answer-tile {
+  font-size: 1.6rem;
+  line-height: 1;
+  margin-top: 4px;
+}
+.answer-row h3 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+.answer-points {
+  margin: 0;
+  text-align: right;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.answer-points strong {
+  display: block;
+  font-size: 1.5rem;
+}
+.answer-points span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.answer-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 0;
+}
+.answer-facts div { min-width: 0; }
+.answer-facts dt {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.answer-facts dd {
+  margin: 0;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
 
 .forest {
   display: grid;
@@ -269,8 +330,8 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   .tree-card .tree-svg, .tree-panel .tree-svg { max-height: 180px; }
   .growth { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--bg) 92%, transparent); padding: 8px 0; }
   .answer-form .primary, .reveal .primary { width: 100%; }
-  .answer-list { padding-left: 0; list-style: none; }
-  .answer-list li { overflow-wrap: anywhere; }
+  .answer-row { padding: 14px; }
+  .answer-facts { grid-template-columns: 1fr; gap: 10px; }
   .share-grid { font-size: 0.85rem; }
   .kg-line { gap: 8px; }
 }
